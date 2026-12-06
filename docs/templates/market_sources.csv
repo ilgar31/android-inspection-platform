@@ -1,0 +1,7 @@
+﻿source_id,name,segment,url,access_method,permission_evidence,free_access_evidence,rate_limit,retention_terms,status,last_verified_at,notes
+avito,Авито,private,https://developers.avito.ru/,,,,,,BLOCKED,,Допуск не подтверждён
+avrora,Аврора,retail_used,https://avrora24.ru/catalog/telefoniya_i_svyaz/mobilnye_telefony/,,,,,,BLOCKED,,Допуск не подтверждён
+skupka,Скупка,retail_used,https://rossiya.kypi-proday.ru/katalog/telefony-i-aksessuary/smartfony/,,,,,,BLOCKED,,Допуск не подтверждён
+comission,Комиссионка,retail_used,https://comission.net/sotovyie-telefonyi,,,,,,BLOCKED,,Допуск не подтверждён
+goodcom,Goodcom,retail_used,https://goodcom.ru/catalog/smartfony-i-kommunikatory/bu-telefony,,,,,,BLOCKED,,Допуск не подтверждён
+youla,Юла,private,https://youla.ru/,,,,,,BLOCKED,,Допуск не подтверждён
