@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inspection R1 — development</string>
+    <string name="skeleton_notice">MVP-01 · Каркас разработки\nПротокол 1.0.0\n\nUSB и диагностика ещё не реализованы.\nИзмерения не выполнялись.</string>
+</resources>

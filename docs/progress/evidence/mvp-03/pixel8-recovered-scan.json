@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "scan_id": "47cc5ca3-e627-4a76-8e22-6515951a0b9f",
+  "collector_version": "0.1.0",
+  "adb_version": "35.0.2",
+  "method": "adb",
+  "device_ref": "selected-device",
+  "started_at": "2026-12-07T02:17:24Z",
+  "completed_at": "2026-12-07T02:17:30Z",
+  "status": "PARTIAL",
+  "error_code": null,
+  "fields": {
+    "manufacturer": {
+      "value": "Google",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.manufacturer",
+      "observed_at": "2026-12-07T02:17:24Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.manufacturer"
+      },
+      "reason_code": null
+    },
+    "brand": {
+      "value": "google",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.brand",
+      "observed_at": "2026-12-07T02:17:25Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.brand"
+      },
+      "reason_code": null
+    },
+    "model": {
+      "value": "Pixel 8",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.model",
+      "observed_at": "2026-12-07T02:17:25Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.model"
+      },
+      "reason_code": null
+    },
+    "model_code": {
+      "value": "shiba",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.device",
+      "observed_at": "2026-12-07T02:17:25Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.device"
+      },
+      "reason_code": null
+    },
+    "android_version": {
+      "value": "16",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.release",
+      "observed_at": "2026-12-07T02:17:26Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.build.version.release"
+      },
+      "reason_code": null
+    },
+    "api_level": {
+      "value": 36,
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.sdk",
+      "observed_at": "2026-12-07T02:17:26Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.build.version.sdk"
+      },
+      "reason_code": null
+    },
+    "firmware_version": {
+      "value": "CP1A.260505.005",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.build.display.id",
+      "observed_at": "2026-12-07T02:17:26Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.build.display.id"
+      },
+      "reason_code": null
+    },
+    "security_patch": {
+      "value": "2026-05-05",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.security_patch",
+      "observed_at": "2026-12-07T02:17:27Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.build.version.security_patch"
+      },
+      "reason_code": null
+    },
+    "processor": {
+      "value": "Tensor G3",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.soc.model",
+      "observed_at": "2026-12-07T02:17:27Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.soc.model"
+      },
+      "reason_code": null
+    },
+    "cpu_platform": {
+      "value": "zuma",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.board.platform",
+      "observed_at": "2026-12-07T02:17:28Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.board.platform"
+      },
+      "reason_code": null
+    },
+    "architectures": {
+      "value": [
+        "arm64-v8a"
+      ],
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.cpu.abilist",
+      "observed_at": "2026-12-07T02:17:28Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.cpu.abilist"
+      },
+      "reason_code": null
+    },
+    "ram_total_bytes": {
+      "value": 7940775936,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "adb.proc.meminfo",
+      "observed_at": "2026-12-07T02:17:29Z",
+      "evidence": {
+        "reference": "adb.proc.meminfo"
+      },
+      "reason_code": null
+    },
+    "data_total_bytes": {
+      "value": 117742587904,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "adb.df.data",
+      "observed_at": "2026-12-07T02:17:29Z",
+      "evidence": {
+        "reference": "adb.df.data"
+      },
+      "reason_code": null
+    },
+    "data_available_bytes": {
+      "value": 7539933184,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "adb.df.data",
+      "observed_at": "2026-12-07T02:17:29Z",
+      "evidence": {
+        "reference": "adb.df.data"
+      },
+      "reason_code": null
+    },
+    "screen_physical": {
+      "value": {
+        "width": 1080,
+        "height": 2400
+      },
+      "status": "AVAILABLE",
+      "unit": "pixels",
+      "source": "adb.wm.size",
+      "observed_at": "2026-12-07T02:17:29Z",
+      "evidence": {
+        "reference": "adb.wm.size"
+      },
+      "reason_code": null
+    },
+    "screen_override": {
+      "value": null,
+      "status": "UNKNOWN",
+      "unit": "pixels",
+      "source": "adb.wm.size",
+      "observed_at": "2026-12-07T02:17:29Z",
+      "evidence": null,
+      "reason_code": "not_available"
+    },
+    "battery_charge_percent": {
+      "value": 100.0,
+      "status": "AVAILABLE",
+      "unit": "percent",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:17:30Z",
+      "evidence": {
+        "reference": "adb.dumpsys.battery"
+      },
+      "reason_code": null
+    },
+    "battery_temperature_c": {
+      "value": 29.2,
+      "status": "AVAILABLE",
+      "unit": "celsius",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:17:30Z",
+      "evidence": {
+        "reference": "adb.dumpsys.battery"
+      },
+      "reason_code": null
+    },
+    "battery_voltage_mv": {
+      "value": 4346,
+      "status": "AVAILABLE",
+      "unit": "millivolts",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:17:30Z",
+      "evidence": {
+        "reference": "adb.dumpsys.battery"
+      },
+      "reason_code": null
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "scan_id": "943b42f8-f02a-4a3e-a807-ba4227ee664d",
+  "collector_version": "0.1.0",
+  "adb_version": "35.0.2",
+  "method": "adb",
+  "device_ref": "selected-device",
+  "started_at": "2026-12-07T02:11:04Z",
+  "completed_at": "2026-12-07T02:11:06Z",
+  "status": "INTERRUPTED",
+  "error_code": "disconnected",
+  "fields": {
+    "manufacturer": {
+      "value": "Google",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.manufacturer",
+      "observed_at": "2026-12-07T02:11:04Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.manufacturer"
+      },
+      "reason_code": null
+    },
+    "brand": {
+      "value": "google",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.brand",
+      "observed_at": "2026-12-07T02:11:04Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.brand"
+      },
+      "reason_code": null
+    },
+    "model": {
+      "value": "Pixel 8",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.model",
+      "observed_at": "2026-12-07T02:11:05Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.model"
+      },
+      "reason_code": null
+    },
+    "model_code": {
+      "value": "shiba",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.product.device",
+      "observed_at": "2026-12-07T02:11:05Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.product.device"
+      },
+      "reason_code": null
+    },
+    "android_version": {
+      "value": "16",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.release",
+      "observed_at": "2026-12-07T02:11:05Z",
+      "evidence": {
+        "reference": "adb.getprop.ro.build.version.release"
+      },
+      "reason_code": null
+    },
+    "api_level": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.sdk",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "firmware_version": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.build.display.id",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "security_patch": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.build.version.security_patch",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "processor": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.soc.model",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "cpu_platform": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.board.platform",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "architectures": {
+      "value": null,
+      "status": "ERROR",
+      "unit": null,
+      "source": "adb.getprop.ro.product.cpu.abilist",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "ram_total_bytes": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "bytes",
+      "source": "adb.proc.meminfo",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "data_total_bytes": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "bytes",
+      "source": "adb.df.data",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "data_available_bytes": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "bytes",
+      "source": "adb.df.data",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "screen_physical": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "pixels",
+      "source": "adb.wm.size",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "screen_override": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "pixels",
+      "source": "adb.wm.size",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "battery_charge_percent": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "percent",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "battery_temperature_c": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "celsius",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    },
+    "battery_voltage_mv": {
+      "value": null,
+      "status": "ERROR",
+      "unit": "millivolts",
+      "source": "adb.dumpsys.battery",
+      "observed_at": "2026-12-07T02:11:06Z",
+      "evidence": null,
+      "reason_code": "disconnected"
+    }
+  }
+}

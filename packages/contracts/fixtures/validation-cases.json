@@ -1,0 +1,1721 @@
+{
+  "fixture_environment": "synthetic-test-only",
+  "cases": [
+    {
+      "name": "measured-synthetic",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unknown-null-value",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "UNKNOWN",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": null,
+            "unit": "celsius"
+          },
+          "evidence": null,
+          "criterion": null,
+          "reason_code": "not_available"
+        }
+      }
+    },
+    {
+      "name": "unknown-no-measurement",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "UNKNOWN",
+          "method": "unavailable",
+          "source": null,
+          "source_version": null,
+          "measurement": null,
+          "evidence": null,
+          "criterion": null,
+          "reason_code": "not_available"
+        }
+      }
+    },
+    {
+      "name": "skipped",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "SKIPPED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": null,
+          "evidence": null,
+          "criterion": null,
+          "reason_code": "not_run"
+        }
+      }
+    },
+    {
+      "name": "error",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "ERROR",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": null,
+          "evidence": null,
+          "criterion": null,
+          "reason_code": "failed"
+        }
+      }
+    },
+    {
+      "name": "unsupported",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "UNSUPPORTED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": null,
+          "evidence": null,
+          "criterion": null,
+          "reason_code": "not_supported"
+        }
+      }
+    },
+    {
+      "name": "verdict-pass",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "PASS",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": "fixture.synthetic.threshold",
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "verdict-fail",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "FAIL",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": "fixture.synthetic.threshold",
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bad-version",
+      "valid": false,
+      "message": {
+        "protocol_version": "2.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unknown-type",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "DELETE_PACKAGE",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unknown-field",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        },
+        "token": "synthetic-not-a-secret"
+      }
+    },
+    {
+      "name": "extra-payload-field",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null,
+          "token": "synthetic-not-a-secret"
+        }
+      }
+    },
+    {
+      "name": "bad-session",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "bad",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bad-message-id",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "bad",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "negative-seq",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": -1,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bool-seq",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": true,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "string-seq",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": "1",
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "large-seq",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 2147483648,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "zero-attempt",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 0,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "null-attempt",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "string-attempt",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": "1",
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "missing-time",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "invalid-date",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-02-30T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "local-time",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00+03:00",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bad-test-code",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "Bad code",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "missing-nullable-field",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bad-method",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "mock",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "no-source",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": null,
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "no-source-version",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": null,
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "no-evidence",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": null,
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "measured-null",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": null,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "measured-with-reason",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": "not_run"
+        }
+      }
+    },
+    {
+      "name": "measured-unavailable",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "unavailable",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "string-measurement",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": "25",
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "bool-measurement",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": true,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unknown-unit",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "fahrenheit"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "hot-out-of-contract",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 151,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "percent-out-of-range",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 101,
+            "unit": "percent"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "fractional-bytes",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 1.5,
+            "unit": "bytes"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "negative-bytes",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": -1,
+            "unit": "bytes"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unknown-with-value",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "UNKNOWN",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": "not_available"
+        }
+      }
+    },
+    {
+      "name": "unknown-no-reason",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "UNKNOWN",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": null,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "pass-no-criterion",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "PASS",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "pass-no-value",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "PASS",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": null,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": "fixture.threshold",
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "measured-criterion",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": "fixture.threshold",
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "unsafe-evidence-path",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 25.0,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "C:/private/customer.jpg"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "zero-charge",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 0,
+            "unit": "percent"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "full-charge",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 100,
+            "unit": "percent"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "low-temperature",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": -50,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "high-temperature",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 150,
+            "unit": "celsius"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "zero-bytes",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 0,
+            "unit": "bytes"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "exact-byte-limit",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "fixture.synthetic",
+          "source_version": "1.0.0",
+          "measurement": {
+            "value": 9007199254740991,
+            "unit": "bytes"
+          },
+          "evidence": {
+            "reference": "fixture.synthetic"
+          },
+          "criterion": null,
+          "reason_code": null
+        }
+      }
+    },
+    {
+      "name": "hello",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "HELLO",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "client_version": "0.1.0",
+          "nonce": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "capabilities": [
+            "battery.temperature"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hello-with-test",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "HELLO",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "client_version": "0.1.0",
+          "nonce": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "capabilities": [
+            "battery.temperature"
+          ]
+        }
+      }
+    },
+    {
+      "name": "hello-too-many-capabilities",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "HELLO",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "client_version": "0.1.0",
+          "nonce": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "capabilities": [
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature",
+            "battery.temperature"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ack",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "ACK",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "ack_message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "ack-test-pair",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "ACK",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "ack_message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "ack-half-pair",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "ACK",
+        "test_code": null,
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "ack_message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "session_complete",
+      "valid": true,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "SESSION_COMPLETE",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "reason": "cancelled"
+        }
+      }
+    },
+    {
+      "name": "session_complete-with-test",
+      "valid": false,
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "seq": 0,
+        "type": "SESSION_COMPLETE",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "reason": "cancelled"
+        }
+      }
+    }
+  ]
+}

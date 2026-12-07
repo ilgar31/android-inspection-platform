@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "scan_id": "11111111-1111-4111-8111-111111111111",
+  "collector_version": "0.1.0",
+  "adb_version": "35.0.2",
+  "method": "adb",
+  "device_ref": "selected-device",
+  "started_at": "2026-12-07T09:00:00Z",
+  "completed_at": "2026-12-07T09:00:00Z",
+  "status": "COMPLETE",
+  "error_code": null,
+  "fields": {
+    "manufacturer": {
+      "value": "Fixture OEM",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "brand": {
+      "value": "Fixture",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "model": {
+      "value": "Fixture Phone",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "model_code": {
+      "value": "fixture",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "android_version": {
+      "value": "14",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "api_level": {
+      "value": 34,
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "firmware_version": {
+      "value": "TEST.BUILD",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "security_patch": {
+      "value": "2026-01-05",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "processor": {
+      "value": "Fixture SoC",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "cpu_platform": {
+      "value": "fixture-platform",
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "architectures": {
+      "value": [
+        "arm64-v8a"
+      ],
+      "status": "AVAILABLE",
+      "unit": null,
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "ram_total_bytes": {
+      "value": 8589934592,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "data_total_bytes": {
+      "value": 68719476736,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "data_available_bytes": {
+      "value": 51539607552,
+      "status": "AVAILABLE",
+      "unit": "bytes",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "screen_physical": {
+      "value": {
+        "width": 1080,
+        "height": 2400
+      },
+      "status": "AVAILABLE",
+      "unit": "pixels",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "screen_override": {
+      "value": {
+        "width": 720,
+        "height": 1600
+      },
+      "status": "AVAILABLE",
+      "unit": "pixels",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "battery_charge_percent": {
+      "value": 80.0,
+      "status": "AVAILABLE",
+      "unit": "percent",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "battery_temperature_c": {
+      "value": 31.5,
+      "status": "AVAILABLE",
+      "unit": "celsius",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    },
+    "battery_voltage_mv": {
+      "value": 4200,
+      "status": "AVAILABLE",
+      "unit": "millivolts",
+      "source": "fixture.synthetic",
+      "observed_at": "2026-12-07T09:00:00Z",
+      "evidence": {
+        "reference": "fixture.synthetic"
+      },
+      "reason_code": null
+    }
+  }
+}
