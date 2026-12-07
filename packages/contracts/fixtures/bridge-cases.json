@@ -1,0 +1,786 @@
+{
+  "fixture_environment": "synthetic-test-only",
+  "cases": [
+    {
+      "name": "hello",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "HELLO",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "app_version": "0.2.0",
+          "android_api": 36,
+          "capabilities": [
+            "battery.basic"
+          ]
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "session_start",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "SESSION_START",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {}
+      },
+      "valid": true
+    },
+    {
+      "name": "session_ready",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "SESSION_READY",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {}
+      },
+      "valid": true
+    },
+    {
+      "name": "ack",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "ACK",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "ack_message_id": "22222222-2222-4222-8222-222222222222"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "heartbeat",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "HEARTBEAT",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "reply": false
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "session_complete",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "SESSION_COMPLETE",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "reason": "completed"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "error",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "ERROR",
+        "test_code": null,
+        "attempt": null,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "code": "CONSENT_DENIED"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "test_start",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_START",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command": "battery.basic"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "temperature",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.charge",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.charge",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 0.0,
+          "unit": "percent",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.voltage",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.voltage",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 4200.0,
+          "unit": "millivolts",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.present",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.present",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": true,
+          "unit": "boolean",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.technology",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.technology",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": "Li-ion",
+          "unit": "text",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.charging_state",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.charging_state",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": "full",
+          "unit": "state",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "battery.power_source",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.power_source",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": "usb",
+          "unit": "state",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "unknown",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "UNKNOWN",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": null,
+          "unit": "celsius",
+          "evidence": null,
+          "reason_code": "not_available"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "version",
+      "message": {
+        "protocol_version": "1.0.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "sid",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "bad",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "bool-seq",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": true,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "time",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-02-30T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "attempt",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 2,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "unit",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "percent",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "null-measured",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": null,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "no-evidence",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": null,
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "too-hot",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 151.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "string-number",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": "25",
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "fake-source",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "adb",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "extra",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null,
+          "secret": "test-only"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "quoted-api",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": "36",
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "bool-attempt",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": true,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "float-attempt",
+      "message": {
+        "protocol_version": "1.1.0",
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "message_id": "22222222-2222-4222-8222-222222222222",
+        "seq": 0,
+        "type": "TEST_RESULT",
+        "test_code": "battery.temperature",
+        "attempt": 1.0,
+        "timestamp": "2026-12-07T09:00:00Z",
+        "payload": {
+          "command_message_id": "22222222-2222-4222-8222-222222222222",
+          "sample_id": "11111111-1111-4111-8111-111111111111",
+          "test_version": "1.0.0",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "android_api": 36,
+          "value": 25.0,
+          "unit": "celsius",
+          "evidence": "android.action_battery_changed",
+          "reason_code": null
+        }
+      },
+      "valid": false
+    }
+  ]
+}

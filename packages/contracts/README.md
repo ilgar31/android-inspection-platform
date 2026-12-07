@@ -1,5 +1,8 @@
 # USB/result contract 1.0.0 — MVP-01
 
+Historical v1.0 remains supported by its validator/fixtures. Working APK sessions
+use the additive **1.1.0** bridge described below; v1.0 does not silently accept v1.1.
+
 Development contract, not a working USB channel. Python models in
 `src/inspection_contracts/models.py` produce `v1/message.schema.json` with
 `scripts/export-schema.py`. The exported Draft 2020-12 schema ships in the wheel.
@@ -105,3 +108,101 @@ and per-field availability; cross-field ordering checks also require Python mode
 `scripts/export-schema.py` exports both schemas; tests detect schema drift.
 `fixtures/device-snapshot.synthetic.json` is test-only. Real redacted evidence is
 kept separately under `docs/progress/evidence/mvp-03/` and is never a mock backend.
+
+## Working APK bridge 1.1.0 — MVP-04
+
+Models: `inspection_contracts/bridge.py`, Kotlin `BridgeContracts.kt`; exported
+schema: `v1_1/message.schema.json`. Python `parse_bridge` and Kotlin decode are
+authoritative for cross-field semantics (unit/test/value/provenance association).
+The schema describes message/payload shapes; it does not replace state-machine
+and cross-field validation. Old v1.0 schemas and fixtures are unchanged.
+
+### Framing and messages
+
+One compact UTF-8 JSON object per frame: 4-byte unsigned big-endian length,
+then 1..65,536 bytes. Reject bad encoding, duplicate keys, non-finite numbers,
+unknown fields/types/versions and excessive nesting. Fragmented reads retain the
+partial header/body; EOF is connection loss. Length is checked before allocation.
+Times are UTC whole seconds. Session/message IDs are lower-case UUIDs.
+`seq` is monotonic per sender; `attempt` is exactly integer 1 for the one basic test,
+null for control messages. Unknown versions fail closed, without downgrade.
+
+| Type | Direction | Payload / action |
+| --- | --- | --- |
+| HELLO | APK → PC | app_version=0.2.0, android_api, capabilities=[battery.basic] |
+| SESSION_START | PC → APK | empty; starts consent waiting, not measurement |
+| SESSION_READY | APK → PC | empty; owner has pressed the visible consent button |
+| TEST_START | PC → APK | battery.basic, attempt 1; one API sample only |
+| TEST_RESULT | APK → PC | seven readings, linked to command_message_id/sample_id |
+| ACK | both | ack_message_id; ACK/heartbeat are not themselves ACKed |
+| HEARTBEAT | both | reply=false ping, reply=true response |
+| SESSION_COMPLETE | PC → APK | completed/cancelled/error; APK ACKs and closes |
+| ERROR | APK → PC | CONSENT_DENIED, APP_BACKGROUND, INVALID_MESSAGE or MEASUREMENT_FAILED |
+
+Results: battery.charge (percent), battery.temperature (celsius), battery.voltage
+(millivolts), battery.charging_state (enum), battery.power_source (enum),
+battery.present (boolean), battery.technology (bounded text). One snapshot produces
+seven results, including explicit UNKNOWN/null for unavailable fields. All results
+must match the pending command, attempt, one sample_id and negotiated session/API.
+Source is `android.action_battery_changed`, method android_api, test/source adapter
+version 1.0.0. MEASURED requires an actual value and evidence reference; UNKNOWN/ERROR
+requires null, no evidence and a reason. No PASS/health interpretation or ADB fallback.
+
+Pending non-heartbeat/non-ACK messages may be retransmitted twice after 2 seconds,
+preserving all fields/message_id. Identical duplicate IDs are ACKed but not applied
+twice; changed content with the same ID is rejected. Unknown lower seq is rejected.
+Deduplication is bounded to 256 messages/session. APK permits one TEST_START;
+a repeated transport delivery is deduplicated, a different second command is refused.
+
+### Bootstrap and authentication
+
+Bench checks the independently pinned APK certificate/package before creating a
+session, and binds its listener exclusively to 127.0.0.1. A separate randomized
+phone port is mapped only on the chosen transport, using reverse --no-rebind.
+An existing mapping is not overwritten. There is no LAN listener or central API.
+
+Bootstrap: protocol_version, session_id, phone port, random 32-byte token. It is
+written via bounded stdin/run-as to the private files directory of our verified
+debuggable package, mode 0600, then atomically renamed. APK reads/deletes the file.
+The token is never put in launch extras, command arguments, output, receipt or
+diagnostic results. This bootstrap requires a debug APK; release deployment needs
+a separately agreed mechanism and signing key. No root/bypass.
+
+Pre-auth frames are separate from diagnostic messages:
+
+1. AUTH_INIT: protocol_version, session_id, fresh 32-byte hex client_nonce.
+2. AUTH_CHALLENGE: fresh server_nonce and server proof.
+3. AUTH_PROOF: client proof.
+4. AUTH_OK: only after successful proof; token becomes used and cannot reconnect.
+
+Proof is HMAC-SHA256 with the token as key, lowercase hex output, ASCII input:
+`role|1.1.0|session_id|client_nonce|server_nonce`, role `server` or `client`.
+Constant-time proof comparison; shared synthetic golden vectors test Python/Kotlin.
+Token expires on PC monotonic clock after 60 seconds; each handshake read is bounded
+to 5 seconds, at most three candidate connections. After authentication listener
+closes; only that socket can carry results. This is peer authentication on local
+USB/loopback, not encryption of the battery payload.
+
+### Loss, lifecycle and cleanup
+
+PC checks the selected transport/serial/model/product before operations and at
+least once a second during the exchange; Android API level is checked again in HELLO.
+Serial is in process memory/private cleanup receipt only, not the result report.
+Both peers heartbeat every 2 seconds; 8 seconds without valid traffic terminates
+work. Consent wait is 60 seconds; APK session is bounded to 120 seconds. App onStop
+closes the socket, no foreground/background service is started. Lost USB invalidates
+the ticket and session. No automatic reconnect/resume or switch to another phone;
+a new run creates a new UUID/token after cleanup.
+
+`session.py` closes owned sockets in finally; removes only the owned reverse mapping
+and an independently reverified own package. Failed cleanup is PENDING. A private,
+cleanup-only receipt and per-device lock survive PC/USB failure. They contain no
+token or results, stay outside Git, and must match expected device, package, pinned
+certificate and lock before deletion is attempted. Successful cleanup removes both.
+APK cannot uninstall itself if USB is lost: owner reconnects the same device and
+runs the explicit cleanup command. Never claim removal while the device is absent.
+
+Reports contain only technical values and session/command metadata.
+`bridge-cases.json` and `bridge-auth.synthetic.json` are synthetic test fixtures,
+not real tokens or hardware evidence. Real physical reports are separately stored
+under `docs/progress/evidence/mvp-04/`.

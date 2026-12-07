@@ -64,3 +64,17 @@ def test_cli_unicode_help_works_in_ascii_pipe(monkeypatch):
     result = ProcessRunner().run([sys.executable, "-m", "desktop_bench", "adb", "--help"])
     assert result.returncode == 0
     assert "без установки APK" in result.stdout
+
+
+def test_bounded_bootstrap_stdin_does_not_change_arguments():
+    result = ProcessRunner().run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; print(len(sys.stdin.buffer.read()))",
+        ],
+        input_data=b"synthetic-private-bootstrap",
+    )
+    assert result.stdout.strip() == "27"
+    with pytest.raises(ValueError):
+        ProcessRunner().run([sys.executable], input_data=b"x" * 4097)

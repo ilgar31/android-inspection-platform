@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.1.0",
+  "session_id": "af2daaac-9031-4ecd-8b97-9e29de584ff0",
+  "package": "org.androidinspection.diagnostics",
+  "apk_sha256": "45f553fafa0bf603de88c4ede92e8d7916aea5c3ba5700ae7f76b686ca783b3b",
+  "status": "ERROR",
+  "error_code": "CONSENT_DENIED",
+  "results": [],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  }
+}

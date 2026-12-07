@@ -13,6 +13,10 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "apk":
+        from .android_bridge.cli import main as apk_main
+
+        return apk_main(arguments[1:])
     if arguments and arguments[0] == "adb":
         from .adb.cli import main as adb_main
 

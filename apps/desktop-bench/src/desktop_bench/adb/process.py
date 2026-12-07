@@ -61,9 +61,18 @@ class ProcessRunner:
             if actual != protocol:
                 raise AdbError("ADB_SERVER_VERSION_CONFLICT")
 
-    def run(self, argv: list[str], *, timeout: float = 5, max_output: int = 65536) -> Output:
+    def run(
+        self,
+        argv: list[str],
+        *,
+        timeout: float = 5,
+        max_output: int = 65536,
+        input_data: bytes | None = None,
+    ) -> Output:
         if timeout <= 0 or max_output < 1:
             raise ValueError("positive process limits required")
+        if input_data is not None and (not isinstance(input_data, bytes) or len(input_data) > 4096):
+            raise ValueError("bounded bootstrap input required")
         environment = os.environ.copy()
         for key in (
             "ADB_SERVER_SOCKET",
@@ -76,7 +85,7 @@ class ProcessRunner:
             process = subprocess.Popen(
                 argv,
                 shell=False,
-                stdin=subprocess.DEVNULL,
+                stdin=subprocess.PIPE if input_data is not None else subprocess.DEVNULL,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 env=environment,
@@ -109,6 +118,20 @@ class ProcessRunner:
         ]
         for thread in threads:
             thread.start()
+        writer = None
+        if input_data is not None:
+
+            def write_input():
+                try:
+                    process.stdin.write(input_data)
+                    process.stdin.flush()
+                except (OSError, ValueError):
+                    pass
+                finally:
+                    process.stdin.close()
+
+            writer = threading.Thread(target=write_input, daemon=True)
+            writer.start()
         timed_out = False
         cancelled = False
         try:
@@ -123,6 +146,8 @@ class ProcessRunner:
             process.wait()
         for thread in threads:
             thread.join(timeout=1)
+        if writer is not None:
+            writer.join(timeout=1)
         if any(thread.is_alive() for thread in threads):
             raise AdbError("ADB_EXEC_FAILED")
         try:

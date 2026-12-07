@@ -1,0 +1,458 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.1.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "seq": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "type": {
+      "enum": [
+        "HELLO",
+        "SESSION_START",
+        "SESSION_READY",
+        "TEST_START",
+        "TEST_RESULT",
+        "ACK",
+        "HEARTBEAT",
+        "SESSION_COMPLETE",
+        "ERROR"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "test_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Test Code"
+    },
+    "attempt": {
+      "anyOf": [
+        {
+          "const": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt"
+    },
+    "timestamp": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "title": "Timestamp",
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "session_id",
+    "message_id",
+    "seq",
+    "type",
+    "test_code",
+    "attempt",
+    "timestamp",
+    "payload"
+  ],
+  "title": "BridgeMessage",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:android-inspection:usb:1.1.0",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "HELLO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "app_version": {
+                "const": "0.2.0",
+                "title": "App Version",
+                "type": "string"
+              },
+              "android_api": {
+                "maximum": 999,
+                "minimum": 26,
+                "title": "Android Api",
+                "type": "integer"
+              },
+              "capabilities": {
+                "items": {
+                  "const": "battery.basic",
+                  "type": "string"
+                },
+                "title": "Capabilities",
+                "type": "array"
+              }
+            },
+            "required": [
+              "app_version",
+              "android_api",
+              "capabilities"
+            ],
+            "title": "Hello",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_START"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {},
+            "title": "Empty",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_READY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {},
+            "title": "Empty",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_START"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "const": "battery.basic",
+                "title": "Command",
+                "type": "string"
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "title": "Start",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_RESULT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "sample_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Sample Id",
+                "type": "string"
+              },
+              "test_version": {
+                "const": "1.0.0",
+                "title": "Test Version",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "MEASURED",
+                  "UNKNOWN",
+                  "ERROR"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "method": {
+                "const": "android_api",
+                "title": "Method",
+                "type": "string"
+              },
+              "source": {
+                "const": "android.action_battery_changed",
+                "title": "Source",
+                "type": "string"
+              },
+              "source_version": {
+                "const": "1.0.0",
+                "title": "Source Version",
+                "type": "string"
+              },
+              "android_api": {
+                "maximum": 999,
+                "minimum": 26,
+                "title": "Android Api",
+                "type": "integer"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Value"
+              },
+              "unit": {
+                "enum": [
+                  "percent",
+                  "celsius",
+                  "millivolts",
+                  "state",
+                  "boolean",
+                  "text"
+                ],
+                "title": "Unit",
+                "type": "string"
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "const": "android.action_battery_changed",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Evidence"
+              },
+              "reason_code": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "not_available",
+                      "permission_denied",
+                      "failed"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Reason Code"
+              }
+            },
+            "required": [
+              "command_message_id",
+              "sample_id",
+              "test_version",
+              "status",
+              "method",
+              "source",
+              "source_version",
+              "android_api",
+              "value",
+              "unit",
+              "evidence",
+              "reason_code"
+            ],
+            "title": "Reading",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ACK"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "ack_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Ack Message Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "ack_message_id"
+            ],
+            "title": "Ack",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "HEARTBEAT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "reply": {
+                "title": "Reply",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "reply"
+            ],
+            "title": "Heartbeat",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_COMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "enum": [
+                  "completed",
+                  "cancelled",
+                  "error"
+                ],
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "title": "Complete",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ERROR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "CONSENT_DENIED",
+                  "APP_BACKGROUND",
+                  "INVALID_MESSAGE",
+                  "MEASUREMENT_FAILED"
+                ],
+                "title": "Code",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "title": "Error",
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

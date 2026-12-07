@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-07T03:01:08Z",
+  "recovery": [
+    {
+      "status": "COMPLETE",
+      "errors": []
+    }
+  ],
+  "own_package_present": false,
+  "reverse_mapping_count": 0,
+  "remaining_receipt_count": 0,
+  "remaining_lock_count": 0
+}

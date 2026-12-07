@@ -170,6 +170,143 @@ version учитывает Windows CRLF. Ошибка синтаксиса PnP-�
   MVP-04 не начинать без отдельного подтверждения Ильгара. active_stage=R1,
   next_stage_approval=NOT_GRANTED, last_verified_commit=NONE сохранены.
 
+## 2026-12-07 — закрытие MVP-03 по подтверждению Ильгара
+
+- Источник физического доказательства: сообщение Ильгара в этом чате: «Со вторым физическим Android-устройством я сам проверил, все ок. Отметь MVP-03 как DONE».
+- MVP-03 переведён REVIEW → **DONE** по явному подтверждению владельца о самостоятельной проверке ранее открытого критерия со вторым Android. Codex повторно этот физический сценарий не выполнял. Модель/версия второго устройства, отдельные команды, raw logs и время испытания владельцем не предоставлены; не выдумывались. Универсальная совместимость и реальные offline/driver-error сценарии этим не заявлены.
+- Историческая запись MVP-03 выше сохраняет состояние на момент выполнения. Ранее полученные 198 Python / 74 Kotlin checks и обезличенный Pixel 8 evidence не заменены новым фиктивным прогоном.
+- На preflight следующей задачи: HEAD `df6f8cc` (`feat: implement MVP-03 USB and ADB integration`), main ahead 1, рабочее дерево чистое до этой правки. Коммит уже существовал до текущего запуска; Codex не выполнял commit/push/tag.
+- Ильгар разрешил MVP-04 в R1 с отдельным условием: сначала подробный технический план, код только после подтверждения. В текущем запуске прочитаны правила/требования и рабочие Python/Kotlin-компоненты. Python 3.13.14, JBR 21.0.4, SDK ADB 35.0.2 доступны; read-only список ADB содержит одно устройство в состоянии device. APK не устанавливался/не запускался/не удалялся, reverse/listener/сессия не создавались; сборки и новые тесты не запускались.
+- Изменения сейчас только документационные: CURRENT_STAGE, этот журнал, текущий статус в README и evidence index. active_stage=R1, stage_status=IN_PROGRESS, next_stage_approval=NOT_GRANTED сохранены; MVP-04 остаётся TODO до подтверждения плана.
+
+## 2026-12-07 — R1 — MVP-04
+
+- Исполнитель: Codex; подробный технический план подтверждён Ильгаром в чате.
+  Разрешены только MVP-04/R1 и тестовый Pixel. Перед физическим запуском Ильгар
+  подтвердил готовность телефона; кнопки согласия/Стоп, отключение кабеля и RSA
+  выполнял сам владелец. Root/обход разрешений/личные данные не использовались.
+- Базовый HEAD `df6f8cc`; предыдущие документационные правки закрытия MVP-03
+  сохранены. **Commit/push/tag не выполнялись**, last_verified_commit=NONE.
+- Итог: **MVP-04 DONE**: собственный APK 0.2.0, реальные параметры Android API через
+  протокол 1.1.0 и ADB reverse, повторы/отмена/USB loss/cleanup подтверждены на Pixel.
+  R1 остаётся IN_PROGRESS, MVP-02 TODO, R2/R3/R4 закрыты.
+
+### Файлы и реализованный цикл
+
+- `desktop_bench/android_bridge/{apk,wire,session,cli}.py`, `__init__.py`, публичный
+  `signer.sha256`: APK inspection/signature pin, операции только своего пакета,
+  length-framed socket, HMAC bootstrap, временная сессия, receipt и адресный cleanup.
+- `desktop_bench/cli.py`: dispatch apk inspect/run/cleanup. Старые JSON validator и
+  adb doctor/devices/scan сохранены. `adb/process.py`: дополнительный ограниченный
+  stdin (до 4096 bytes) для приватного bootstrap; прежние defaults/лимиты сохранены.
+- Kotlin `BridgeContracts.kt`, `BridgeClient.kt`, `BatteryReader.kt`, дополнения
+  MainActivity, manifest INTERNET и версия 0.2.0/code 2. Существующий модуль app,
+  minSdk26/compile-target35, без новых модулей/библиотек/служб. `Contracts.checkKeys`
+  изменён private → internal для переиспользования строгой проверки JSON; поведение
+  v1.0 не менялось, прежние тесты сохранены.
+- `inspection_contracts/bridge.py`, ресурс `v1_1/message.schema.json`, общие
+  `bridge-cases.json` и `bridge-auth.synthetic.json`, Python/Kotlin tests.
+  v1.0 и DeviceSnapshot 1.0 независимы и сохраняют совместимость.
+- `pyproject.toml` и `scripts/export-schema.py`: упаковка новых модулей, pin/schema и
+  экспорт новой схемы. README, contracts README, DEPENDENCIES, CURRENT_STAGE и
+  `docs/progress/evidence/mvp-04/` обновлены.
+
+Цикл: выбранный авторизованный transport → локальный APK signature/package/minSdk
+preflight → проверка уже установленного собственного пакета → явное согласие
+оператора → install → reverse --no-rebind → bootstrap через stdin/run-as своего
+debuggable пакета → видимый Activity → HMAC handshake → согласие на телефоне →
+TEST_START battery.basic → семь TEST_RESULT → ACK/SESSION_COMPLETE → закрытие
+сокетов → удаление собственного reverse/package → проверка отсутствия.
+
+Listener только 127.0.0.1, без центрального API. Токен 32 bytes, TTL 60 s,
+одноразовый; не попадает в am extras/argv/логи/отчёт. HMAC с разделением client/server
+и nonce проверяет обе стороны; это аутентификация, не шифрование показаний. Локальный
+bootstrap-файл читается и удаляется APK. Heartbeat 2 s / timeout 8 s, consent 60 s,
+APK lifetime до 120 s. Новая сессия требует нового UUID/token, автоматического
+resume/switch на другой аппарат нет. Вывод/JSON ограничен 65 536 bytes на frame.
+
+Результаты содержат только батарею, technical provenance, session/message/attempt,
+source/version/API/time/evidence; неизвестное null/UNKNOWN, без ADB fallback и PASS.
+При ошибке очистка вызывается в finally; PENDING сохраняется честно. Receipt с
+локальным serial/пакетом/сертификатом/mapping находится вне Git, без токена и
+измерений. Чужой сертификат/пакет/mapping не удаляется. После восстановления USB
+очистка выполняется отдельно, без повторного измерения.
+
+### Автоматические и регрессионные проверки
+
+| Команда / сценарий | Факт |
+| --- | --- |
+| `.venv/Scripts/python.exe -m ruff check .` / `-m ruff format --check .` | exit 0; финально 39 Python-файлов отформатированы |
+| `.\scripts\check.ps1 -PythonOnly` | exit 0; **264 passed**, wheel собран, diff check; Android в этом отдельном прогоне NOT_RUN, проверен отдельной командой ниже |
+| `gradlew.bat -p apps/android-diagnostics --no-daemon --console=plain testDebugUnitTest lintDebug assembleDebug` с JBR21/SDK | exit 0, финальный BUILD SUCCESSFUL 54s |
+| Kotlin/JVM XML | **107 tests / 0 failures / 0 errors / 0 skipped**: прежние 74 + 31 общих bridge-case + 2 Battery/HMAC tests |
+| Android lint | **0 ошибок / 6 предупреждений**: AGP version ×3, DataExtractionRules, MissingApplicationIcon, UnusedResources (старый skeleton_notice) |
+| `pip install --no-deps --force-reinstall dist/android_inspection_r1-0.1.0-py3-none-any.whl` | exit 0, только проектная .venv; новых зависимостей нет |
+| `pip check` | exit 0, No broken requirements found |
+| Установленный wheel из `.cache`, вне исходников: apk inspect | exit 0, итоговый APK/certificate/API36 проверены; после cleanup installed=false |
+| Установленный wheel: прежняя JSON validation и adb devices | exit 0, старый функционал работает; serial в выводе замаскирован |
+| Установленный wheel: apk run --owner-consent --json | реальный Pixel, **exit 0 / COMPLETE / cleanup COMPLETE**, финальный артефакт |
+| Финальный Ruff/format, git diff --check и аудит артефактов/evidence | exit 0; код wheel совпадает с исходниками, v1.0/DeviceSnapshot сохранены, fixtures не включены в wheel, в Git-кандидатах/evidence нет serial подключённого телефона, реального токена/handshake proofs или приватного ключа |
+| Независимая финальная проверка устройства | собственного пакета нет, reverse mappings пусты, cleanup receipt/lock отсутствуют |
+
+Тесты охватывают framing/fragmentation/лимит/UTF-8, strict JSON и версионирование,
+согласованные Python/Kotlin DTO и HMAC vectors, чужую сессию/истёкший/повторный секрет,
+seq/dedup/ACK/retry, heartbeat timeout, consent gate, подпись/пакет/minSdk, ошибки
+install/reverse/bootstrap/start, disconnect, поддельный receipt, незавершённый
+cleanup и recovery. Интеграционный тест использует реальные локальные сокеты с
+синтетическим APK-peer; он не выдаётся за физическое испытание. Старые 198 тестов
+MVP-01/03 входят в общий набор. Ошибка PackageManager «пакет отсутствует» (exit 1 и
+пустые stdout/stderr) обработана отдельно; minSdkVersion SDK35 и Windows CRLF
+учтены при разборе SDK output.
+
+### Физическая приёмка — Pixel 8, Android 16 / API 36
+
+ADB SDK 35.0.2; пакет `org.androidinspection.diagnostics`; Kotlin app 0.2.0.
+
+| Проверка | Реальный результат / evidence |
+| --- | --- |
+| Первый install/start/consent/Android API/roundtrip/uninstall | COMPLETE, 7 MEASURED, cleanup COMPLETE; pixel8-roundtrip-1.json |
+| Повторный запуск | COMPLETE, новые session/sample IDs, cleanup COMPLETE; pixel8-roundtrip-2.json |
+| «Стоп» до измерения | ERROR / CONSENT_DENIED, 0 результатов, cleanup COMPLETE; pixel8-cancel.json |
+| USB loss при открытом APK до согласия | INTERRUPTED / DEVICE_NOT_FOUND, cleanup PENDING; pixel8-usb-loss.json |
+| Android после USB loss | Ильгар подтвердил текст о потере связи/отклонённом подключении; APK не продолжил измерение |
+| Подключение/RSA и cleanup receipt | COMPLETE; пакет отсутствует, reverse=0, receipt=0, lock=0; pixel8-usb-recovery-cleanup.json |
+| Финальный wheel + финальный APK | CLI exit 0, COMPLETE, 7 Android API readings, cleanup COMPLETE; pixel8-final-installed-cli.json |
+
+Финальные показания: заряд **100%**, температура **32.8°C**, напряжение **4341 mV**,
+charging_state **not_charging**, power_source **usb**, present **true**, technology
+**Li-ion**. Это значения в момент запроса, не оценка исправности/SOH. Разные сборки
+в ходе разработки идентифицированы apk_sha256 в каждом report; финальный
+положительный тест выполнен именно итоговым установленным wheel и итоговым APK.
+
+Evidence — [перечень](evidence/mvp-04/README.md), только обезличенные JSON, без
+serial, bootstrap, handshake proofs или cleanup receipts. Частные файлы очистки
+после восстановления удалены. Новых действий на телефоне после финального цикла
+не требуется; APK удалён, USB-отладку/доверие владелец может штатно выключить.
+
+### Итоговые локальные артефакты
+
+| Файл | Размер bytes | SHA-256 |
+| --- | --- | --- |
+| `dist/android_inspection_r1-0.1.0-py3-none-any.whl` | 43681 | `0cc4947089acb051f23d576211080d8e5728045e66c03d157e3f49f0e26273ac` |
+| `apps/android-diagnostics/app/build/outputs/apk/debug/app-debug.apk` | 1194174 | `45f553fafa0bf603de88c4ede92e8d7916aea5c3ba5700ae7f76b686ca783b3b` |
+| `packages/contracts/src/inspection_contracts/v1_1/message.schema.json` | 11170 | `d6a0a98585ae515ba9f92f8aac752bad3685d12be8daad17450c5e4eb4dc9b26` |
+
+### Ограничения / следующий шаг
+
+- Debug APK/run-as bootstrap, закреплённый существующий сертификат: не release-
+  дистрибутив и не согласованный ключ поставки. Ключ не находится в Git. При
+  несовпадении подписи — отказ, без ослабления проверки.
+- Реальная проверка MVP-04 выполнена на одном Pixel. Другие OEM/версии Android,
+  второй Windows-ПК и одновременный APK-канал двух телефонов не испытывались;
+  адресация/изоляция дополнительно покрыты автоматикой и MVP-03, универсальная
+  совместимость не заявлена. Ошибки установки/подписи/разрешений воспроизводились
+  в тестах, защита телефона для этого не менялась.
+- Нагрузка, камеры, тач и остальные задачи R2 отсутствуют. Сервер, БД, React,
+  полный Windows UI, производственная авторизация и сбор цен не начинались.
+- MVP-02 остаётся TODO. R1 не закрывается автоматически; далее только отдельный
+  выбор исследования MVP-02/подготовки показа в R1. Допуска R2 нет.
+
 ## Шаблон записи
 - Дата, этап, ID, исполнитель:
 - Изменённые файлы / контракт:

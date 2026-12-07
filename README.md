@@ -1,6 +1,90 @@
 # Android Inspection Platform — стенд R1 и документация v1.3
 
-Внутренняя self-hosted система диагностики и оценки Android-смартфонов для нескольких торговых точек. Реализованы каркас MVP-01 и базовый read-only ADB-скан MVP-03. Физическая приёмка MVP-03 пока не завершена: нет второго телефона для проверки изоляции. Это стенд разработки, не готовый продукт и не offline-режим. APK-обмен MVP-04 не реализован.
+Внутренняя self-hosted система диагностики и оценки Android-смартфонов для нескольких торговых точек. Реализованы MVP-01, MVP-03 и прототип MVP-04: собственный APK, батарея через Android API, авторизованная USB-сессия и cleanup. Это стенд разработки R1, не готовый продукт и не offline-режим. Исследование цен MVP-02 ещё не выполнено, рубеж R1 не принят.
+
+## Собственный APK и USB roundtrip — MVP-04
+
+Проверено на тестовом Pixel 8 / Android 16 (API 36) с разрешения владельца. APK
+`org.androidinspection.diagnostics`, версия **0.2.0**, работает только пока виден
+его экран. Установка и последующее удаление разрешаются явно; перед чтением батареи
+владелец нажимает **«Разрешить диагностику»** на телефоне. «Стоп» отменяет проверку.
+Мастер диагностики, фоновые службы и тесты R2 отсутствуют.
+
+Собрать APK и Python wheel, выполнить регрессию и установить новый CLI в проектную `.venv`:
+
+```powershell
+Set-Location 'C:\Users\Mi\Projects\android-inspection-platform'
+.\scripts\check.ps1 -JdkPath 'C:\Program Files\Android\Android Studio\jbr' -SdkPath "$env:LOCALAPPDATA\Android\Sdk"
+.\.venv\Scripts\python.exe -m pip install --no-deps --force-reinstall dist/android_inspection_r1-0.1.0-py3-none-any.whl
+```
+
+Далее подключите разблокированный тестовый телефон data-кабелем, включите штатную
+USB-отладку и подтвердите RSA-запрос. В PowerShell:
+
+```powershell
+$apkPath = 'apps/android-diagnostics/app/build/outputs/apk/debug/app-debug.apk'
+.\.venv\Scripts\python.exe -m desktop_bench adb devices --show-serials
+$phoneSerial = Read-Host 'Serial выбранного тестового телефона'
+.\.venv\Scripts\python.exe -m desktop_bench apk inspect --serial $phoneSerial --apk $apkPath
+.\.venv\Scripts\python.exe -m desktop_bench apk run --serial $phoneSerial --apk $apkPath --owner-consent --json
+```
+
+`inspect` не устанавливает приложение: проверяет подпись локального APK, package,
+minSdk/версию, Android выбранного телефона и наличие собственного пакета. `run`
+показывает ход установки в stderr, запускает APK и ждёт нажатия кнопки на телефоне.
+Затем возвращает JSON в stdout и удаляет собственный пакет/канал. Без `--json`
+показывается краткий читаемый результат. Без `--owner-consent` установки нет.
+
+Доступны `--adb-path`, `--server-port`, `--sdk-path`, `--jdk-path`; глобальный PATH
+не меняется. Нужны существующие SDK Build Tools 35.0.1 и JDK; tools/dependencies не
+загружаются командой run. MinSdk=26, compile/target=35. Физически проверен API 36;
+совместимость со всем диапазоном Android 8–16+ не заявлена.
+
+**Результат:** семь показаний из ACTION_BATTERY_CHANGED: заряд (%), температура (°C),
+напряжение (mV), состояние зарядки, источник питания, наличие и технология батареи.
+У каждого — session/message ID, attempt, источник/версия, Android API, время,
+MEASURED/UNKNOWN/ERROR, единица, evidence reference или причина. Нет значения — null;
+нет ADB fallback, SOH или автоматического PASS исправности.
+
+Сводка COMPLETE/PARTIAL означает завершённый обмен, ERROR — ошибку (включая
+CONSENT_DENIED при «Стоп»), INTERRUPTED — потерю транспорта/heartbeat, CANCELLED —
+Ctrl+C на ПК. Exit 0 только при COMPLETE/PARTIAL **и** cleanup COMPLETE; exit 2 —
+preflight/нет согласия; exit 3 — ошибка, отмена или незавершённая очистка.
+Состояние измерений и состояние cleanup проверяются отдельно.
+
+### Потеря USB и восстановление очистки
+
+При отключении APK сам закрывает работу по EOF/heartbeat, не продолжает новые
+измерения и не переподключается. Bench инвалидирует сессию; чужой телефон не
+выбирается. При недоступном USB невозможно удалить APK немедленно: будет **PENDING**,
+а в stderr — путь к cleanup receipt. После подключения того же телефона и RSA:
+
+```powershell
+.\.venv\Scripts\python.exe -m desktop_bench apk cleanup --serial $phoneSerial --apk $apkPath --receipt 'ПОЛНЫЙ_ПУТЬ_ИЗ_СООБЩЕНИЯ.json'
+.\.venv\Scripts\python.exe -m desktop_bench apk inspect --serial $phoneSerial --apk $apkPath
+```
+
+Ожидается cleanup COMPLETE и `installed: false`. Команда cleanup ничего не измеряет.
+Receipt находится в профиле пользователя `AndroidInspectionR1/cleanup` под
+LOCALAPPDATA. Он содержит только локальную привязку к телефону, пакет/сертификат и
+собственное перенаправление: **без токена и результатов**. Не копировать receipts
+в Git/чат — там есть serial. Незавершённая очистка блокирует новую сессию того же
+телефона; после очистки receipt и lock удаляются. Это метаданные восстановления
+очистки, не база диагностики или очередь offline-операций.
+
+Секрет bootstrap передаётся по stdin через штатный `run-as` **только нашего
+подписанного debug-пакета**, в приватный файл; APK читает и удаляет его. Если run-as
+запрещён, обхода нет. Поэтому этот прототип не является release-поставкой.
+Pinned certificate SHA-256 — публичный `android_bridge/signer.sha256`, не приватный
+ключ. При другой подписи команда остановится: автоматически доверять новому ключу,
+удалять чужой пакет, делать downgrade или выключать защиту нельзя.
+
+Listener только 127.0.0.1; ADB reverse адресуется выбранному transport_id. Никакого
+центрального API, открытого LAN-порта или разрешений на камеру/файлы нет. Единственное
+Android permission — INTERNET для loopback socket. Секреты не передаются в am extras,
+логах или отчётах. Подробности framing, HMAC, ACK/retry и версий —
+[контракт](packages/contracts/README.md). Результаты автоматически не сохраняются;
+реальные обезличенные доказательства — `docs/progress/evidence/mvp-04/`.
 
 ## USB/ADB и базовые характеристики — MVP-03
 
@@ -90,8 +174,10 @@ Exit: 0 — COMPLETE/PARTIAL (смотрите поля), 2 — скан не н
 На Pixel 8 подтверждены скан, отказ unauthorized, восстановление доступа и
 прерывание чтения при отключении. Обезличенные результаты —
 `docs/progress/evidence/mvp-03/`; точные команды/результаты — BUILD_LOG.
-Два физических телефона и изоляция их команд ещё **NOT_RUN**, поэтому MVP-03 REVIEW.
-На следующей проверке с двумя разрешёнными тестовыми аппаратами:
+Позднее Ильгар самостоятельно проверил второй физический Android и подтвердил
+успешный результат; MVP-03 **DONE**. Отдельные логи и модель второго аппарата не
+предоставлены; подтверждение оператора отражено в BUILD_LOG. Для повторной проверки
+с двумя разрешёнными тестовыми аппаратами:
 
 1. `adb devices --show-serials` в нашем CLI: видны оба устройства.
 2. `adb scan` без serial: MULTIPLE_DEVICES, exit 2, чтения не начинаются.
@@ -152,8 +238,10 @@ CLI читает только явно указанный технический
 ```
 
 APK: `apps/android-diagnostics/app/build/outputs/apk/debug/app-debug.apk`.
-Это debug-каркас с единственным техническим экраном, без разрешений, USB, измерений,
-служб и рабочей авторизации. Установка/запуск на телефоне этими командами не выполняются.
+Первоначальный каркас MVP-01 расширен в MVP-04 до одного экрана USB-сессии и
+Android API батареи; текущий APK требует INTERNET только для локального сокета.
+Установка/запуск на телефоне этими сборочными командами не выполняются; цикл
+установки и удаления описан выше, в разделе MVP-04.
 Debug-ключ не является согласованным ключом поставки; ключи остаются вне Git.
 JUnit XML: `app/build/test-results/testDebugUnitTest/`; lint: `app/build/reports/`.
 
@@ -165,7 +253,7 @@ Python wheel: `dist/`; окружения, кэши, APK и ключи игно�
 ## Начать здесь
 
 1. Открыть распакованный корень проекта в Codex локально. Прочитать [START_HERE](START_HERE.md) и [AGENTS.md](AGENTS.md).
-2. Источник текущего состояния — [CURRENT_STAGE.md](CURRENT_STAGE.md); порядок — [PLANS.md](PLANS.md) и [четыре рубежа](docs/37_MILESTONES_DECEMBER.md). MVP-01 завершён; MVP-03 ожидает завершения физической приёмки, ни один рубеж не принят.
+2. Источник текущего состояния — [CURRENT_STAGE.md](CURRENT_STAGE.md); порядок — [PLANS.md](PLANS.md) и [четыре рубежа](docs/37_MILESTONES_DECEMBER.md). MVP-01/MVP-03/MVP-04 завершены; MVP-02 не выполнен, ни один рубеж не принят.
 3. Использовать [PROMPTS.md](PROMPTS.md). Работать только с одним текущим рубежом и одной задачей; R1 — APK, USB и характеристики + исследование цен. R2 — диагностика. R3 — сервер, БД, каталог и цена. R4 — интерфейс, интеграция, испытания и исправления.
 4. После каждого рубежа демонстрация Денису, запись [протокола](docs/templates/milestone_review.md) и явное разрешение Ильгара на переход. Сроки и оплата не подтверждены. Цель презентации — 20–22 декабря после готовности R4.
 

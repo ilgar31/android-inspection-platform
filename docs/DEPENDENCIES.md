@@ -1,6 +1,16 @@
-# Зависимости MVP-01
+# Зависимости стенда R1
 
 Зафиксировано 07.12.2026. Только локальный стенд R1. Глобальные пакеты и драйверы не устанавливались.
+
+Дополнение MVP-04: новых сторонних зависимостей нет. Python использует стандартные
+socket/select/struct/hmac/hashlib/secrets и существующие Pydantic/jsonschema;
+Kotlin — java.net, javax.crypto и существующую kotlinx.serialization. APK 0.2.0
+собран тем же toolchain. SDK apksigner/aapt2 проверяют только наш APK и сертификат.
+Существующий сертификат debug-сборки закреплён публичным SHA-256
+`8f33a43a98e65a0d59561a1f8543601410df685b979775eff295330b7ba054c8` в
+`desktop_bench/android_bridge/signer.sha256`. Приватный ключ не копировался в
+репозиторий. Прототип debuggable/run-as не является release-поставкой; другая
+подпись автоматически не принимается. Сборка не меняет Android SDK/драйверы.
 
 Дополнение MVP-03: новых Python/Maven-зависимостей нет. Используются subprocess,
 threading, socket, json и другие стандартные библиотеки Python, существующие

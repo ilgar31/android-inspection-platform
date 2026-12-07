@@ -144,7 +144,7 @@ object Contracts {
     }
 
     /** Detect duplicate (including escaped) object keys before the JSON library overwrites them. */
-    private fun checkKeys(text: String) {
+    internal fun checkKeys(text: String) {
         val stack = mutableListOf<MutableSet<String>?>()
         var index = 0
         while (index < text.length) {

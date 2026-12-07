@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages/contracts/src"))
 
+from inspection_contracts.bridge import bridge_schema  # noqa: E402
 from inspection_contracts.device_snapshot import snapshot_schema  # noqa: E402
 from inspection_contracts.models import message_schema  # noqa: E402
 
@@ -20,3 +21,6 @@ target.write_text(
 target.with_name("device-snapshot.schema.json").write_text(
     json.dumps(snapshot_schema(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
 )
+bridge_target = target.parent.parent / "v1_1/message.schema.json"
+bridge_target.parent.mkdir(parents=True, exist_ok=True)
+bridge_target.write_text(json.dumps(bridge_schema(), indent=2) + "\n", encoding="utf-8")
