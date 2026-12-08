@@ -1,5 +1,13 @@
 # USB/result contract 1.0.0 — MVP-01
 
+> Documentation v1.4 context: R2 is authorized by Ilgar on 2026-12-08; no customer
+> acceptance or joint R1+R2 review has occurred. The implemented v1.0/v1.1 behavior
+> below is preserved. R2-ARCH-01 will first test a release bootstrap on a real Pixel;
+> ContentProvider is a candidate, not an accepted implementation. Future extensions
+> require a new version and an explicit compatibility matrix; no v1.2 schema is
+> implemented by this documentation change. See [R2 plan](../../docs/stages/R2_ARCH_01.md).
+
+
 Historical v1.0 remains supported by its validator/fixtures. Working APK sessions
 use the additive **1.1.0** bridge described below; v1.0 does not silently accept v1.1.
 
