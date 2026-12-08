@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-07T23:58:27.165347+00:00",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=.cache/mvp-02/final-pytest.xml",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m build --wheel --no-isolation",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m pip check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "python_tests": {
+    "tests": 338,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "kotlin_jvm_tests_from_full_clean_check": {
+    "tests": 107,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android_lint_from_full_clean_check": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 6
+  },
+  "full_clean_check_exit_code": 0,
+  "full_clean_check_command": "scripts/check.ps1 -JdkPath \"C:/Program Files/Android/Android Studio/jbr\" -SdkPath \"$env:LOCALAPPDATA/Android/Sdk\"",
+  "research_excluded_from_wheel": true,
+  "new_physical_phone_tests": "NOT_RUN",
+  "market_offer_collection": "NOT_RUN_NO_PERMISSION"
+}

@@ -22,8 +22,8 @@ package-dir = {desktop_bench = "apps/desktop-bench/src/desktop_bench", inspectio
 "desktop_bench.android_bridge" = ["*.sha256"]
 
 [tool.pytest.ini_options]
-testpaths = ["apps/desktop-bench/tests", "packages/contracts/tests"]
-pythonpath = ["apps/desktop-bench/src", "packages/contracts/src"]
+testpaths = ["apps/desktop-bench/tests", "packages/contracts/tests", "research/market_sources/tests"]
+pythonpath = ["apps/desktop-bench/src", "packages/contracts/src", "."]
 addopts = "-ra"
 
 [tool.ruff]

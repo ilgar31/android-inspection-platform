@@ -1,0 +1,51 @@
+﻿id,manufacturer,model,storage_gb,ram_gb,hardware_region,configuration_status,research_status,received_count,filtered_count,minimum,maximum,median,currency,oldest_snapshot_age_seconds,independent_source_count,matching_quality,limitation
+q01,Google,Pixel 6a,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q02,Google,Pixel 7,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q03,Google,Pixel 7,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q04,Google,Pixel 7a,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q05,Google,Pixel 8,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q06,Google,Pixel 8,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q07,Google,Pixel 8a,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q08,Google,Pixel 8 Pro,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q09,Google,Pixel 8 Pro,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q10,Samsung,Galaxy A14 4G,64,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q11,Samsung,Galaxy A14 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q12,Samsung,Galaxy A15 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q13,Samsung,Galaxy A24 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q14,Samsung,Galaxy A34 5G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q15,Samsung,Galaxy A34 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q16,Samsung,Galaxy A54 5G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q17,Samsung,Galaxy A54 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q18,Samsung,Galaxy S21 FE 5G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q19,Samsung,Galaxy S22,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q20,Samsung,Galaxy S23,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q21,Samsung,Galaxy S23,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q22,Samsung,Galaxy S24,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q23,Samsung,Galaxy S24,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q24,Xiaomi,Xiaomi 12,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q25,Xiaomi,Xiaomi 12,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q26,Xiaomi,Xiaomi 13T,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q27,Xiaomi,Redmi Note 11 4G,64,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q28,Xiaomi,Redmi Note 11 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q29,Xiaomi,Redmi Note 12 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q30,Xiaomi,Redmi Note 13 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q31,Xiaomi,Redmi Note 13 4G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q32,Xiaomi,Redmi Note 12 Pro 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q33,Xiaomi,POCO X5 Pro 5G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q34,Xiaomi,POCO X5 Pro 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q35,Xiaomi,POCO F5,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q36,Xiaomi,POCO X6 Pro 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q37,realme,realme C55,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q38,realme,realme C55,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q39,realme,realme 10 4G,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q40,realme,realme 10 4G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q41,realme,realme 11 Pro 5G,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q42,realme,realme GT Neo 3,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q43,HONOR,HONOR X8a,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q44,HONOR,HONOR X9a,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q45,HONOR,HONOR X9b,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q46,HONOR,HONOR 90,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q47,HONOR,HONOR 90,512,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q48,HONOR,HONOR Magic5 Lite,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q49,HONOR,HONOR 50,128,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.
+q50,HONOR,HONOR 50,256,,,RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD,BLOCKED_NO_ADMITTED_SOURCE,,,,,,RUB,,,,No permitted market sample; query configuration is not an observed offer.

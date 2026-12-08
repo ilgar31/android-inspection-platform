@@ -1,0 +1,164 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "market-offer/1",
+      "default": "market-offer/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "external_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "External Id"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Url"
+    },
+    "original_title": {
+      "title": "Original Title",
+      "type": "string"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Manufacturer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model"
+    },
+    "storage_gb": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Storage Gb"
+    },
+    "condition": {
+      "enum": [
+        "used",
+        "new",
+        "refurbished",
+        "defective",
+        "unknown"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "price": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Price"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Currency"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Region"
+    },
+    "seller_type": {
+      "enum": [
+        "private",
+        "retail",
+        "unknown"
+      ],
+      "title": "Seller Type",
+      "type": "string"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Published At"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "external_id",
+    "url",
+    "original_title",
+    "manufacturer",
+    "model",
+    "storage_gb",
+    "condition",
+    "price",
+    "currency",
+    "region",
+    "seller_type",
+    "published_at",
+    "fetched_at"
+  ],
+  "title": "Offer",
+  "type": "object"
+}

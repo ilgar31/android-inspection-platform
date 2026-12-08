@@ -1,0 +1,164 @@
+[
+  {
+    "id": "avito",
+    "name": "Авито",
+    "segment": "private",
+    "catalog_url": "https://www.avito.ru/",
+    "robots_url": "https://www.avito.ru/robots.txt",
+    "policy_urls": [
+      "https://www.avito.ru/legal/rules/terms-of-use"
+    ],
+    "decision": "BLOCKED",
+    "reason": "Бесплатный рыночный API и права не подтверждены; seller API не заменяет весь рынок.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "youla",
+    "name": "Юла",
+    "segment": "private",
+    "catalog_url": "https://youla.ru/",
+    "robots_url": "https://youla.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "REJECTED",
+    "reason": "Автоматизированный сбор без специального разрешения запрещён, пункт 11; разрешение не получено.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "avrora",
+    "name": "Аврора",
+    "segment": "retail",
+    "catalog_url": "https://avrora24.ru/catalog/telefoniya_i_svyaz/mobilnye_telefony/",
+    "robots_url": "https://avrora24.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Каталог публичен; документированный бесплатный фид и разрешение на сбор/хранение не подтверждены.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "skupka",
+    "name": "Купи-Продай / Скупка",
+    "segment": "retail",
+    "catalog_url": "https://rossiya.kypi-proday.ru/",
+    "robots_url": "https://rossiya.kypi-proday.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Публичная витрина доступна; бесплатный фид и права на автоматизацию/хранение не подтверждены.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "comission",
+    "name": "Комиссионка comission.net",
+    "segment": "retail",
+    "catalog_url": "https://comission.net/sotovyie-telefonyi",
+    "robots_url": "https://comission.net/robots.txt",
+    "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Каталог виден в веб-инструменте; прямое соединение нестабильно, допуск не подтверждён.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "goodcom",
+    "name": "Goodcom / Хорошая связь",
+    "segment": "retail",
+    "catalog_url": "https://goodcom.ru/catalog/smartfony-i-kommunikatory/bu-telefony",
+    "robots_url": "https://goodcom.ru/robots.txt",
+    "policy_urls": [
+      "https://goodcom.ru/oferta"
+    ],
+    "decision": "REJECTED",
+    "reason": "Оферта 9.4 требует согласования сбора и использования материалов; согласование отсутствует.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "komissionki",
+    "name": "Komissionki.ru",
+    "segment": "retail",
+    "catalog_url": "https://komissionki.ru/catalog/telefony/sotovye-telefony/",
+    "robots_url": "https://komissionki.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Robots запрещает /api*, /product/*, поиск и query URL; нет разрешённого канала.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "legenda",
+    "name": "Легенда",
+    "segment": "retail",
+    "catalog_url": "https://leg3nda24.ru/kupit/",
+    "robots_url": "https://leg3nda24.ru/robots.txt",
+    "policy_urls": [
+      "https://leg3nda24.ru/dokumenty/"
+    ],
+    "decision": "BLOCKED",
+    "reason": "Каталог доступен, но бесплатный API/фид и права получения/хранения не подтверждены.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "pioneer",
+    "name": "Пионер",
+    "segment": "retail",
+    "catalog_url": "https://pioneer24.ru/catalog/345-smartfony",
+    "robots_url": "https://pioneer24.ru/robots.txt",
+    "policy_urls": [
+      "https://pioneer24.ru/page/5-polzovatelskoye-soglasheniye"
+    ],
+    "decision": "BLOCKED",
+    "reason": "Каталог доступен; отдельное согласие на автоматизированное получение и хранение не подтверждено.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "airoom",
+    "name": "airoom",
+    "segment": "retail",
+    "catalog_url": "https://moscow.airoom.ru/product-category/ec/",
+    "robots_url": "https://moscow.airoom.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "REJECTED",
+    "reason": "Robots явно запрещает GPTBot; исследование не маскируется под разрешённого бота. Нет отдельного допуска.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  },
+  {
+    "id": "kir18",
+    "name": "Центр Связи",
+    "segment": "retail",
+    "catalog_url": "https://new.kir18.ru/bu/phones",
+    "robots_url": "https://new.kir18.ru/robots.txt",
+    "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Дополнительный найденный каталог б/у Android; права автоматизированного сбора и бесплатный фид неизвестны.",
+    "permission_evidence": null,
+    "free_access_evidence": null,
+    "retention_terms": null,
+    "rate_limit": "Not verified; audit default >=5 seconds per host, no retries"
+  }
+]

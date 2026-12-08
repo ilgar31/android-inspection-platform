@@ -1,0 +1,89 @@
+{
+  "schema_version": "market-source-web-review/1",
+  "inspection_date_local": "2026-12-08",
+  "timezone": "Europe/Moscow",
+  "method": "bounded public-page inspection with web tool; not direct PC HTTP; no normalized market collection",
+  "offers_collected": false,
+  "entries": [
+    {
+      "source": "avito",
+      "urls": ["https://developers.avito.ru/", "https://www.avito.ru/legal/rules/terms-of-use"],
+      "result": "TOOL_UNAVAILABLE",
+      "conclusion": "Tool cannot access these URLs; HTTP status and market API permission unknown. Not proof of a site ban.",
+      "free_market_api_verified": false
+    },
+    {
+      "source": "youla",
+      "url": "https://help.youla.ru/level-2/trebovaniya-k-polzovatelskim-akkauntam-v-servise",
+      "result": "DOCUMENT_RENDERED",
+      "section": "11",
+      "conclusion": "Automated collection requires special company permission; no permission obtained."
+    },
+    {
+      "source": "avrora",
+      "url": "https://avrora24.ru/catalog/telefoniya_i_svyaz/mobilnye_telefony/",
+      "result": "PUBLIC_CATALOG_RENDERED_DURING_PREFLIGHT",
+      "visible_fields": ["brand_filter", "model_filter", "condition_filter", "city_filter", "price_filter"],
+      "conclusion": "Technical public rendering only; subsequent direct robots audit rejects GPTBot. No collection continued."
+    },
+    {
+      "source": "skupka",
+      "url": "https://rossiya.kypi-proday.ru/",
+      "result": "PUBLIC_SITE_RENDERED",
+      "visible_fields": ["title", "sale_price", "store_city", "product_link"],
+      "conclusion": "Catalog route from older documentation was unavailable to tool; feed and permission not confirmed."
+    },
+    {
+      "source": "comission",
+      "url": "https://comission.net/sotovyie-telefonyi",
+      "result": "PUBLIC_CATALOG_RENDERED",
+      "visible_fields": ["title_with_memory", "price", "city", "availability", "product_link"],
+      "conclusion": "No permitted market sample, stable external IDs and complete coverage not validated."
+    },
+    {
+      "source": "goodcom",
+      "url": "https://goodcom.ru/oferta",
+      "result": "DOCUMENT_RENDERED",
+      "section": "9.4",
+      "conclusion": "Collection and reuse require agreement with the store; no agreement obtained."
+    },
+    {
+      "source": "komissionki",
+      "urls": ["https://moscow.komissionki.ru/", "https://moscow.komissionki.ru/o-magazine/soglasie-na-obrabotku-personalnyh-dannyh/polzovatelskoe-soglashenie"],
+      "result": "PUBLIC_SITE_RENDERED_IN_PREFLIGHT_AGREEMENT_LATER_TOOL_UNAVAILABLE",
+      "conclusion": "No automated permission established; main-domain robots not assumed identical on every city subdomain."
+    },
+    {
+      "source": "legenda",
+      "urls": ["https://leg3nda24.ru/kupit/", "https://leg3nda24.ru/dokumenty/"],
+      "result": "CATALOG_AND_DOCUMENT_RENDERED",
+      "visible_fields": ["categories", "city_links", "availability", "product_links"],
+      "conclusion": "Purchase/buyback documents do not establish free automated feed, storage or processing permission."
+    },
+    {
+      "source": "pioneer",
+      "urls": ["https://pioneer24.ru/catalog/345-smartfony", "https://pioneer24.ru/page/5-polzovatelskoye-soglasheniye"],
+      "result": "CATALOG_AND_DOCUMENT_RENDERED",
+      "visible_fields": ["brands", "city_selection", "product_cards"],
+      "conclusion": "Automated use and retention permission not established; direct document fetch separately exceeded size budget."
+    },
+    {
+      "source": "airoom",
+      "url": "https://moscow.airoom.ru/product-category/ec/",
+      "result": "PUBLIC_CATEGORY_RENDERED_BEFORE_ROBOTS_AUDIT",
+      "conclusion": "Direct robots audit subsequently found GPTBot restriction; no collection continued."
+    },
+    {
+      "source": "kir18",
+      "url": "https://new.kir18.ru/bu/phones",
+      "result": "ADDITIONAL_PUBLIC_CATALOG_DISCOVERED",
+      "visible_fields": ["android_brands", "used_category", "city"],
+      "conclusion": "No free feed or automated data permission established."
+    }
+  ],
+  "public_feed_search": {
+    "queries": ["смартфоны б/у публичный API", "смартфоны бу бесплатная выгрузка", "бу смартфоны XML партнерам"],
+    "result": "NO_VERIFIED_FREE_LICENSED_RUSSIAN_USED_ANDROID_PRICE_FEED_FOUND",
+    "limitation": "Bounded search, not an exhaustive proof that no such source exists. Hidden endpoints were not enumerated."
+  }
+}

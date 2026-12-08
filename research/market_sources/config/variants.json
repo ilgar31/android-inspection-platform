@@ -1,0 +1,502 @@
+[
+  {
+    "id": "q01",
+    "manufacturer": "Google",
+    "model": "Pixel 6a",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q02",
+    "manufacturer": "Google",
+    "model": "Pixel 7",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q03",
+    "manufacturer": "Google",
+    "model": "Pixel 7",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q04",
+    "manufacturer": "Google",
+    "model": "Pixel 7a",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q05",
+    "manufacturer": "Google",
+    "model": "Pixel 8",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q06",
+    "manufacturer": "Google",
+    "model": "Pixel 8",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q07",
+    "manufacturer": "Google",
+    "model": "Pixel 8a",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q08",
+    "manufacturer": "Google",
+    "model": "Pixel 8 Pro",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q09",
+    "manufacturer": "Google",
+    "model": "Pixel 8 Pro",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q10",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A14 4G",
+    "storage_gb": 64,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q11",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A14 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q12",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A15 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q13",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A24 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q14",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A34 5G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q15",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A34 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q16",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A54 5G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q17",
+    "manufacturer": "Samsung",
+    "model": "Galaxy A54 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q18",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S21 FE 5G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q19",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S22",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q20",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S23",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q21",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S23",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q22",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S24",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q23",
+    "manufacturer": "Samsung",
+    "model": "Galaxy S24",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q24",
+    "manufacturer": "Xiaomi",
+    "model": "Xiaomi 12",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q25",
+    "manufacturer": "Xiaomi",
+    "model": "Xiaomi 12",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q26",
+    "manufacturer": "Xiaomi",
+    "model": "Xiaomi 13T",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q27",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 11 4G",
+    "storage_gb": 64,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q28",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 11 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q29",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 12 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q30",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 13 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q31",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 13 4G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q32",
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 12 Pro 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q33",
+    "manufacturer": "Xiaomi",
+    "model": "POCO X5 Pro 5G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q34",
+    "manufacturer": "Xiaomi",
+    "model": "POCO X5 Pro 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q35",
+    "manufacturer": "Xiaomi",
+    "model": "POCO F5",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q36",
+    "manufacturer": "Xiaomi",
+    "model": "POCO X6 Pro 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q37",
+    "manufacturer": "realme",
+    "model": "realme C55",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q38",
+    "manufacturer": "realme",
+    "model": "realme C55",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q39",
+    "manufacturer": "realme",
+    "model": "realme 10 4G",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q40",
+    "manufacturer": "realme",
+    "model": "realme 10 4G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q41",
+    "manufacturer": "realme",
+    "model": "realme 11 Pro 5G",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q42",
+    "manufacturer": "realme",
+    "model": "realme GT Neo 3",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q43",
+    "manufacturer": "HONOR",
+    "model": "HONOR X8a",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q44",
+    "manufacturer": "HONOR",
+    "model": "HONOR X9a",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q45",
+    "manufacturer": "HONOR",
+    "model": "HONOR X9b",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q46",
+    "manufacturer": "HONOR",
+    "model": "HONOR 90",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q47",
+    "manufacturer": "HONOR",
+    "model": "HONOR 90",
+    "storage_gb": 512,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q48",
+    "manufacturer": "HONOR",
+    "model": "HONOR Magic5 Lite",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q49",
+    "manufacturer": "HONOR",
+    "model": "HONOR 50",
+    "storage_gb": 128,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  },
+  {
+    "id": "q50",
+    "manufacturer": "HONOR",
+    "model": "HONOR 50",
+    "storage_gb": 256,
+    "ram_gb": null,
+    "hardware_region": null,
+    "aliases": [],
+    "configuration_status": "RESEARCH_QUERY_NOT_VERIFIED_CATALOG_RECORD"
+  }
+]
