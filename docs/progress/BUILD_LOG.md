@@ -500,6 +500,102 @@ null/Decimal, будущего timestamp, редиректов, 401/403/429, cha
   изменениях и просмотренных текстовых build/cache-артефактах =0. Зафиксирован
   нулевой остаток APK/reverse/receipts/locks после USB recovery.
 
+## 2026-12-09 — перенос Pixel-приёмки ARCH и план R2-CORE-01
+
+- Явное решение Ильгара: R2-ARCH-01 остаётся **REVIEW**, обязательные физические
+  проверки Pixel 8 Android 16 перенесены на позже, **до общей демонстрации R1 + R2**.
+  Они NOT_RUN, не отменены и не заменены Redmi. R1 не принят, MVP-02 BLOCKED.
+- Разрешён переход к R2-CORE-01 на основании физически проверенной Redmi release-
+  архитектуры, без ожидания Pixel. Сейчас только технический план; программный
+  код требует его подтверждения. UI/Compose/MVP-05–09/сервер/БД/R3/R4 не разрешены.
+- Read-only preflight: чистый Git, HEAD 8aaf480 (предыдущий ARCH уже сохранён
+  владельцем), Python 3.13.14, ADB 35.0.2, подключён Redmi M2101K6G. Прочитаны
+  правила/план/активный этап, ADR-013, журнал, contracts v1.0/v1.1, release bootstrap,
+  session/wire, Kotlin BridgeClient/Activity/BatteryReader. Собственного CORE-файла
+  ещё не было; исходное определение — stage/backlog. Прочитаны Android API/lifecycle
+  первоисточники для предлагаемого поведения, библиотек/зависимостей не добавляли.
+- Подготовлен [подробный план](../stages/R2_CORE_01.md): независимые контроллеры,
+  v1.2 без downgrade/ломки v1.1, реестр, typed events/results, корреляция попыток,
+  bounded history/queues, отдельные deadlines, lifecycle/permission ports,
+  battery.basic + безопасный memory.basic и явный manual mode, Redmi/Pixel критерии.
+  План **PLAN_PENDING_APPROVAL / CODE_NOT_STARTED**, не реализованный функционал.
+- CURRENT_STAGE/PLANS/AGENTS и связанные stage/ADR/backlog/review/README синхронизируют
+  явное исключение шлюза ARCH → CORE. Исторический ARCH evidence не переписан,
+  DONE не выставлялся. Тесты/сборки/APK-установки/измерения в этом планировании
+  не запускались: прежние 373 Python/118 JVM относятся к ARCH, не доказывают CORE.
+- Проверка документации: 68 Markdown / 364 локальных ссылок и anchors, 0 ошибок;
+  git diff --check exit 0. Изменены только 11 Markdown (10 существующих + новый план),
+  программных изменений нет. Commit/push/tag не выполнялись.
+  Следующий шаг — подтверждение плана CORE, затем только его реализация.
+
+## 2026-12-09 — R2-CORE-01, реализация и физическая матрица (IN_PROGRESS)
+
+- Ильгар полностью подтвердил CORE-план, USB1.2/core APK0.3.0 и Redmi-испытания.
+  ARCH остаётся REVIEW: Pixel 8 Android16 отложен до общего показа. UI/Compose,
+  расширенные модули, сервер/БД и R3/R4 не начинались. Commit/push/tag не выполнялись.
+- Добавлены отдельные strict contracts/schemas v1.2 и общие Python/Kotlin fixtures;
+  прежние v1.0/v1.1 сохранены. Реестр, независимые контроллеры, очередь и immutable
+  attempts, три режима, typed progress/prompts/results, раздельные cumulative
+  monotonic budgets, limits, lifecycle/permission ports, действительная отмена worker.
+  Реальные passive battery/basic и memory/basic, operator.reported отдельно от API.
+- Подписанный core flavor0.3.0 debuggable=false без run-as, прежние debug/legacy
+  сохранены. Python SessionOwner за nonblocking controller API владеет loopback,
+  selected-device guard, bootstrap, reverse и cleanup. Старый strict cleanup receipt
+  переиспользован; подпись установленного APK проверяется перед удалением.
+- Полная Python-регрессия: 446 passed, Ruff check/format успешны; wheel собран и
+  переустановлен --no-deps только в .venv, pip check успешен. Новые real-socket tests
+  не выдаются за аппаратные данные. Gradle debug/legacy/core/probe сборки/lint:
+  BUILD SUCCESSFUL; JVM173 (107+11+55), lint0 errors, warnings6/3/11/3.
+- Начальная core-сборка c7dc…: физический Redmi Android13 — два теста/retry,
+  manual/interactive, rotation/Home/resume/отмена теста, phone Stop, 270s/841frames,
+  все cleanup COMPLETE. После неё исправлены накопительные Android background
+  budgets (два новых JVM-теста), повторная матрица выполняется на итоговом APK76ce… .
+- Итоговая core-сборка: физический Redmi, установленный wheel — COMPLETE, три
+  MEASURED попытки battery/memory/battery#2, 8/8 wire/audit checks; 14/14 bootstrap
+  security checks, включая ordinary UID, подпись, TTL/replay, debuggable=false,
+  отсутствие run-as, удаление обоих собственных APK. Подробные хеши, найденные
+  исправления, исходные и итоговые reports: [evidence](evidence/r2-core-01/REPORT.md).
+- Добавлен [ADR-014](../33_ARCHITECTURE_DECISIONS.md#adr-014--многотестовое-ядро-usb-12),
+  обновлены contracts README и [команды запуска](../../README.md#многотестовое-ядро--r2-core-01).
+  Полная обязательная физическая матрица ещё выполняется, DONE не выставлен.
+
+## 2026-12-09 — завершение R2-CORE-01 по Redmi-критериям
+
+- Итоговая core-сборка0.3.0/USB1.2.0, SHA25676ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d,
+  certificate a2f1…edb3ed, debuggable=false. Зафиксирована копия вне Git; после
+  фиксации native-код/сборка не менялись между итоговыми аппаратными проверками.
+- Redmi M2101K6G Android13/API33, установленный Python wheel: реальные battery+RAM,
+  повтор батареи с историей, manual source/interactive action, progress/observations,
+  rotation/Home/Resume, отдельная cancel и следующий тест, общий Stop, skip,
+  consent/user/background/session timeouts, USB loss/recovery, force-stop только
+  своего проверенного APK. Измерений без согласия/после отмены/потери USB нет.
+- Длительный живой обмен: 150s до cancel, 698 отправленных / 696 полученных кадров,
+  dedup bounded512. Первая memory попытка CANCELLED, battery MEASURED, retry memory
+  сохранена. Фоновый timeout в этом комбинированном запуске не засчитан из-за гонки
+  fallback harness; отдельный запуск подтвердил BACKGROUND_TIMEOUT. Испытательный
+  fallback исправлен, повторный длинный аппаратный запуск не выдаётся за проведённый.
+- Итоговый release-bootstrap 14/14; wire/replay/log audit8/8. Сохранённые debug и
+  release0.2.0 физически проверены после core: оба COMPLETE / 7 readings / cleanup
+  COMPLETE; legacy release replay/log checks3/3. Старые схемы v1.0/v1.1 без изменений.
+- Финальная проверка: отсутствуют все три собственных package, reverse0, receipts0,
+  experiment receipts0, device lock отсутствует, raw serial в evidence не найден.
+- Автоматика: 446 Python / 173 JVM, Ruff, debug/legacy/core/probe lint/build,
+  wheel/pip check успешны. Lint0 errors / warnings6+3+11+3. Реальный hard cap15min
+  физически полностью не выжидался: fake clock900s, аппаратный session profile60s;
+  prolonged transport физически >150s. Отдельные [evidence/ограничения](evidence/r2-core-01/REPORT.md),
+  [review протокол](evidence/r2-core-01/REVIEW.md), команды — README.
+- CORE **DONE по техническим критериям**, review результата Ильгаром PENDING.
+  ARCH **REVIEW** до Pixel8 Android16 перед общей демонстрацией; CORE Pixel smoke,
+  одновременная физическая пара/OEM и профильные permissions отдельно NOT_RUN.
+  R1 не принят, MVP-02 BLOCKED. R2-UI-01 не начат, нужен отдельный допуск; UI/Compose,
+  расширенная диагностика, сервер/БД/R3/R4 не создавались. Commit/push/tag не выполнялись.
+
+- Финальные дополнительные проверки: 69 Markdown / 414 относительных ссылок и
+  anchors, 0 ошибок; git diff --check exit0. Все 40 package members итогового wheel
+  совпадают с физически испытанной установкой .venv, 17 core JSON reports проходят
+  строгую v1.2 validation. Frozen core SHA совпадает; verification.json и doc-links.json
+  сохранены в evidence. Ключей и APK среди Git-файлов нет.
+
 ## Шаблон записи
 - Дата, этап, ID, исполнитель:
 - Изменённые файлы / контракт:

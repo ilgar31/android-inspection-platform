@@ -1,0 +1,1168 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.2.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "seq": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "type": {
+      "enum": [
+        "HELLO",
+        "SESSION_START",
+        "SESSION_READY",
+        "TEST_START",
+        "TEST_EVENT",
+        "ACTION_RESPONSE",
+        "TEST_CANCEL",
+        "TEST_SKIP",
+        "TEST_RESULT",
+        "SESSION_EVENT",
+        "SESSION_CANCEL",
+        "SESSION_COMPLETE",
+        "COMMAND_REJECTED",
+        "ACK",
+        "HEARTBEAT",
+        "ERROR"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "test_code": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Test Code"
+    },
+    "attempt": {
+      "anyOf": [
+        {
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt"
+    },
+    "timestamp": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "title": "Timestamp",
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "session_id",
+    "message_id",
+    "seq",
+    "type",
+    "test_code",
+    "attempt",
+    "timestamp",
+    "payload"
+  ],
+  "title": "CoreMessage",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:android-inspection:usb:1.2.0",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "HELLO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "app_version": {
+                "const": "0.3.0",
+                "title": "App Version",
+                "type": "string"
+              },
+              "android_api": {
+                "maximum": 999,
+                "minimum": 26,
+                "title": "Android Api",
+                "type": "integer"
+              },
+              "tests": {
+                "items": {
+                  "$ref": "#/$defs/Descriptor"
+                },
+                "maxItems": 32,
+                "minItems": 1,
+                "title": "Tests",
+                "type": "array"
+              }
+            },
+            "required": [
+              "app_version",
+              "android_api",
+              "tests"
+            ],
+            "title": "Hello",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_START"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "tests": {
+                "items": {
+                  "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "minItems": 1,
+                "title": "Tests",
+                "type": "array"
+              },
+              "limits": {
+                "$ref": "#/$defs/Limits"
+              }
+            },
+            "required": [
+              "tests",
+              "limits"
+            ],
+            "title": "SessionStart",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_READY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "consent_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Consent Id",
+                "type": "string"
+              },
+              "tests": {
+                "items": {
+                  "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "minItems": 1,
+                "title": "Tests",
+                "type": "array"
+              }
+            },
+            "required": [
+              "consent_id",
+              "tests"
+            ],
+            "title": "Ready",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_START"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "test_version": {
+                "const": "1.0.0",
+                "title": "Test Version",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "automatic",
+                  "manual",
+                  "interactive"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "parameters": {
+                "additionalProperties": true,
+                "maxProperties": 0,
+                "title": "Parameters",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "test_version",
+              "mode"
+            ],
+            "title": "Start",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_EVENT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "event": {
+                "enum": [
+                  "STARTED",
+                  "PROGRESS",
+                  "OBSERVATION",
+                  "WAITING_USER",
+                  "WAITING_PERMISSION",
+                  "PAUSED",
+                  "RESUMED",
+                  "CANCELLING"
+                ],
+                "title": "Event",
+                "type": "string"
+              },
+              "progress": {
+                "anyOf": [
+                  {
+                    "maximum": 100,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Progress"
+              },
+              "prompt": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Prompt"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "observations": {
+                "items": {
+                  "$ref": "#/$defs/Metric"
+                },
+                "maxItems": 32,
+                "title": "Observations",
+                "type": "array"
+              }
+            },
+            "required": [
+              "run_id",
+              "command_message_id",
+              "event"
+            ],
+            "title": "Event",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ACTION_RESPONSE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "prompt_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Prompt Id",
+                "type": "string"
+              },
+              "actor": {
+                "enum": [
+                  "phone",
+                  "desktop",
+                  "android_system"
+                ],
+                "title": "Actor",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+                    "type": "string"
+                  }
+                ],
+                "title": "Value"
+              }
+            },
+            "required": [
+              "run_id",
+              "command_message_id",
+              "prompt_id",
+              "actor",
+              "value"
+            ],
+            "title": "Action",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_CANCEL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "run_id",
+              "command_message_id",
+              "reason"
+            ],
+            "title": "Cancel",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_SKIP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "test_version": {
+                "const": "1.0.0",
+                "title": "Test Version",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "automatic",
+                  "manual",
+                  "interactive"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "parameters": {
+                "additionalProperties": true,
+                "maxProperties": 0,
+                "title": "Parameters",
+                "type": "object"
+              },
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "run_id",
+              "test_version",
+              "mode",
+              "reason"
+            ],
+            "title": "Skip",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "TEST_RESULT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "test_version": {
+                "const": "1.0.0",
+                "title": "Test Version",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "automatic",
+                  "manual",
+                  "interactive"
+                ],
+                "title": "Mode",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "MEASURED",
+                  "PASS",
+                  "FAIL",
+                  "ERROR",
+                  "SKIPPED",
+                  "UNSUPPORTED",
+                  "UNKNOWN",
+                  "CANCELLED",
+                  "INTERRUPTED"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "method": {
+                "enum": [
+                  "android_api",
+                  "manual",
+                  "unavailable"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source"
+              },
+              "source_version": {
+                "const": "1.0.0",
+                "title": "Source Version",
+                "type": "string"
+              },
+              "criterion_id": {
+                "anyOf": [
+                  {
+                    "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Criterion Id"
+              },
+              "sample_id": {
+                "anyOf": [
+                  {
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Sample Id"
+              },
+              "metrics": {
+                "items": {
+                  "$ref": "#/$defs/Metric"
+                },
+                "maxItems": 32,
+                "title": "Metrics",
+                "type": "array"
+              },
+              "reason_code": {
+                "anyOf": [
+                  {
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Reason Code"
+              },
+              "elapsed_ms": {
+                "maximum": 900000,
+                "minimum": 0,
+                "title": "Elapsed Ms",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "run_id",
+              "command_message_id",
+              "test_version",
+              "mode",
+              "status",
+              "method",
+              "source",
+              "source_version",
+              "criterion_id",
+              "sample_id",
+              "metrics",
+              "reason_code",
+              "elapsed_ms"
+            ],
+            "title": "Result",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_EVENT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "enum": [
+                  "PAUSED",
+                  "READY"
+                ],
+                "title": "State",
+                "type": "string"
+              },
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ],
+            "title": "SessionEvent",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_CANCEL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "title": "ReasonPayload",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SESSION_COMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "title": "ReasonPayload",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "COMMAND_REJECTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "command_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Command Message Id",
+                "type": "string"
+              },
+              "run_id": {
+                "anyOf": [
+                  {
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Run Id"
+              },
+              "code": {
+                "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+                "title": "Code",
+                "type": "string"
+              }
+            },
+            "required": [
+              "command_message_id",
+              "run_id",
+              "code"
+            ],
+            "title": "Rejected",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ACK"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "ack_message_id": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Ack Message Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "ack_message_id"
+            ],
+            "title": "Ack",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "HEARTBEAT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "reply": {
+                "title": "Reply",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "reply"
+            ],
+            "title": "Heartbeat",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ERROR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+                "title": "Code",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "title": "Error",
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "version": {
+          "const": "1.0.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "automatic",
+              "manual",
+              "interactive"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Modes",
+          "type": "array"
+        },
+        "result_schema": {
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+          "title": "Result Schema",
+          "type": "string"
+        },
+        "min_api": {
+          "default": 26,
+          "maximum": 999,
+          "minimum": 26,
+          "title": "Min Api",
+          "type": "integer"
+        },
+        "permissions": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Permissions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "version",
+        "modes",
+        "result_schema"
+      ],
+      "title": "Descriptor",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "session_s": {
+          "default": 900,
+          "maximum": 900,
+          "minimum": 1,
+          "title": "Session S",
+          "type": "integer"
+        },
+        "consent_s": {
+          "default": 60,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Consent S",
+          "type": "integer"
+        },
+        "test_s": {
+          "default": 10,
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Test S",
+          "type": "integer"
+        },
+        "user_s": {
+          "default": 120,
+          "maximum": 300,
+          "minimum": 1,
+          "title": "User S",
+          "type": "integer"
+        },
+        "background_s": {
+          "default": 30,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Background S",
+          "type": "integer"
+        },
+        "cancel_s": {
+          "default": 5,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Cancel S",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "celsius",
+            "millivolts",
+            "bytes",
+            "state",
+            "boolean",
+            "text"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "MEASURED",
+            "UNKNOWN",
+            "ERROR",
+            "UNSUPPORTED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidence"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason Code"
+        }
+      },
+      "required": [
+        "code",
+        "value",
+        "unit",
+        "status",
+        "evidence",
+        "reason_code"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "Prompt": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Prompt Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "number",
+            "confirm",
+            "choice",
+            "permission"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "actor": {
+          "enum": [
+            "phone",
+            "desktop",
+            "android_system"
+          ],
+          "title": "Actor",
+          "type": "string"
+        },
+        "label_code": {
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+          "title": "Label Code",
+          "type": "string"
+        },
+        "permission": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permission"
+        },
+        "choices": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Choices",
+          "type": "array"
+        },
+        "minimum": {
+          "default": 0.0,
+          "maximum": 1000000,
+          "minimum": -1000000,
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "default": 100.0,
+          "maximum": 1000000,
+          "minimum": -1000000,
+          "title": "Maximum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "prompt_id",
+        "kind",
+        "actor",
+        "label_code"
+      ],
+      "title": "Prompt",
+      "type": "object"
+    }
+  }
+}

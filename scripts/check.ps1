@@ -20,6 +20,7 @@ try {
     Invoke-Check $pythonPath @('-m', 'ruff', 'format', '--check', '.')
     Invoke-Check $pythonPath @('-m', 'pytest')
     Invoke-Check $pythonPath @('-m', 'build', '--wheel', '--no-isolation')
+    Invoke-Check $pythonPath @('-m', 'pip', 'check')
     Invoke-Check 'git' @('diff', '--check')
     if ($PythonOnly) {
         Write-Output 'Android: NOT_RUN (PythonOnly requested).'
@@ -37,7 +38,7 @@ try {
             $env:ANDROID_HOME = $SdkPath
             Push-Location (Join-Path $repoRoot 'apps\android-diagnostics')
             try {
-                Invoke-Check '.\gradlew.bat' @('--no-daemon', '--console=plain', 'clean', 'testDebugUnitTest', 'lintDebug', 'assembleDebug')
+                Invoke-Check '.\gradlew.bat' @('--no-daemon', '--console=plain', ':app:testDebugUnitTest', ':app:lintDebug', ':app:assembleDebug', ':release-experiment:testLegacyReleaseUnitTest', ':release-experiment:testCoreReleaseUnitTest', ':release-experiment:lintLegacyRelease', ':release-experiment:lintCoreRelease', ':bootstrap-probe:lintRelease')
             } finally { Pop-Location }
         } finally {
             $env:JAVA_HOME = $previousJava

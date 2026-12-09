@@ -19,8 +19,12 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Development identity setup failed.' }
         Push-Location 'apps\android-diagnostics'
         try {
-            & '.\gradlew.bat' --no-daemon --console=plain :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :release-experiment:testReleaseUnitTest :release-experiment:lintRelease :release-experiment:assembleRelease :bootstrap-probe:lintRelease :bootstrap-probe:assembleRelease
+            & '.\gradlew.bat' --no-daemon --console=plain :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :release-experiment:testLegacyReleaseUnitTest :release-experiment:testCoreReleaseUnitTest :release-experiment:lintLegacyRelease :release-experiment:lintCoreRelease :release-experiment:assembleLegacyRelease :release-experiment:assembleCoreRelease :bootstrap-probe:lintRelease :bootstrap-probe:assembleRelease
             if ($LASTEXITCODE -ne 0) { throw 'Release experiment checks/build failed.' }
+            # Preserve the documented legacy default path used by R2-ARCH harnesses.
+            $legacyOutput = 'release-experiment\build\outputs\apk\release'
+            [IO.Directory]::CreateDirectory((Join-Path (Get-Location) $legacyOutput)) | Out-Null
+            Copy-Item -LiteralPath 'release-experiment\build\outputs\apk\legacy\release\release-experiment-legacy-release.apk' -Destination (Join-Path $legacyOutput 'release-experiment-release.apk')
         } finally { Pop-Location }
     } finally { Pop-Location }
 } finally {

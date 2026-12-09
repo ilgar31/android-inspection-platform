@@ -214,3 +214,29 @@ Reports contain only technical values and session/command metadata.
 `bridge-cases.json` and `bridge-auth.synthetic.json` are synthetic test fixtures,
 not real tokens or hardware evidence. Real physical reports are separately stored
 under `docs/progress/evidence/mvp-04/`.
+
+## Core USB 1.2.0 (R2-CORE-01)
+
+`core_bridge.py` and `v1_2/` add a separate strict contract; v1.0/v1.1 remain intact.
+Core APK 0.3.0 negotiates descriptors and explicit scope after signed bootstrap and
+mutual authentication. No downgrade. Generic TEST_START/SKIP/CANCEL, TEST_EVENT,
+ACTION_RESPONSE and TEST_RESULT use session/run/test/attempt/command correlation.
+Retry is a new run/sample, delivery retry is not a new attempt. PC allocates runs;
+Android confirms consent, execution, phone actions and results. ACK is delivery only.
+
+Result status is independent of execution state. MEASURED is observation, PASS/FAIL
+require a criterion. Missing data remains null with reason. Manual values use
+operator.reported; passive MemoryInfo is not a physical RAM integrity test.
+Unconfirmed interruption retains result=null. Confirmed history is immutable.
+
+Limits use monotonic deadlines: session <=900s, consent <=60s, execution <=120s,
+user <=300s, background <=30s, cancel <=5s. No heartbeat/action extends the session.
+USB loss forbids reconnect/resume: cleanup the same device then authorize a new run.
+Bounds: 64 attempts/session, 10/test, 8192 frames/direction, rolling dedup 512,
+32 pending ACK, 1024 retained events. Generic prompt supports number/confirm/choice
+and permission coordination; current battery/RAM modules need no permissions.
+
+The 30 cases in core-cases.json and authority/budget traces in core-state-cases.json
+are labelled synthetic tests, shared by Python/Kotlin. They are never hardware data.
+See [ADR-014](../../docs/33_ARCHITECTURE_DECISIONS.md#adr-014--многотестовое-ядро-usb-12)
+and [the acceptance plan](../../docs/stages/R2_CORE_01.md).

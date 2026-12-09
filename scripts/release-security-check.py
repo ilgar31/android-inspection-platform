@@ -81,6 +81,8 @@ class AuditRunner(ProcessRunner):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial")
+    parser.add_argument("--apk", type=Path)
+    parser.add_argument("--core", action="store_true", help="Explicit core 0.3.0 / USB 1.2 profile")
     parser.add_argument("--owner-consent", action="store_true", required=True)
     parser.add_argument("--cleanup-receipt", type=Path)
     args = parser.parse_args(argv)
@@ -88,10 +90,16 @@ def main(argv=None):
     client = AdbClient(find_adb(), runner=runner)
     target = None if args.cleanup_receipt else client.select(args.serial)
     tools = Tools.find()
-    identity = DevelopmentIdentity(tools.java, runner=runner)
+    identity = DevelopmentIdentity(tools.java, runner=runner, core=args.core)
     root = Path(__file__).resolve().parents[1] / "apps/android-diagnostics"
     release = Artifact(
-        root / "release-experiment/build/outputs/apk/release/release-experiment-release.apk",
+        args.apk
+        or root
+        / (
+            "release-experiment/build/outputs/apk/core/release/release-experiment-core-release.apk"
+            if args.core
+            else "release-experiment/build/outputs/apk/release/release-experiment-release.apk"
+        ),
         tools,
         runner,
         policy=identity.policy,
@@ -176,7 +184,7 @@ def main(argv=None):
 
     def envelope(challenge, ttl=60000):
         value = {
-            "protocol_version": "1.1.0",
+            "protocol_version": identity.protocol,
             "session_id": str(uuid4()),
             "port": 35001,
             "token": secrets.token_hex(32),

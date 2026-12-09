@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "source_commit": "8aaf480e15819017db2396e5275ce654a0bc8c5a",
+  "artifacts": [
+    {
+      "kind": "debug",
+      "version": "0.2.0",
+      "sha256": "4401f6964d9cb7d320754b5feb88b8aa4c9493b358f7bbf57b2dde2121a065b7",
+      "certificate_sha256": "8f33a43a98e65a0d59561a1f8543601410df685b979775eff295330b7ba054c8",
+      "debuggable": true,
+      "local_ignored_path": "private-evidence/baselines/r2-arch-01/debug-4401f6964d9cb7d320754b5feb88b8aa4c9493b358f7bbf57b2dde2121a065b7.apk"
+    },
+    {
+      "kind": "release",
+      "version": "0.2.0",
+      "sha256": "6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274",
+      "certificate_sha256": "a2f1a50a86d8207c65d560f434e224a7b6fa5284730f93f987a9fcc039edb3ed",
+      "debuggable": false,
+      "local_ignored_path": "private-evidence/baselines/r2-arch-01/release-6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274.apk"
+    }
+  ]
+}

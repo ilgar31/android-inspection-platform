@@ -127,3 +127,86 @@ Windows-пользователя с доступом к ключу или root �
 OEM/Android и аппаратная пара отмечаются отдельно. Если Pixel выявит ненадёжность —
 остановить выбор кандидата, сравнить штатный pairing с визуальным подтверждением и
 согласовать архитектуру; не переносить секрет в argv/shared storage ради успеха.
+
+### Допуск к CORE при открытом Pixel-долге — 09.12.2026
+
+Ильгар явно разрешил продолжить [R2-CORE-01](stages/R2_CORE_01.md) на архитектуре,
+проверенной физическим Redmi, не дожидаясь Pixel. ARCH остаётся REVIEW, Pixel 8
+Android 16 обязателен до общей демонстрации R1 + R2. Проверки будущей совместимости
+и риски не объявлены пройденными; при реальном дефекте безопасности зависимая
+реализация останавливается до исправления. План CORE затем полностью подтверждён Ильгаром 09.12.2026; реализация и
+Redmi-критерии зафиксированы в ADR-014. Это не снимает Pixel-долг ARCH. Производственные ключи, UI,
+нагрузка и R3/R4 этим решением не разрешены.
+
+## ADR-014 — многотестовое ядро USB 1.2
+
+**Дата:** 09.12.2026. **Статус:** реализован и проверен на Redmi по плану
+[R2-CORE-01](stages/R2_CORE_01.md); [evidence](progress/evidence/r2-core-01/REPORT.md), review результата Ильгаром PENDING.
+Не переводит ADR-013/R2-ARCH-01 из REVIEW: Pixel 8 Android 16 отложен до общего показа.
+
+**Решение.** Отдельный core flavor APK 0.3.0, debuggable=false, прежний release
+package/независимо закреплённый development certificate, явный USB 1.2.0.
+Legacy flavor 0.2.0/USB 1.1 и debug сохранены. Одновременно core/legacy этого package
+не устанавливаются; downgrade и чужая подпись отклоняются. Baseline версии/хеши
+зафиксированы в [метаданных](progress/evidence/r2-core-01/baselines.json), сами APK
+только в игнорируемом локальном каталоге. Вариант выбирается явно, fallback нет.
+Bootstrap v1 сохраняет подпись/challenge/TTL/stdin; protocol входит в подписанное
+содержимое и HMAC domain. Shell UID без ключа по-прежнему недостаточен.
+
+**Власть над состояниями.** Python SessionController выделяет run_id, последовательный
+attempt и command_message_id, выбирает scope, очередь, skip/retry/cancel и абсолютный
+deadline. Kotlin SessionController подтверждает видимое согласие, фактическое начало,
+локальные действия и terminal result. Транспортный ACK подтверждает доставку кадра,
+не исправность устройства и не выполнение теста. Только TEST_RESULT создаёт confirmed
+результат. При потере связи ПК сохраняет наблюдаемый INTERRUPTED и result=null,
+не придумывает ответ Android. Уже подтверждённые результаты не перезаписываются.
+SESSION_CANCEL телефона посылается до завершения активного теста, чтобы очередь ПК
+не успела запустить следующий. Конфликты сериализованы одним state writer/lock.
+
+Корреляция: session/device context/test_code/attempt/run_id/исходная команда;
+новый sample_id при новом измерении. Один активный исполнитель, история до 64 попыток,
+не более 10/test. Дубликат кадра ACK-ается без второго выполнения; изменённый дубль,
+старый seq за rolling window 512, чужая сессия или повтор run отвергаются.
+До 8192 сообщений на направление, 32 pending ACK/команды, 1024 событий в snapshot.
+Heartbeat 2s/loss 8s, ACK 2s/два повтора. Переполнение завершает сессию безопасно.
+
+**API для UI.** Python DiagnosticSession владеет ресурсами и worker/guard threads;
+start неблокирующий, controller принимает команды, subscribe выдаёт bounded latest
+immutable snapshot, wait предназначен для CLI/worker, не GUI thread. Raw serial
+не попадает в snapshot/отчёт. Никаких PySide6/Compose imports в ядре. Android Owner
+в Application-процессе, Activity только адаптирует snapshot/actions/lifecycle.
+Сокет, ADB и системные API не становятся обязанностью будущих компонентов UI.
+
+**Модули.** Versioned descriptors/registry, typed parameters/metrics/prompt, единый
+ModuleRunner/WorkContext/WorkHandle. Новая реализация регистрирует код/схему/модуль,
+не новый вид USB-команд. ActionSpec поддерживает number/confirm/choice и отдельный
+permission port. Текущие battery.basic/memory.basic не требуют runtime permissions.
+Manual charge имеет источник operator.reported; другие неснятые поля null.
+MEASURED не PASS. MemoryInfo — видимая ОС RAM, не тест исправности памяти.
+
+**Остановка и время.** Монотонные clocks; общий предел 900s включает установку и
+ожидания и не продлевается retry/heartbeat/rotation. Отдельно ограничены ADB/install,
+connect/auth, согласие, реальное исполнение, суммарное user/background ожидание,
+cancel settle и finish ACK. Лимиты передаются typed settings в согласованных пределах.
+Долгая установка не расходует connect budget; свежесть device guard начинается после
+проверенного запуска APK. Блокирующий ADB guard отделён от heartbeat pump.
+Cancel сигнализирует cancellation token, прерывает ожидание/worker и требует фактического
+WorkHandle.done; Future.cancel сам по себе не подтверждает остановку. Нет подтверждения
+за 5s — следующие тесты запрещены, завершение/cleanup; Android может остановить только
+свой процесс при неостановившейся собственной работе. Нагрузки здесь нет.
+
+**Lifecycle.** Recreation сохраняет владельца сессии, согласие и попытку, без повторного
+bootstrap. Неожиданный фон приостанавливает ожидание/останавливает исполнение, grace
+до 30s и видимое Resume после возврата; budgets накопительные. Ожидаемый permission
+связан с run/prompt/request code, stale callback отклоняется. Нет фонового сервиса,
+обещания пережить OS kill или reconnect после USB loss. Heartbeat/watchdog прекращают
+локальную работу; возврат USB позволяет только адресную очистку, затем новую сессию.
+
+**Совместимость/ресурсы.** Схемы v1.0/v1.1 сохранены, новые находятся в v1_2;
+новый протокол не принимается старым validator. Общие HMAC/bootstrap helpers имеют
+прежний default 1.1; core выбирается явно. Локальный listener только 127.0.0.1,
+reverse --no-rebind, выбранный transport проверяется. Cleanup переиспользует прежний
+строгий receipt без токенов/результатов, проверяет сертификат установленного APK и
+удаляет только собственный пакет/mapping/lock. Повторный запуск требует cleanup.
+Новых сторонних runtime-зависимостей, UI/БД/сервера не добавлено. Ограничения production
+signing и доверия Windows из ADR-013 остаются в силе.

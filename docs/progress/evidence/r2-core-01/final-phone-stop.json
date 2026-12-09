@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "b981d06e-7f3d-45bd-8bb3-902d670c5515",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "CANCELLED",
+  "error_code": null,
+  "attempts": [
+    {
+      "run_id": "865eb4c5-d0fa-4ad4-b663-c6161cb58cc2",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "0f83d370-e04f-49fe-8e30-717e8546b130",
+      "state": "FINISHED",
+      "result": {
+        "run_id": "865eb4c5-d0fa-4ad4-b663-c6161cb58cc2",
+        "command_message_id": "0f83d370-e04f-49fe-8e30-717e8546b130",
+        "test_version": "1.0.0",
+        "mode": "interactive",
+        "status": "CANCELLED",
+        "method": "unavailable",
+        "source": null,
+        "source_version": "1.0.0",
+        "criterion_id": null,
+        "sample_id": null,
+        "metrics": [],
+        "reason_code": "phone_stop",
+        "elapsed_ms": 2717
+      },
+      "observed_status": "CANCELLED",
+      "observed_reason": "phone_stop",
+      "confirmed": true
+    },
+    {
+      "run_id": "b8c91da0-2239-4148-9206-3f50daa0f277",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "3a6c795f-8d5f-4d74-aaa9-1ec6645a9f0e",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "CANCELLED",
+      "observed_reason": "session_cancelled",
+      "confirmed": false
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 14,
+    "received": 12,
+    "dedup_entries": 12
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "b981d06e-7f3d-45bd-8bb3-902d670c5515",
+      "message_id": "fd5d99bf-231e-4a73-b346-18a69dabf374",
+      "seq": 4,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:02:07Z",
+      "payload": {
+        "run_id": "865eb4c5-d0fa-4ad4-b663-c6161cb58cc2",
+        "command_message_id": "0f83d370-e04f-49fe-8e30-717e8546b130",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "b981d06e-7f3d-45bd-8bb3-902d670c5515",
+      "message_id": "c2ef7fe0-e5c7-4b8c-b8c0-75473514d645",
+      "seq": 5,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:02:07Z",
+      "payload": {
+        "run_id": "865eb4c5-d0fa-4ad4-b663-c6161cb58cc2",
+        "command_message_id": "0f83d370-e04f-49fe-8e30-717e8546b130",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "6a3654f8-9914-4ad3-b0ea-40ddad9f356d",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "b981d06e-7f3d-45bd-8bb3-902d670c5515",
+      "message_id": "09c0981a-ca5a-4f35-bdda-ab4ce77430ac",
+      "seq": 8,
+      "type": "SESSION_CANCEL",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T06:02:09Z",
+      "payload": {
+        "reason": "phone_stop"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "b981d06e-7f3d-45bd-8bb3-902d670c5515",
+      "message_id": "fcbb6c98-127c-4ab1-bd82-1adebb1764ec",
+      "seq": 9,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:02:09Z",
+      "payload": {
+        "run_id": "865eb4c5-d0fa-4ad4-b663-c6161cb58cc2",
+        "command_message_id": "0f83d370-e04f-49fe-8e30-717e8546b130",
+        "event": "CANCELLING"
+      }
+    }
+  ]
+}

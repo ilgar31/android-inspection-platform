@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "04a5f7ff-247f-4025-9555-a5206e14575f",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "ERROR",
+  "error_code": "SESSION_TIMEOUT",
+  "attempts": [
+    {
+      "run_id": "cae423f7-ce12-49f7-8155-402f664c245f",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "70f8518b-a465-4791-881e-80c9173fad6f",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    },
+    {
+      "run_id": "ec60f583-12b0-4594-bcca-a8830defea40",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "1d18232c-2d63-4f65-9f76-a26c8a311b23",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 24,
+    "received": 24,
+    "dedup_entries": 24
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "04a5f7ff-247f-4025-9555-a5206e14575f",
+      "message_id": "8aacf079-f210-4df4-bc85-67ffcdafebd9",
+      "seq": 4,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:16:02Z",
+      "payload": {
+        "run_id": "cae423f7-ce12-49f7-8155-402f664c245f",
+        "command_message_id": "70f8518b-a465-4791-881e-80c9173fad6f",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "04a5f7ff-247f-4025-9555-a5206e14575f",
+      "message_id": "987657fc-0334-4fd8-8276-71515e213594",
+      "seq": 5,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:16:02Z",
+      "payload": {
+        "run_id": "cae423f7-ce12-49f7-8155-402f664c245f",
+        "command_message_id": "70f8518b-a465-4791-881e-80c9173fad6f",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "275e0c53-345b-4437-be78-f1d55590b825",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    }
+  ]
+}

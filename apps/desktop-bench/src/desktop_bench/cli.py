@@ -13,6 +13,10 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "diagnose":
+        from .diagnostics.cli import main as core_main
+
+        return core_main(arguments[1:])
     if arguments and arguments[0] == "apk-release":
         from .android_bridge.release_cli import main as release_main
 

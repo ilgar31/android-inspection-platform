@@ -68,6 +68,7 @@ class ProcessRunner:
         timeout: float = 5,
         max_output: int = 65536,
         input_data: bytes | None = None,
+        cancel_event: threading.Event | None = None,
     ) -> Output:
         if timeout <= 0 or max_output < 1:
             raise ValueError("positive process limits required")
@@ -134,8 +135,25 @@ class ProcessRunner:
             writer.start()
         timed_out = False
         cancelled = False
+        external_cancelled = False
         try:
-            process.wait(timeout=timeout)
+            if cancel_event is None:
+                process.wait(timeout=timeout)
+            else:
+                deadline = time.monotonic() + timeout
+                while process.poll() is None:
+                    if cancel_event.is_set():
+                        external_cancelled = True
+                        process.kill()
+                        process.wait()
+                        break
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(argv, timeout)
+                    try:
+                        process.wait(timeout=min(0.1, remaining))
+                    except subprocess.TimeoutExpired:
+                        continue
         except subprocess.TimeoutExpired:
             timed_out = True
             process.kill()
@@ -151,6 +169,8 @@ class ProcessRunner:
         if any(thread.is_alive() for thread in threads):
             raise AdbError("ADB_EXEC_FAILED")
         try:
+            if external_cancelled:
+                raise AdbError("OPERATION_CANCELLED")
             if cancelled:
                 raise KeyboardInterrupt
             if timed_out:

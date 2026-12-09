@@ -13,12 +13,13 @@ dependencies = ["pydantic==2.12.5", "jsonschema==4.25.1"]
 inspection-contract = "desktop_bench.cli:main"
 
 [tool.setuptools]
-packages = ["desktop_bench", "desktop_bench.adb", "desktop_bench.android_bridge", "inspection_contracts", "inspection_contracts.v1", "inspection_contracts.v1_1"]
+packages = ["desktop_bench", "desktop_bench.adb", "desktop_bench.android_bridge", "desktop_bench.diagnostics", "inspection_contracts", "inspection_contracts.v1", "inspection_contracts.v1_1", "inspection_contracts.v1_2"]
 package-dir = {desktop_bench = "apps/desktop-bench/src/desktop_bench", inspection_contracts = "packages/contracts/src/inspection_contracts"}
 
 [tool.setuptools.package-data]
 "inspection_contracts.v1" = ["*.json"]
 "inspection_contracts.v1_1" = ["*.json"]
+"inspection_contracts.v1_2" = ["*.json"]
 "desktop_bench.android_bridge" = ["*.sha256", "*.java"]
 
 [tool.pytest.ini_options]

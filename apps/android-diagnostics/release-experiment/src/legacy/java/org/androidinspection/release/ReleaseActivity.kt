@@ -7,7 +7,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import org.androidinspection.diagnostics.BridgeClient
 
-/** Same technical consent screen as R1; the product UI is a separate approved task. */
+/** Preserved legacy consent screen; the core flavor has an independent adapter. */
 class ReleaseActivity : Activity() {
     private var client: BridgeClient? = null
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -18,6 +18,20 @@ android {
         versionCode = 2
         versionName = "0.2.0"
     }
+    buildFeatures { buildConfig = true }
+    flavorDimensions += "protocol"
+    productFlavors {
+        create("legacy") {
+            dimension = "protocol"
+            buildConfigField("String", "USB_PROTOCOL", "\"1.1.0\"")
+        }
+        create("core") {
+            dimension = "protocol"
+            versionCode = 3
+            versionName = "0.3.0"
+            buildConfigField("String", "USB_PROTOCOL", "\"1.2.0\"")
+        }
+    }
     if (identity != null) signingConfigs.create("developmentRelease") {
         storeFile = identity.resolve("release.p12")
         storePassword = identity.resolve("password.txt").readText().trim()

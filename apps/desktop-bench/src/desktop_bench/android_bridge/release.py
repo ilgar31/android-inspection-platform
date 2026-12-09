@@ -39,6 +39,10 @@ class BootstrapPayload(StrictModel):
     ttl_ms: Annotated[int, Field(ge=1, le=60000)]
 
 
+class CoreBootstrapPayload(BootstrapPayload):
+    protocol_version: Literal["1.2.0"]
+
+
 def key_directory():
     return Path(os.environ["LOCALAPPDATA"]) / "AndroidInspectionR2/development-identity"
 
@@ -69,7 +73,8 @@ def protect_directory(path):
 class DevelopmentIdentity:
     """Explicit local trust anchor. Never learn a pin from an untrusted APK."""
 
-    def __init__(self, java: Path, runner=None):
+    def __init__(self, java: Path, runner=None, *, core=False):
+        self.protocol = "1.2.0" if core else "1.1.0"
         self.java = java
         self.runner = runner or ProcessRunner()
         self.directory = key_directory()
@@ -81,7 +86,16 @@ class DevelopmentIdentity:
             raise BridgeError("DEVELOPMENT_IDENTITY_NOT_INITIALIZED") from None
         if not re.fullmatch(r"[0-9a-f]{64}", self.certificate):
             raise BridgeError("INVALID_DEVELOPMENT_IDENTITY")
-        self.policy = ApkPolicy(RELEASE_PACKAGE, RELEASE_ACTIVITY, self.certificate, release=True)
+        self.policy = ApkPolicy(
+            RELEASE_PACKAGE,
+            RELEASE_PACKAGE + "/org.androidinspection.release.CoreActivity"
+            if core
+            else RELEASE_ACTIVITY,
+            self.certificate,
+            release=True,
+            version="0.3.0" if core else "0.2.0",
+            protocol=self.protocol,
+        )
 
     @classmethod
     def initialize(cls, java):
@@ -115,7 +129,12 @@ class DevelopmentIdentity:
         if not re.fullmatch(r"[0-9a-f]{64}", challenge) or not 1 <= ttl_ms <= 60000:
             raise BridgeError("INVALID_BOOTSTRAP_CHALLENGE")
         try:
-            data = BootstrapPayload.model_validate(
+            model = (
+                CoreBootstrapPayload
+                if getattr(self, "protocol", "1.1.0") == "1.2.0"
+                else BootstrapPayload
+            )
+            data = model.model_validate(
                 dict(
                     value,
                     bootstrap_version=1,
@@ -144,6 +163,13 @@ class DevelopmentIdentity:
         ).encode("ascii")
 
     def deliver(self, ops, value):
+        protocol = getattr(self, "protocol", "1.1.0")
+        policy = getattr(getattr(ops, "artifact", None), "policy", None)
+        if (
+            value.get("protocol_version") != protocol
+            or getattr(policy, "protocol", "1.1.0") != protocol
+        ):
+            raise BridgeError("BOOTSTRAP_PROTOCOL_MISMATCH")
         # Independently verified ownership before stopping only our release package.
         if ops.installed() is None:
             raise BridgeError("RELEASE_NOT_INSTALLED")

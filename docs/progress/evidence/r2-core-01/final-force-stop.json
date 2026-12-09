@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "9fbd3c72-b8b0-4961-868d-4cbb82910185",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "INTERRUPTED",
+  "error_code": "CONNECTION_LOST",
+  "attempts": [
+    {
+      "run_id": "46b7a533-1337-4476-be94-bb154e750589",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "55f6e472-c5b0-409c-9155-44d4bd1ad03b",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "connection_lost",
+      "confirmed": false
+    },
+    {
+      "run_id": "c659292e-32d9-43e1-89b9-ccfa7a75a488",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "592789ff-b2d5-4c11-8338-d4c45bd5d662",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "connection_lost",
+      "confirmed": false
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 21,
+    "received": 21,
+    "dedup_entries": 21
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "9fbd3c72-b8b0-4961-868d-4cbb82910185",
+      "message_id": "746abb15-f7fa-4241-89d8-44a7bc63fc41",
+      "seq": 5,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:14:42Z",
+      "payload": {
+        "run_id": "46b7a533-1337-4476-be94-bb154e750589",
+        "command_message_id": "55f6e472-c5b0-409c-9155-44d4bd1ad03b",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "9fbd3c72-b8b0-4961-868d-4cbb82910185",
+      "message_id": "7605f33f-8810-4714-804a-086a218f7fd6",
+      "seq": 6,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:14:42Z",
+      "payload": {
+        "run_id": "46b7a533-1337-4476-be94-bb154e750589",
+        "command_message_id": "55f6e472-c5b0-409c-9155-44d4bd1ad03b",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "0c8082a5-7d43-49f8-bba0-12cbeb438eb7",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    }
+  ]
+}

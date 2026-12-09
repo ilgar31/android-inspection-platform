@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "6fdee244-5007-45e5-80e3-4228e103ffe9",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "ERROR",
+  "error_code": "PHASE_TIMEOUT",
+  "attempts": [
+    {
+      "run_id": "367acbb7-b76d-4d64-a6c5-c9e10da7f668",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "7f78f81f-bb0f-47d8-8be3-63d218ed2519",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    },
+    {
+      "run_id": "1021dfdf-98f0-4d68-9d8e-2e92aa04adae",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "f9b4073e-bcf3-4d7f-9b5c-4fa19466c92b",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 4,
+    "received": 4,
+    "dedup_entries": 4
+  },
+  "events": []
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "SYNTHETIC_STATE_CONTRACT_NOT_MEASUREMENTS",
+  "authority": {
+    "run_allocation": "desktop",
+    "consent": "android",
+    "execution": "android",
+    "measurement": "android",
+    "confirmed_result": "android",
+    "unconfirmed_interruption": "desktop_observer"
+  },
+  "attempt_states": {
+    "allocated": "QUEUED",
+    "started": "RUNNING",
+    "waiting_user": "AWAITING_USER",
+    "action_accepted": "RUNNING",
+    "terminal": "FINISHED"
+  },
+  "budget_trace": [
+    {
+      "at_ms": 4000,
+      "transition": "AWAITING_USER",
+      "expires_ms": 24000
+    },
+    {
+      "at_ms": 8000,
+      "transition": "RUNNING",
+      "expires_ms": 14000
+    },
+    {
+      "at_ms": 10000,
+      "transition": "AWAITING_USER",
+      "expires_ms": 25000
+    },
+    {
+      "at_ms": 12000,
+      "transition": "PAUSED",
+      "expires_ms": 17000
+    },
+    {
+      "at_ms": 13000,
+      "transition": "RUNNING",
+      "expires_ms": 17000
+    }
+  ]
+}

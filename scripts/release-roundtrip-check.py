@@ -21,6 +21,7 @@ from desktop_bench.android_bridge.wire import BridgeError
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial")
+    parser.add_argument("--apk", type=Path, help="Explicit legacy 0.2.0 artifact/baseline")
     parser.add_argument("--owner-consent", action="store_true", required=True)
     parser.add_argument("--consent-seconds", type=int, default=60)
     parser.add_argument(
@@ -90,7 +91,7 @@ def main(argv=None):
     runner = Runner()
     tools = Tools.find()
     identity = Identity(tools.java, runner=runner)
-    apk = (
+    apk = args.apk or (
         Path(__file__).resolve().parents[1]
         / "apps/android-diagnostics/release-experiment/build/outputs/apk/release"
         / "release-experiment-release.apk"

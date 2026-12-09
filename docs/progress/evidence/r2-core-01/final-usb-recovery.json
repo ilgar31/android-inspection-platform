@@ -1,0 +1,8 @@
+{
+  "kind": "PHYSICAL_CORE_USB_RECOVERY",
+  "exit": 0,
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "python_tests": 446,
+  "ruff_check": "PASS",
+  "ruff_format": "PASS",
+  "python_check_script_exit": 0,
+  "pip_check": "PASS",
+  "core_report_files_validated": [
+    "background-resume-cancel.json",
+    "endurance.json",
+    "final-background-timeout.json",
+    "final-consent-timeout.json",
+    "final-endurance-cancel.json",
+    "final-force-stop.json",
+    "final-manual-interactive-background.json",
+    "final-phone-stop.json",
+    "final-session-timeout.json",
+    "final-skip.json",
+    "final-usb-loss.json",
+    "final-user-timeout.json",
+    "final-wire-audit.json",
+    "manual-interactive.json",
+    "phone-stop.json",
+    "roundtrip-repeat.json",
+    "wire-audit-instrumentation.json"
+  ],
+  "wheel_members_compared_with_physically_tested_install": 40,
+  "wheel_mismatches": [],
+  "frozen_core_hash_matches": true,
+  "wheel_sha256": "77b2ea33c17aa564410fc4101047dcaa2935dada68e2899fe80d0a041ade8b77"
+}

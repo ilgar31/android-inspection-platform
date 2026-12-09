@@ -23,6 +23,12 @@ M2101K6G Android 13: три полных battery roundtrip, проверки б�
 Обязательный Pixel 8 Android 16 пока недоступен: задача не DONE, выбор метода
 для всего R2 остаётся предварительным. [Матрица и evidence](docs/progress/evidence/r2-arch-01/REPORT.md).
 
+Решение Ильгара 09.12.2026: ARCH остаётся REVIEW, Pixel-приёмка отложена до общей
+демонстрации R1 + R2; разрешено независимо продолжить CORE на основании Redmi.
+[План R2-CORE-01](docs/stages/R2_CORE_01.md) полностью подтверждён: реализованы
+многотестовое ядро USB 1.2, core APK 0.3.0 и CLI; обязательная Redmi-матрица выполнена.
+CORE DONE по техническим критериям, [результат ожидает review](docs/progress/evidence/r2-core-01/REPORT.md). UI/Compose/сервер/БД этим переходом не разрешены.
+
 - [Активный R2 и зависимости](docs/stages/R2_DIAGNOSTICS.md)
 - [Состояние и допуски](CURRENT_STAGE.md)
 - [Общая демонстрация: протокол PENDING](docs/progress/R1_R2_REVIEW.md)
@@ -421,7 +427,7 @@ Python wheel: `dist/`; окружения, кэши, APK и ключи игно�
 - [PLANS.md](PLANS.md) — канонический порядок этапов и ссылки на их задания.
 - [CURRENT_STAGE.md](CURRENT_STAGE.md) — состояние задач и ручной шлюз.
 - [PROMPTS.md](PROMPTS.md) — готовые запросы для Codex.
-- [docs/stages/](docs/stages/) — четыре рабочих задания с проверками и границами.
+- [docs/stages/](docs/stages/) — задания этапов и отдельных задач с проверками и границами.
 - [docs/progress/BUILD_LOG.md](docs/progress/BUILD_LOG.md) — журнал проверяемых результатов.
 - [docs/41_DOCUMENTATION_AUDIT.md](docs/41_DOCUMENTATION_AUDIT.md) — изменения и открытые вопросы редакции.
 
@@ -437,3 +443,90 @@ Python wheel: `dist/`; окружения, кэши, APK и ключи игно�
 [Протокол рубежа](docs/templates/milestone_review.md) — шаблон для созвонов.
 
 Полное ТЗ — каноническая спецификация конечного продукта, тематические файлы воспроизводят его разделы. Дополнительные документы уточняют порядок реализации и проверки, не заменяя требования. При изменениях обновлять все копии. Номера исходных разделов сохранены. Проектные численные пороги и рабочие названия не означают, что они подтверждены на оборудовании.
+
+## Многотестовое ядро — R2-CORE-01
+
+Отдельный подписанный core APK **0.3.0 / USB 1.2.0**. Debug и legacy 0.2.0/USB1.1
+сохранены. Core и legacy используют один release package и устанавливаются по очереди;
+чужая подпись/неявный downgrade запрещены. [Baseline хеши](docs/progress/evidence/r2-core-01/baselines.json),
+[архитектура](docs/33_ARCHITECTURE_DECISIONS.md#adr-014--многотестовое-ядро-usb-12),
+[план и приёмка](docs/stages/R2_CORE_01.md). GUI/Compose пока не реализованы.
+
+Из корня репозитория в PowerShell, без глобальной установки зависимостей:
+
+```powershell
+.\scripts\build-release.ps1
+$env:PYTHONPATH = 'apps/desktop-bench/src;packages/contracts/src'
+$coreApk = 'apps/android-diagnostics/release-experiment/build/outputs/apk/core/release/release-experiment-core-release.apk'
+.\.venv\Scripts\python.exe -m desktop_bench adb devices
+.\.venv\Scripts\python.exe -m desktop_bench diagnose inspect --apk $coreApk
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --repeat-battery
+```
+
+При нескольких телефонах добавьте `--serial '<выбранный serial из adb devices --show-serials>'`.
+Владелец подтверждает системную установку, затем отдельно нажимает в Inspection
+«Разрешить диагностику». Автоматически выполняются battery.basic, memory.basic и
+повтор батареи. stdout — обезличенный JSON, stderr — состояние и подсказки.
+MEASURED означает снятое показание, не PASS и не гарантию исправности.
+
+Ручной заряд (только фактически наблюдаемый оператором) и интерактивная RAM:
+
+```powershell
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --battery-mode manual --memory-mode interactive
+```
+
+Введите реальный процент на телефоне, затем «Передать наблюдаемый заряд»;
+для памяти нажмите «Начать чтение памяти». Остальные manual-поля null/UNKNOWN,
+source=operator.reported. MemoryInfo показывает доступную ОС RAM, не проверяет
+физическую исправность памяти. Полноценные аппаратные модули этой задачей не закрыты.
+
+Безопасные сценарии приёмки (каждый устанавливает и удаляет собственный APK):
+
+```powershell
+# ПК отменяет ожидающий тест памяти, затем читает батарею
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --scenario cancel-test
+# Телефон: после согласия, НЕ начиная чтение памяти, нажмите общий Stop
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --scenario stop
+# User timeout: подтвердите согласие, кнопку чтения памяти не нажимайте
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --scenario timeout --user-seconds 5
+# Endurance: после согласия не нажимайте чтение, держите приложение открытым 4.5 min
+.\.venv\Scripts\python.exe -m desktop_bench diagnose run --apk $coreApk --owner-consent --scenario endurance --user-seconds 300 --hold-seconds 270
+# Физический security-аудит: два собственных APK, подтвердите обе установки; согласие не нужно
+.\.venv\Scripts\python.exe scripts/release-security-check.py --core --apk $coreApk --owner-consent
+# Дубликат доставки/reused run + только свои argv/PID-log/replay; обычное согласие нужно
+.\.venv\Scripts\python.exe scripts/core-roundtrip-check.py --check-wire run --apk $coreApk --owner-consent
+```
+
+Для USB loss используйте `--scenario usb`: после согласия и появления «Начать чтение
+памяти» отсоедините кабель, не запускайте чтение. Автовосстановления нет. Cleanup
+остаётся PENDING до возврата того же устройства; CLI печатает приватный путь receipt:
+
+```powershell
+.\.venv\Scripts\python.exe -m desktop_bench diagnose cleanup --apk $coreApk --receipt '<путь из сообщения Cleanup PENDING>'
+```
+
+Receipt не публикуйте: это локальная идентичность устройства, без токена и показаний.
+Очистка перепроверяет сертификат установленного APK, выбранный телефон, собственные
+mapping и lock. Ctrl+C запрашивает общий Stop; отмена и ошибки возвращают ненулевой
+exit code даже при успешной очистке. Отчёт и cleanup.status проверяются отдельно.
+
+Для будущего UI: `DiagnosticSession(..., owner_consent=True).start()` неблокирующий;
+`session.controller.subscribe()` выдаёт latest immutable snapshots. Контроллер имеет
+start_test/retry_test/skip_test/submit_action/cancel_test/cancel_session/finish.
+Сокет/ADB принадлежат SessionOwner; UI их не обслуживает. `wait()` вызывается вне UI thread.
+Сессия ограничена 15 минутами; отдельные `--*-seconds` принимают только безопасные
+границы контракта, действия/heartbeat их не продлевают. Новая сессия требует нового
+согласия. Параметры permissions предусмотрены, но battery/RAM разрешений не требуют.
+
+
+Комбинированная физическая проверка длительного обмена/отмены/фона через публичный API:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/core-lifecycle-check.py --apk $coreApk --owner-consent
+```
+
+После установки и согласия держите приложение открытым, кнопку памяти не нажимайте.
+Через 150s harness отменяет ожидание, реально читает батарею и создаёт новую попытку
+памяти. Только после stderr `BACKGROUND_NOW` нажмите «Домой» и оставайтесь вне APK
+более 30s. Ожидается BACKGROUND_TIMEOUT, отсутствие чтения памяти, сохранение прежних
+попыток и cleanup COMPLETE. Это проверка защитной остановки, не дефект устройства.

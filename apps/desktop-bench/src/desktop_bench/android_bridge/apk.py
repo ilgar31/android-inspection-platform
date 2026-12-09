@@ -25,6 +25,8 @@ class ApkPolicy:
     activity: str
     certificate: str
     release: bool = False
+    version: str = "0.2.0"
+    protocol: str = "1.1.0"
 
 
 @dataclass(frozen=True)
@@ -156,13 +158,15 @@ class PackageOps:
         with tempfile.TemporaryDirectory(prefix="inspection-own-apk-") as temp:
             local = Path(temp) / "base.apk"
             self.call(["pull", remote, str(local)], timeout=30)
-            return Artifact(local, self.artifact.tools, policy=self.artifact.policy)
+            return Artifact(
+                local, self.artifact.tools, self.artifact.runner, policy=self.artifact.policy
+            )
 
     def inspect(self):
         raw = self.client.read(self.target, "api_level", 5).strip()
         if not raw.isdigit() or int(raw) < self.artifact.min_sdk:
             raise BridgeError("ANDROID_INCOMPATIBLE")
-        if self.artifact.min_sdk != 26 or self.artifact.version != "0.2.0":
+        if self.artifact.min_sdk != 26 or self.artifact.version != self.artifact.policy.version:
             raise BridgeError("APK_VERSION_INCOMPATIBLE")
         if not self.artifact.debuggable and not self.artifact.policy.release:
             raise BridgeError("DEBUG_BOOTSTRAP_REQUIRED")

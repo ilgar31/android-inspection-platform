@@ -11,7 +11,8 @@ import org.androidinspection.diagnostics.BridgeContracts
 
 @Serializable data class SignedEnvelope(val payload: String, val signature: String)
 /** Monotonic, single-use, process-local gate. Shell UID is only an outer IPC fence. */
-class BootstrapGate(private val key: PublicKey, private val clock: () -> Long) {
+class BootstrapGate(private val key: PublicKey, private val protocol: String = "1.1.0", private val clock: () -> Long) {
+    init { require(protocol in setOf("1.1.0", "1.2.0")) }
     private var phase = "IDLE"
     private var nonce = ""
     private var issued = 0L
@@ -53,7 +54,7 @@ class BootstrapGate(private val key: PublicKey, private val clock: () -> Long) {
                 require(obj.getValue("bootstrap_version").jsonPrimitive.int == 1)
                 require(obj.getValue("challenge").jsonPrimitive.content == nonce)
                 require(obj.getValue("package").jsonPrimitive.content == "org.androidinspection.diagnostics.release")
-                require(obj.getValue("protocol_version").jsonPrimitive.content == BridgeContracts.VERSION)
+                require(obj.getValue("protocol_version").jsonPrimitive.content == protocol)
                 val session = obj.getValue("session_id").jsonPrimitive.content
                 require(Regex("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$").matches(session))
                 val token = obj.getValue("token").jsonPrimitive.content
@@ -61,7 +62,7 @@ class BootstrapGate(private val key: PublicKey, private val clock: () -> Long) {
                 val port = obj.getValue("port").jsonPrimitive.int
                 val ttl = obj.getValue("ttl_ms").jsonPrimitive.int
                 require(port in 1..65535 && ttl in 1..60000 && clock() - issued < ttl)
-                pending = BridgeContracts.json.encodeToString(Bootstrap(BridgeContracts.VERSION, session, port, token)).toByteArray()
+                pending = BridgeContracts.json.encodeToString(Bootstrap(protocol, session, port, token)).toByteArray()
                 deadline = issued + ttl; nonce = ""; phase = "PENDING"
             } finally { payload.fill(0) }
         } catch (_: Exception) {

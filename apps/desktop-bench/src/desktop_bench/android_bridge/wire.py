@@ -18,8 +18,12 @@ class BridgeError(Exception):
     pass
 
 
-def proof(token: bytes, role: str, session: str, client: str, server: str) -> str:
-    text = "|".join((role, PROTOCOL, session, client, server)).encode("ascii")
+def proof(
+    token: bytes, role: str, session: str, client: str, server: str, protocol=PROTOCOL
+) -> str:
+    if protocol not in {"1.1.0", "1.2.0"}:
+        raise BridgeError("UNSUPPORTED_PROTOCOL")
+    text = "|".join((role, protocol, session, client, server)).encode("ascii")
     return hmac.new(token, text, hashlib.sha256).hexdigest()
 
 
@@ -72,7 +76,10 @@ class FramedSocket:
 
 
 class Ticket:
-    def __init__(self, session: str, token: bytes, ttl: float = 60):
+    def __init__(self, session: str, token: bytes, ttl: float = 60, *, protocol=PROTOCOL):
+        if protocol not in {"1.1.0", "1.2.0"}:
+            raise BridgeError("UNSUPPORTED_PROTOCOL")
+        self.protocol = protocol
         self.session = session
         self.token = token
         self.deadline = time.monotonic() + ttl
@@ -86,7 +93,7 @@ class Ticket:
             init["type"],
             init["protocol_version"],
             init["session_id"],
-        ) != ("AUTH_INIT", PROTOCOL, self.session):
+        ) != ("AUTH_INIT", self.protocol, self.session):
             raise BridgeError("AUTH_REJECTED")
         client = init["client_nonce"]
         if (
@@ -100,11 +107,11 @@ class Ticket:
             {
                 "type": "AUTH_CHALLENGE",
                 "server_nonce": server,
-                "proof": proof(self.token, "server", self.session, client, server),
+                "proof": proof(self.token, "server", self.session, client, server, self.protocol),
             }
         )
         response = wire.required(5)
-        expected = proof(self.token, "client", self.session, client, server)
+        expected = proof(self.token, "client", self.session, client, server, self.protocol)
         if (
             set(response) != {"type", "proof"}
             or response["type"] != "AUTH_PROOF"

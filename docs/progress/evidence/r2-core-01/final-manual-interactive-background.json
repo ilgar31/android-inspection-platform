@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "PARTIAL",
+  "error_code": null,
+  "attempts": [
+    {
+      "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "manual",
+      "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+      "state": "FINISHED",
+      "result": {
+        "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+        "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+        "test_version": "1.0.0",
+        "mode": "manual",
+        "status": "MEASURED",
+        "method": "manual",
+        "source": "operator.reported",
+        "source_version": "1.0.0",
+        "criterion_id": null,
+        "sample_id": "d95da933-51b7-429d-bec0-64ed56fa4d34",
+        "metrics": [
+          {
+            "code": "battery.charge",
+            "value": 100.0,
+            "unit": "percent",
+            "status": "MEASURED",
+            "evidence": "operator.observed_charge",
+            "reason_code": null
+          },
+          {
+            "code": "battery.temperature",
+            "value": null,
+            "unit": "celsius",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.voltage",
+            "value": null,
+            "unit": "millivolts",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.charging_state",
+            "value": null,
+            "unit": "state",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.power_source",
+            "value": null,
+            "unit": "state",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.present",
+            "value": null,
+            "unit": "boolean",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.technology",
+            "value": null,
+            "unit": "text",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          }
+        ],
+        "reason_code": null,
+        "elapsed_ms": 9057
+      },
+      "observed_status": "MEASURED",
+      "observed_reason": null,
+      "confirmed": true
+    },
+    {
+      "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+      "state": "FINISHED",
+      "result": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "test_version": "1.0.0",
+        "mode": "interactive",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.activity_manager",
+        "source_version": "1.0.0",
+        "criterion_id": null,
+        "sample_id": "ad6cd4e7-13a5-44f3-8289-e1ebc73eb325",
+        "metrics": [
+          {
+            "code": "memory.total",
+            "value": 5840433152,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.available",
+            "value": 2848538624,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.threshold",
+            "value": 679477248,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.low",
+            "value": false,
+            "unit": "boolean",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          }
+        ],
+        "reason_code": null,
+        "elapsed_ms": 48563
+      },
+      "observed_status": "MEASURED",
+      "observed_reason": null,
+      "confirmed": true
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 64,
+    "received": 64,
+    "dedup_entries": 64
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "7d9d5e7b-be4e-41bd-af5b-9696e4186d3c",
+      "seq": 5,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:42Z",
+      "payload": {
+        "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+        "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "490cfa88-68ef-4da4-88ff-8ffdc01224f3",
+      "seq": 6,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:42Z",
+      "payload": {
+        "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+        "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "50dde20a-88bf-482a-bffd-0fa7d7286968",
+          "kind": "number",
+          "actor": "phone",
+          "label_code": "charge_percent"
+        }
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "efe99848-00f6-46c0-a2ee-3fc1808e371f",
+      "seq": 11,
+      "type": "ACTION_RESPONSE",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:51Z",
+      "payload": {
+        "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+        "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+        "prompt_id": "50dde20a-88bf-482a-bffd-0fa7d7286968",
+        "actor": "phone",
+        "value": 100.0
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "1f1f45e7-7eec-4a4f-9e36-c985e30a811e",
+      "seq": 12,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:51Z",
+      "payload": {
+        "run_id": "96885810-905e-4293-8d63-f445ad8124fa",
+        "command_message_id": "042ddb85-1db8-4d5a-a58e-86b0cb54a51c",
+        "event": "OBSERVATION",
+        "observations": [
+          {
+            "code": "battery.charge",
+            "value": 100.0,
+            "unit": "percent",
+            "status": "MEASURED",
+            "evidence": "operator.observed_charge",
+            "reason_code": null
+          },
+          {
+            "code": "battery.temperature",
+            "value": null,
+            "unit": "celsius",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.voltage",
+            "value": null,
+            "unit": "millivolts",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.charging_state",
+            "value": null,
+            "unit": "state",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.power_source",
+            "value": null,
+            "unit": "state",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.present",
+            "value": null,
+            "unit": "boolean",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          },
+          {
+            "code": "battery.technology",
+            "value": null,
+            "unit": "text",
+            "status": "UNKNOWN",
+            "evidence": null,
+            "reason_code": "not_collected_manually"
+          }
+        ]
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "d7d0dbc0-9c67-4c33-a48d-54f707057912",
+      "seq": 15,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:51Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "af48b9fe-a072-4508-a2a5-99cc1edcc2c5",
+      "seq": 16,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:51Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "ea223c05-cb79-4e65-9d7a-679469e7923d",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "21038f29-1cfe-4498-bf93-bea9c9417e0d",
+      "seq": 19,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:50:55Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "configuration"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "f7e22846-5f9f-46d2-9867-b580ba909141",
+      "seq": 20,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:55Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PAUSED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "efa6c281-ff27-42db-bffe-223019b5c96c",
+      "seq": 21,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:50:55Z",
+      "payload": {
+        "state": "READY",
+        "reason": "foreground_confirmed"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "0719ef69-95bf-4c7e-91a1-81343784b404",
+      "seq": 22,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:55Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "RESUMED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "043f9419-62ef-423f-99b3-7f0d78222187",
+      "seq": 23,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:50:57Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "configuration"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "ef2cb953-8e9c-47e3-a6f8-bbe9f5a1f131",
+      "seq": 24,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:57Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PAUSED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "c51c31b7-cdd9-4755-807b-65e69b27d99e",
+      "seq": 25,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:50:57Z",
+      "payload": {
+        "state": "READY",
+        "reason": "foreground_confirmed"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "3f9365aa-3138-4525-97e6-2de2e1132e3b",
+      "seq": 26,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:50:57Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "RESUMED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "035a83de-ffa9-49e0-a423-28e80723447a",
+      "seq": 39,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:22Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "configuration"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "a7eee2c1-0482-4077-a144-56faa0bc132d",
+      "seq": 40,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:22Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PAUSED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "fe8fd424-a1dc-430e-be53-b9bae8dc19e2",
+      "seq": 41,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:23Z",
+      "payload": {
+        "state": "READY",
+        "reason": "foreground_confirmed"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "6df071f6-e623-4384-9e72-b110443d2120",
+      "seq": 42,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:23Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "RESUMED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "e0f2bf6b-a25c-4e05-b1d2-65a7dcc5cb23",
+      "seq": 43,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:24Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "configuration"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "19e34180-7fb5-4fe8-ae0f-2b55b77fdc81",
+      "seq": 44,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:24Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PAUSED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "5d23dde0-c674-4cf9-8f6a-5ecc4d2edaee",
+      "seq": 45,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:24Z",
+      "payload": {
+        "state": "READY",
+        "reason": "foreground_confirmed"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "6ce38918-2851-476e-943a-d206535146db",
+      "seq": 46,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:24Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "RESUMED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "dd470673-addf-49f7-b2bd-ce8f3a51d05e",
+      "seq": 48,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:26Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "app_background"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "a330e5d6-eed2-4858-b1d7-e5419a14c37d",
+      "seq": 49,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:26Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PAUSED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "1a66a3c6-0851-434e-8845-1153020298c9",
+      "seq": 55,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T05:51:36Z",
+      "payload": {
+        "state": "READY",
+        "reason": "foreground_confirmed"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "047626cf-eccc-4938-91e0-3d25892c2bb0",
+      "seq": 56,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:36Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "RESUMED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "57733541-6437-4c93-a0e5-2f0b08eaba05",
+      "seq": 58,
+      "type": "ACTION_RESPONSE",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:40Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "prompt_id": "ea223c05-cb79-4e65-9d7a-679469e7923d",
+        "actor": "phone",
+        "value": true
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "30562d32-eba2-4163-8c2d-dc2bc97ecbfa",
+      "seq": 59,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:40Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "PROGRESS"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "5afc4a61-fa3e-4db3-acc0-839fb71bed2d",
+      "message_id": "69a0f910-1631-48b7-bb37-dc691b04248f",
+      "seq": 60,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:51:40Z",
+      "payload": {
+        "run_id": "9d7c05df-c4ea-41b9-add8-6ffa999bc7d2",
+        "command_message_id": "8a3d3cc6-7c77-4ca7-aed9-b8444a219568",
+        "event": "OBSERVATION",
+        "observations": [
+          {
+            "code": "memory.total",
+            "value": 5840433152,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.available",
+            "value": 2848538624,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.threshold",
+            "value": 679477248,
+            "unit": "bytes",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          },
+          {
+            "code": "memory.low",
+            "value": false,
+            "unit": "boolean",
+            "status": "MEASURED",
+            "evidence": "android.activity_manager.get_memory_info",
+            "reason_code": null
+          }
+        ]
+      }
+    }
+  ]
+}

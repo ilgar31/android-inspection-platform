@@ -148,10 +148,11 @@ class BridgeClient(
 
     companion object {
         private fun now() = System.nanoTime() / 1000000
-        fun proof(token: ByteArray, role: String, session: String, client: String, server: String): String {
+        fun proof(token: ByteArray, role: String, session: String, client: String, server: String, protocol: String = BridgeContracts.VERSION): String {
+            require(protocol in setOf("1.1.0", "1.2.0"))
             val mac = Mac.getInstance("HmacSHA256")
             mac.init(SecretKeySpec(token, "HmacSHA256"))
-            return mac.doFinal("$role|${BridgeContracts.VERSION}|$session|$client|$server".toByteArray(Charsets.US_ASCII)).hex()
+            return mac.doFinal("$role|$protocol|$session|$client|$server".toByteArray(Charsets.US_ASCII)).hex()
         }
         private fun ByteArray.hex() = joinToString("") { "%02x".format(it.toInt() and 255) }
     }

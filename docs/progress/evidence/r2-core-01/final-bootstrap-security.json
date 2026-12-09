@@ -1,0 +1,21 @@
+{
+  "kind": "PHYSICAL_BOOTSTRAP_NEGATIVES",
+  "model": "M2101K6G",
+  "android_api": 33,
+  "checks": {
+    "ordinary_uid_challenge_status_read_write_denied": true,
+    "release_debuggable_false": true,
+    "run_as_unavailable": true,
+    "shell_uid_with_forged_signature_denied": true,
+    "session_substitution_denied": true,
+    "expired_bootstrap_denied": true,
+    "valid_signed_pending": true,
+    "pending_replay_denied_without_replacement": true,
+    "pending_ttl_expires": true,
+    "old_process_challenge_replay_denied": true,
+    "unsigned_format_denied": true,
+    "shell_read_denied": true,
+    "no_secret_in_observed_argv_stdout_stderr": true,
+    "both_verified_packages_removed": true
+  }
+}

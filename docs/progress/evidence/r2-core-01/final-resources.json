@@ -1,0 +1,15 @@
+{
+  "kind": "PHYSICAL_FINAL_RESOURCE_CHECK",
+  "model": "M2101K6G",
+  "android_api": 33,
+  "own_packages_absent": {
+    "org.androidinspection.diagnostics": true,
+    "org.androidinspection.diagnostics.release": true,
+    "org.androidinspection.bootstrapprobe": true
+  },
+  "reverse_mapping_count": 0,
+  "own_session_receipts_remaining": 0,
+  "experiment_receipts_remaining": 0,
+  "selected_device_lock_absent": true,
+  "all_evidence_without_serial": true
+}

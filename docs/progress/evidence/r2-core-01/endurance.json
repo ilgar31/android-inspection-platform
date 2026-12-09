@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "c7dc258365c2190ef7f2c184739dd63af85bb85e1b317c305c192e9ddafe66e6",
+  "status": "PARTIAL",
+  "error_code": null,
+  "attempts": [
+    {
+      "run_id": "5261bcc8-b0bd-41b3-95f9-27dd1fe8fe3e",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "62cc787c-4318-4c07-b706-d43dcfa2bce7",
+      "state": "FINISHED",
+      "result": {
+        "run_id": "5261bcc8-b0bd-41b3-95f9-27dd1fe8fe3e",
+        "command_message_id": "62cc787c-4318-4c07-b706-d43dcfa2bce7",
+        "test_version": "1.0.0",
+        "mode": "interactive",
+        "status": "CANCELLED",
+        "method": "unavailable",
+        "source": null,
+        "source_version": "1.0.0",
+        "criterion_id": null,
+        "sample_id": null,
+        "metrics": [],
+        "reason_code": "protocol_exercise_complete",
+        "elapsed_ms": 270152
+      },
+      "observed_status": "CANCELLED",
+      "observed_reason": "protocol_exercise_complete",
+      "confirmed": true
+    },
+    {
+      "run_id": "39065824-b647-4b89-a9b0-ffb3b0377a48",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "02aac196-3a93-4198-abe9-25f174f1f3f5",
+      "state": "FINISHED",
+      "result": {
+        "run_id": "39065824-b647-4b89-a9b0-ffb3b0377a48",
+        "command_message_id": "02aac196-3a93-4198-abe9-25f174f1f3f5",
+        "test_version": "1.0.0",
+        "mode": "automatic",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "criterion_id": null,
+        "sample_id": "417cdef9-4a73-49ba-aba6-bfc147266299",
+        "metrics": [
+          {
+            "code": "battery.charge",
+            "value": 100.0,
+            "unit": "percent",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.temperature",
+            "value": 35.9,
+            "unit": "celsius",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.voltage",
+            "value": 4466,
+            "unit": "millivolts",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.charging_state",
+            "value": "charging",
+            "unit": "state",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.power_source",
+            "value": "ac",
+            "unit": "state",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.present",
+            "value": true,
+            "unit": "boolean",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.technology",
+            "value": "Li-poly",
+            "unit": "text",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          }
+        ],
+        "reason_code": null,
+        "elapsed_ms": 5
+      },
+      "observed_status": "MEASURED",
+      "observed_reason": null,
+      "confirmed": true
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 841,
+    "received": 841,
+    "dedup_entries": 512
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "71e759b8-0cea-4a38-b749-4889338b7120",
+      "seq": 6,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:38:17Z",
+      "payload": {
+        "run_id": "5261bcc8-b0bd-41b3-95f9-27dd1fe8fe3e",
+        "command_message_id": "62cc787c-4318-4c07-b706-d43dcfa2bce7",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "d5503b4d-9327-4a85-8cfc-76aedab10ce2",
+      "seq": 7,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:38:17Z",
+      "payload": {
+        "run_id": "5261bcc8-b0bd-41b3-95f9-27dd1fe8fe3e",
+        "command_message_id": "62cc787c-4318-4c07-b706-d43dcfa2bce7",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "d72a82b5-b61c-44ac-b22f-189c09a6f84a",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "c96984f5-f5c5-4f00-989c-e66e19eb97c8",
+      "seq": 831,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:42:47Z",
+      "payload": {
+        "run_id": "5261bcc8-b0bd-41b3-95f9-27dd1fe8fe3e",
+        "command_message_id": "62cc787c-4318-4c07-b706-d43dcfa2bce7",
+        "event": "CANCELLING"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "c49190a4-f27b-4620-a208-dfd2d511b860",
+      "seq": 834,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:42:47Z",
+      "payload": {
+        "run_id": "39065824-b647-4b89-a9b0-ffb3b0377a48",
+        "command_message_id": "02aac196-3a93-4198-abe9-25f174f1f3f5",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "cb71976b-155f-437f-9877-e94001f5081d",
+      "seq": 835,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:42:47Z",
+      "payload": {
+        "run_id": "39065824-b647-4b89-a9b0-ffb3b0377a48",
+        "command_message_id": "02aac196-3a93-4198-abe9-25f174f1f3f5",
+        "event": "PROGRESS"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "53c5a01b-73a0-42e6-9488-b7b9ed6e418d",
+      "message_id": "6d55413e-9261-4da0-9c80-7864344e7a53",
+      "seq": 837,
+      "type": "TEST_EVENT",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T05:42:47Z",
+      "payload": {
+        "run_id": "39065824-b647-4b89-a9b0-ffb3b0377a48",
+        "command_message_id": "02aac196-3a93-4198-abe9-25f174f1f3f5",
+        "event": "OBSERVATION",
+        "observations": [
+          {
+            "code": "battery.charge",
+            "value": 100.0,
+            "unit": "percent",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.temperature",
+            "value": 35.9,
+            "unit": "celsius",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.voltage",
+            "value": 4466,
+            "unit": "millivolts",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.charging_state",
+            "value": "charging",
+            "unit": "state",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.power_source",
+            "value": "ac",
+            "unit": "state",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.present",
+            "value": true,
+            "unit": "boolean",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          },
+          {
+            "code": "battery.technology",
+            "value": "Li-poly",
+            "unit": "text",
+            "status": "MEASURED",
+            "evidence": "android.action_battery_changed",
+            "reason_code": null
+          }
+        ]
+      }
+    }
+  ]
+}

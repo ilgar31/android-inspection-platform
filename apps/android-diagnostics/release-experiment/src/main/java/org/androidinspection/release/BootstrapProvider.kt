@@ -28,7 +28,7 @@ object ReleaseBootstrap {
             } else pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES).signatures!!
             require(certificates.size == 1)
             val key = CertificateFactory.getInstance("X.509").generateCertificate(certificates.single().toByteArray().inputStream()).publicKey
-            instance = BootstrapGate(key, SystemClock::elapsedRealtime)
+            instance = BootstrapGate(key, BuildConfig.USB_PROTOCOL, SystemClock::elapsedRealtime)
         }
         return instance!!
     }

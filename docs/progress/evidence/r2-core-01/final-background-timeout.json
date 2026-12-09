@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.2.0",
+  "protocol_version": "1.2.0",
+  "session_id": "dfb93bdb-ac49-4d56-862e-8f719be21046",
+  "device_ref": "selected-device",
+  "android_api": 33,
+  "apk_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "status": "ERROR",
+  "error_code": "BACKGROUND_TIMEOUT",
+  "attempts": [
+    {
+      "run_id": "e65698a4-b57a-4e79-8921-466cba6f19de",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "mode": "interactive",
+      "command_message_id": "7ae8647d-994f-42e5-b5e7-3c92539a46a8",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    },
+    {
+      "run_id": "450f1bd7-c745-4419-a994-2dfab2409f29",
+      "test_code": "battery.basic",
+      "attempt": 1,
+      "mode": "automatic",
+      "command_message_id": "2cd0e246-e442-453c-b6b9-8f0884d3495f",
+      "state": "FINISHED",
+      "result": null,
+      "observed_status": "INTERRUPTED",
+      "observed_reason": "session_error",
+      "confirmed": false
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "transport": {
+    "sent": 23,
+    "received": 23,
+    "dedup_entries": 23
+  },
+  "events": [
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "dfb93bdb-ac49-4d56-862e-8f719be21046",
+      "message_id": "4172a73b-37e6-4706-b97f-ec63d02ece6f",
+      "seq": 4,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:13:05Z",
+      "payload": {
+        "run_id": "e65698a4-b57a-4e79-8921-466cba6f19de",
+        "command_message_id": "7ae8647d-994f-42e5-b5e7-3c92539a46a8",
+        "event": "STARTED"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "dfb93bdb-ac49-4d56-862e-8f719be21046",
+      "message_id": "d0bb0af2-ee20-47f6-98c9-14343a4e6fdc",
+      "seq": 5,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:13:05Z",
+      "payload": {
+        "run_id": "e65698a4-b57a-4e79-8921-466cba6f19de",
+        "command_message_id": "7ae8647d-994f-42e5-b5e7-3c92539a46a8",
+        "event": "WAITING_USER",
+        "prompt": {
+          "prompt_id": "1cc9fe2e-2dff-487a-9aad-3891c88f19fc",
+          "kind": "confirm",
+          "actor": "phone",
+          "label_code": "confirm_memory"
+        }
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "dfb93bdb-ac49-4d56-862e-8f719be21046",
+      "message_id": "1f0d43f5-b646-4f94-9087-d2b94458de24",
+      "seq": 6,
+      "type": "SESSION_EVENT",
+      "test_code": null,
+      "attempt": null,
+      "timestamp": "2026-12-09T06:13:06Z",
+      "payload": {
+        "state": "PAUSED",
+        "reason": "app_background"
+      }
+    },
+    {
+      "protocol_version": "1.2.0",
+      "session_id": "dfb93bdb-ac49-4d56-862e-8f719be21046",
+      "message_id": "77901465-f0b4-4b8f-8fc4-76e8740c6b7b",
+      "seq": 7,
+      "type": "TEST_EVENT",
+      "test_code": "memory.basic",
+      "attempt": 1,
+      "timestamp": "2026-12-09T06:13:06Z",
+      "payload": {
+        "run_id": "e65698a4-b57a-4e79-8921-466cba6f19de",
+        "command_message_id": "7ae8647d-994f-42e5-b5e7-3c92539a46a8",
+        "event": "PAUSED"
+      }
+    }
+  ]
+}
