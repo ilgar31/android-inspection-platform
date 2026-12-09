@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.1.0",
+  "session_id": "eed87f02-9050-4d68-a3d5-e28c8796cb3e",
+  "package": "org.androidinspection.diagnostics.release",
+  "apk_sha256": "6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274",
+  "status": "ERROR",
+  "error_code": "INSTALL_FAILED_USER_RESTRICTED",
+  "results": [],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "security_checks": {
+    "no_secret_in_observed_argv_outputs_own_log": true
+  }
+}

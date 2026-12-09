@@ -91,3 +91,14 @@ PySide6/Compose и библиотеки будущих тестов добавл
 Текущий программный состав/lock-файлы не изменены, GUI пока отсутствует.
 Release-bootstrap сначала отдельный физический эксперимент; стабильный ключ
 под контролем Ильгара вне Git. ContentProvider не объявлен выбранным методом.
+
+## R2-ARCH-01 — разработческий release-эксперимент, 08–09.12.2026
+
+Добавлены модули release-experiment и bootstrap-probe с отдельными Gradle locks.
+Новых Maven/Python runtime-компонентов нет: версии/verification metadata прежние.
+PKCS12/RSA-подпись выполняется штатным JDK 21 (BootstrapSigner.java включён в wheel),
+проверка в APK — Android/JCA. JDK/SDK остаются локальными средствами разработки,
+не включаются в поставку. Прежние лицензии/инвентаризация действуют. Release-ключ —
+DEVELOPMENT ONLY, вне Git/APK/wheel, owner-only Windows ACL. Production signing и
+раздельные Bench credentials отдельно согласуются по
+[ADR-013](33_ARCHITECTURE_DECISIONS.md#adr-013--release-bootstrap-эксперимент).

@@ -20,6 +20,14 @@ BOOTSTRAP = "files/bridge-bootstrap.json"
 
 
 @dataclass(frozen=True)
+class ApkPolicy:
+    package: str
+    activity: str
+    certificate: str
+    release: bool = False
+
+
+@dataclass(frozen=True)
 class Tools:
     java: Path
     signer: Path
@@ -45,7 +53,15 @@ class Tools:
 
 
 class Artifact:
-    def __init__(self, path: Path, tools: Tools, runner=None):
+    def __init__(
+        self, path: Path, tools: Tools, runner=None, *, policy=None, bootstrap_signer=None
+    ):
+        self.policy = policy or ApkPolicy(
+            PACKAGE,
+            ACTIVITY,
+            files(__package__).joinpath("signer.sha256").read_text("ascii").strip(),
+        )
+        self.bootstrap_signer = bootstrap_signer
         self.path = path.resolve()
         self.tools = tools
         self.runner = runner or ProcessRunner()
@@ -61,7 +77,7 @@ class Artifact:
             result.stdout,
             re.MULTILINE,
         )
-        self.certificate = files(__package__).joinpath("signer.sha256").read_text("ascii").strip()
+        self.certificate = self.policy.certificate
         if result.returncode or signatures != [self.certificate]:
             raise BridgeError("APK_SIGNATURE_MISMATCH")
         result = self.runner.run([str(tools.aapt), "dump", "badging", str(self.path)], timeout=10)
@@ -71,17 +87,23 @@ class Artifact:
         minimum = re.search(
             r"^(?:minSdkVersion|sdkVersion):'([0-9]+)'", result.stdout, re.MULTILINE
         )
-        if result.returncode or not package or package[1] != PACKAGE or not minimum:
+        if result.returncode or not package or package[1] != self.policy.package or not minimum:
             raise BridgeError("APK_PACKAGE_MISMATCH")
         self.version_code = int(package[2])
         self.version = package[3]
         self.min_sdk = int(minimum[1])
         self.debuggable = "application-debuggable" in result.stdout.splitlines()
+        if self.policy.release and self.debuggable:
+            raise BridgeError("RELEASE_MUST_NOT_BE_DEBUGGABLE")
 
 
 class PackageOps:
     def __init__(self, client, target, artifact: Artifact):
         self.client, self.target, self.artifact = client, target, artifact
+
+    @property
+    def package(self):
+        return getattr(getattr(self.artifact, "policy", None), "package", PACKAGE)
 
     def call(self, args: list[str], timeout=10, input_data=None):
         self.client.assert_same(self.target, 5)
@@ -104,18 +126,22 @@ class PackageOps:
         result = self.client.runner.run(argv, **kwargs)
         self.client.assert_same(self.target, 5)
         if (
-            args == ["shell", "pm", "path", "--user", "0", PACKAGE]
+            args == ["shell", "pm", "path", "--user", "0", self.package]
             and result.returncode == 1
             and not result.stdout.strip()
             and not result.stderr.strip()
         ):
             return ""  # PackageManager's documented absence is not an install failure.
         if result.returncode:
+            if args and args[0] == "install":
+                for code in ("INSTALL_FAILED_USER_RESTRICTED", "INSTALL_CANCELED_BY_USER"):
+                    if code in result.stdout + result.stderr:
+                        raise BridgeError(code)
             raise BridgeError("APK_ADB_OPERATION_FAILED")
         return result.stdout.strip()
 
     def installed(self) -> Artifact | None:
-        result = self.call(["shell", "pm", "path", "--user", "0", PACKAGE])
+        result = self.call(["shell", "pm", "path", "--user", "0", self.package])
         if not result:
             return None
         lines = result.splitlines()
@@ -130,7 +156,7 @@ class PackageOps:
         with tempfile.TemporaryDirectory(prefix="inspection-own-apk-") as temp:
             local = Path(temp) / "base.apk"
             self.call(["pull", remote, str(local)], timeout=30)
-            return Artifact(local, self.artifact.tools)
+            return Artifact(local, self.artifact.tools, policy=self.artifact.policy)
 
     def inspect(self):
         raw = self.client.read(self.target, "api_level", 5).strip()
@@ -138,13 +164,13 @@ class PackageOps:
             raise BridgeError("ANDROID_INCOMPATIBLE")
         if self.artifact.min_sdk != 26 or self.artifact.version != "0.2.0":
             raise BridgeError("APK_VERSION_INCOMPATIBLE")
-        if not self.artifact.debuggable:
+        if not self.artifact.debuggable and not self.artifact.policy.release:
             raise BridgeError("DEBUG_BOOTSTRAP_REQUIRED")
         present = self.installed()
         if present is not None and present.version_code > self.artifact.version_code:
             raise BridgeError("APK_DOWNGRADE_REFUSED")
         return {
-            "package": PACKAGE,
+            "package": self.package,
             "version": self.artifact.version,
             "sha256": self.artifact.sha256,
             "certificate_sha256": self.artifact.certificate,
@@ -162,11 +188,18 @@ class PackageOps:
             raise BridgeError("INSTALL_VERIFICATION_FAILED")
 
     def start(self):
-        result = self.call(["shell", "am", "start", "-W", "-n", ACTIVITY], timeout=15)
+        result = self.call(
+            ["shell", "am", "start", "-W", "-n", self.artifact.policy.activity], timeout=15
+        )
         if "Error" in result or "Exception" in result:
             raise BridgeError("APP_START_FAILED")
 
     def bootstrap(self, value: dict):
+        if getattr(getattr(self.artifact, "policy", None), "release", False):
+            if self.artifact.bootstrap_signer is None:
+                raise BridgeError("RELEASE_SIGNER_REQUIRED")
+            self.artifact.bootstrap_signer.deliver(self, value)
+            return
         # Fixed own-package script. Secret bytes go only through stdin, never argv.
         script = (
             "umask 077; mkdir -p files; cat > files/bridge-bootstrap.tmp && "
@@ -204,13 +237,16 @@ class PackageOps:
 
     def uninstall(self):
         if self.installed() is not None:
-            self.call(["shell", "am", "force-stop", PACKAGE])
-            result = self.call(["uninstall", PACKAGE], timeout=30)
+            self.call(["shell", "am", "force-stop", self.package])
+            result = self.call(["uninstall", self.package], timeout=30)
             if result != "Success" or self.installed() is not None:
                 raise BridgeError("UNINSTALL_FAILED")
 
     def clear_bootstrap(self):
         if self.installed() is not None:
+            if getattr(self.artifact.policy, "release", False):
+                self.call(["shell", "am", "force-stop", self.package])
+                return  # Release secrets exist only in this process's memory.
             self.call(
                 [
                     "shell",

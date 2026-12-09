@@ -1,0 +1,106 @@
+{
+  "kind": "SYNTHETIC_SECURITY_FIXTURES_NOT_MEASUREMENTS",
+  "bootstrap_version": 1,
+  "base": {
+    "bootstrap_version": 1,
+    "challenge": "1111111111111111111111111111111111111111111111111111111111111111",
+    "package": "org.androidinspection.diagnostics.release",
+    "protocol_version": "1.1.0",
+    "session_id": "11111111-2222-4333-8444-555555555555",
+    "port": 35001,
+    "token": "2222222222222222222222222222222222222222222222222222222222222222",
+    "device_binding": "3333333333333333333333333333333333333333333333333333333333333333",
+    "ttl_ms": 60000
+  },
+  "cases": [
+    {
+      "name": "valid",
+      "overrides": {},
+      "valid": true
+    },
+    {
+      "name": "wrong-version",
+      "overrides": {
+        "bootstrap_version": 2
+      },
+      "valid": false
+    },
+    {
+      "name": "wrong-package",
+      "overrides": {
+        "package": "other.app"
+      },
+      "valid": false
+    },
+    {
+      "name": "wrong-protocol",
+      "overrides": {
+        "protocol_version": "1.2.0"
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-session",
+      "overrides": {
+        "session_id": "bad"
+      },
+      "valid": false
+    },
+    {
+      "name": "zero-port",
+      "overrides": {
+        "port": 0
+      },
+      "valid": false
+    },
+    {
+      "name": "string-port",
+      "overrides": {
+        "port": "35001"
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-token",
+      "overrides": {
+        "token": null
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-binding",
+      "overrides": {
+        "device_binding": "bad"
+      },
+      "valid": false
+    },
+    {
+      "name": "negative-ttl",
+      "overrides": {
+        "ttl_ms": -1
+      },
+      "valid": false
+    },
+    {
+      "name": "ttl-too-long",
+      "overrides": {
+        "ttl_ms": 60001
+      },
+      "valid": false
+    },
+    {
+      "name": "extra",
+      "overrides": {
+        "unknown": true
+      },
+      "valid": false
+    },
+    {
+      "name": "bool-version",
+      "overrides": {
+        "bootstrap_version": true
+      },
+      "valid": false
+    }
+  ]
+}

@@ -49,7 +49,7 @@ def cleanup_receipt(client, artifact, path: Path, expected_serial=None) -> dict:
         }
         if (
             set(data) != required
-            or data["package"] != PACKAGE
+            or data["package"] != getattr(getattr(artifact, "policy", None), "package", PACKAGE)
             or data["certificate"] != artifact.certificate
         ):
             raise ValueError
@@ -134,7 +134,7 @@ def run_session(
             "model": target.model,
             "product": target.product,
             "model_code": target.model_code,
-            "package": PACKAGE,
+            "package": getattr(getattr(artifact, "policy", None), "package", PACKAGE),
             "certificate": artifact.certificate,
             "phone_port": phone_port,
             "host_port": host_port,
@@ -154,7 +154,7 @@ def run_session(
         "schema_version": "1.0.0",
         "protocol_version": PROTOCOL,
         "session_id": session,
-        "package": PACKAGE,
+        "package": getattr(getattr(artifact, "policy", None), "package", PACKAGE),
         "apk_sha256": artifact.sha256,
         "status": "ERROR",
         "error_code": None,

@@ -6,6 +6,8 @@
 *.key
 *.jks
 *.keystore
+*.p12
+*.pfx
 local.properties
 *.apk
 *.aab

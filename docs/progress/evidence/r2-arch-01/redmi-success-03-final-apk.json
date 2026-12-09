@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.1.0",
+  "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+  "package": "org.androidinspection.diagnostics.release",
+  "apk_sha256": "6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274",
+  "status": "COMPLETE",
+  "error_code": null,
+  "results": [
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "e0aa2648-4a5c-4555-bea4-4f62d663a2d4",
+      "seq": 10,
+      "type": "TEST_RESULT",
+      "test_code": "battery.charge",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": 100.0,
+        "unit": "percent",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "7ae16529-35bf-4737-b539-4ad17b1537aa",
+      "seq": 11,
+      "type": "TEST_RESULT",
+      "test_code": "battery.temperature",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": 28.9,
+        "unit": "celsius",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "7627eaf1-6d51-49f8-8ff3-977d44228610",
+      "seq": 12,
+      "type": "TEST_RESULT",
+      "test_code": "battery.voltage",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": 4471,
+        "unit": "millivolts",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "d3e0449c-0c2c-48ab-b1aa-24175c3ec7fd",
+      "seq": 13,
+      "type": "TEST_RESULT",
+      "test_code": "battery.charging_state",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": "charging",
+        "unit": "state",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "aab53caa-90e2-4e36-afcb-8527e2107f4f",
+      "seq": 14,
+      "type": "TEST_RESULT",
+      "test_code": "battery.power_source",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": "ac",
+        "unit": "state",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "e20fabeb-1def-4367-a3aa-37e8707a3114",
+      "seq": 15,
+      "type": "TEST_RESULT",
+      "test_code": "battery.present",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": true,
+        "unit": "boolean",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    },
+    {
+      "protocol_version": "1.1.0",
+      "session_id": "50573d0b-a7c1-4a28-ba68-d8d53ab99d2f",
+      "message_id": "8be94b99-bc3d-4c5e-b8c4-5e9d52dab2a7",
+      "seq": 16,
+      "type": "TEST_RESULT",
+      "test_code": "battery.technology",
+      "attempt": 1,
+      "timestamp": "2026-12-09T00:19:07Z",
+      "payload": {
+        "command_message_id": "855df68e-918c-4a04-8630-d369d5978202",
+        "sample_id": "b5d5d0bd-57b1-41dc-9972-249dd9bda915",
+        "test_version": "1.0.0",
+        "status": "MEASURED",
+        "method": "android_api",
+        "source": "android.action_battery_changed",
+        "source_version": "1.0.0",
+        "android_api": 33,
+        "value": "Li-poly",
+        "unit": "text",
+        "evidence": "android.action_battery_changed",
+        "reason_code": null
+      }
+    }
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "security_checks": {
+    "used_session_bootstrap_replay_denied": true,
+    "own_process_log_audited": true,
+    "no_secret_in_observed_argv_outputs_own_log": true
+  }
+}

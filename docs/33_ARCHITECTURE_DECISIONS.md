@@ -36,7 +36,7 @@ CPU/RAM обязательны, GPU/I/O исследуются и сохраня
 не состоялся; новый допуск R3/R4 необходим отдельно. Код в документационной задаче
 не изменяется. Функциональный объём конечного ТЗ не сокращается.
 
-## ADR-013 — release-bootstrap: обязательный эксперимент, метод PROPOSED
+## ADR-013 — release-bootstrap: эксперимент
 
 Требование безопасной release-архитектуры согласовано Ильгаром; **выбор ContentProvider
 не утверждён окончательно**. [R2-ARCH-01](stages/R2_ARCH_01.md) сначала проверяет
@@ -50,3 +50,80 @@ TTL/одноразовость/anti-replay/сессию, отсутствие с
 расширении — вместе с Python/Kotlin валидаторами, golden cases и матрицей
 совместимости. Новый номер протокола не означает автоматическую совместимость
 старого клиента. Смена подписи собственного APK — явная управляемая миграция.
+
+### Реализация 08.12.2026: EXPERIMENTAL / REVIEW
+
+ContentProvider подтверждён на разрешённом Redmi M2101K6G Android 13/API 33.
+Pixel 8 Android 16 сейчас недоступен, его обязательная матрица NOT_RUN. Это
+предварительный выбор для эксперимента, не production и не DONE R2-ARCH-01.
+[Фактические результаты](progress/evidence/r2-arch-01/REPORT.md).
+
+**Решение.** Отдельные Gradle-модули release-experiment и bootstrap-probe;
+applicationId release отличается от debug, рабочий R1 не удаляется ради смены
+сертификата. APK 0.2.0/min26/target35, debuggable=false, без фонового сервиса.
+Переиспользуются BridgeClient/BatteryReader/контракты. В BridgeClient добавлен
+необязательный источник bootstrap; прежний file/run-as путь остаётся default debug.
+В release manifest зарегистрирован только ReleaseActivity; прежний MainActivity
+не зарегистрирован. Технический экран R1 не заменяет будущую задачу продуктового UI.
+
+**Bootstrap v1, независимо от USB wire.** APK создаёт случайный 256-bit public
+challenge. Shell UID 2000 проверяется на Binder-входе, но не доказывает сессию.
+ПК подписывает JSON с bootstrap_version=1, challenge, package, protocol_version=1.1.0,
+session UUID, port, 256-bit token, device_binding и ttl_ms. RSA-2048/SHA256withRSA;
+domain separation — ASCII `android-inspection/bootstrap/v1` и байт LF перед payload.
+JSON ПК — ASCII/сортированные ключи/без пробелов; APK проверяет подпись именно
+переданных байтов и строгие поля/типы/границы, не пересериализует перед проверкой.
+Envelope — Base64 payload/signature, не Java serialization.
+
+APK проверяет подпись публичным ключом своего установленного сертификата. Bench
+независимо закрепляет SHA-256 этого сертификата в защищённой локальной development
+identity, не получает доверенный pin из непроверенного APK. Probe имеет другой UID
+и сертификат. Shell без ключа, подмена подписанного session_id, replay отвергаются.
+Все ADB-операции адресованы выбранному transport и проверяют идентичность до/после.
+device_binding=SHA256(serial|transport_id|session_id) — подписанный контекст ПК,
+не аппаратная аттестация Android. Случайный challenge принадлежит конкретному
+процессу APK на выбранном телефоне; bootstrap другого процесса/телефона не подходит.
+
+Токен — только stdin `adb ... -t ID shell content write`, не URI/Intent/argv.
+Перед JSON — 4-byte big-endian длина; всего максимум 4096 bytes, JSON 1..4092,
+декодированный payload максимум 2048. Ограниченный poll/read 5s не зависит от EOF.
+Первый EOF-зависимый эксперимент/короткое тестовое окно не подтвердили допустимую
+запись; итоговый framing и отдельное 12s тестовое окно прошли. Это исправление
+транспорта, не обход ограничений ОС. [AOSP content write](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/cmds/content/src/com/android/commands/content/Content.java)
+передаёт stdin в provider descriptor; [API ContentProvider](https://developer.android.com/reference/android/content/ContentProvider)
+предоставляет pipe независимо от debuggable/run-as.
+
+**Состояния.** IDLE → CHALLENGE → WRITING → PENDING → ACTIVE → CLOSED;
+отдельно REJECTED/EXPIRED. Один challenge и сессия на процесс. TTL максимум 60s
+от выдачи challenge по elapsedRealtime, проверяется при записи и consume. Нельзя
+заменить pending/active; новый запуск — новый процесс/challenge. Токен только в
+памяти, без файлов APK. После consume прежний pending недоступен. HMAC mutual auth,
+nonce, одноразовый Ticket с TTL остаются в USB 1.1.0: shell не заменяет handshake.
+Сессия пока ограничена прежними 120s/256 сообщениями/одной battery.basic — не CORE-01.
+
+Согласие на установку в CLI и видимая кнопка измерений — разные обязательные шаги.
+Stop/onStop/heartbeat прекращают связь; без согласия нет показаний. Windows listener
+bind только 127.0.0.1, owned reverse --no-rebind, никаких LAN/API. Cleanup удаляет
+только независимо проверенные собственные пакеты, закрывает owned mapping/lock.
+В release вместо run-as — остановка процесса и удаление APK. При USB loss receipt
+PENDING привязан к прежнему устройству/сертификату; возврат USB не возобновляет скан.
+Для probe есть отдельный приватный receipt восстановления и общий device lock.
+
+**Совместимость.** USB/результаты v1.0/v1.1, strict validators и прежние fixtures
+не изменены. Bootstrap v1 — независимый новый формат доставки, общие Python/Kotlin
+security fixtures не измерения. Legacy apk и новый apk-release явно раздельны,
+release не откатывается к run-as при отказе. Новых сторонних runtime-зависимостей нет:
+JDK 21 подписывает PKCS12 штатным RSA, Kotlin использует Android/JCA. JVM helper
+не пишет payload/подпись в артефакты. Существующие лицензии/locks сохраняются.
+
+**Ограничения.** Один локальный разработческий RSA-ключ временно подписывает APK и
+bootstrap; ключ не распространяется, вне Git, owner-only ACL Windows. Это стенд,
+не передача production APK-ключа каждой кассе. До поставки отдельно согласовать
+production signing и отдельные Bench credentials/issuer, ротацию/отзыв. Компрометация
+Windows-пользователя с доступом к ключу или root телефона вне текущей модели доверия.
+Защита от DoS доверенным ADB shell не обещается. Managed runtime может держать копии
+секретов до GC; нет утверждения о криптографическом стирании RAM. Ограниченный аудит
+своих argv/outputs/log/build files не forensic-аудит всей Windows/Android. Другие
+OEM/Android и аппаратная пара отмечаются отдельно. Если Pixel выявит ненадёжность —
+остановить выбор кандидата, сравнить штатный pairing с визуальным подтверждением и
+согласовать архитектуру; не переносить секрет в argv/shared storage ради успеха.

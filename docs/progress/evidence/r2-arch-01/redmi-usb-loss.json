@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.1.0",
+  "session_id": "064d3295-e128-46f7-be40-ada1607d225c",
+  "package": "org.androidinspection.diagnostics.release",
+  "apk_sha256": "6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274",
+  "status": "INTERRUPTED",
+  "error_code": "CONNECTION_LOST",
+  "results": [],
+  "cleanup": {
+    "status": "PENDING",
+    "errors": [
+      "DEVICE_OR_RECEIPT_UNVERIFIED"
+    ]
+  },
+  "security_checks": {
+    "no_secret_in_observed_argv_outputs_own_log": true
+  }
+}

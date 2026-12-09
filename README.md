@@ -1,6 +1,6 @@
-# Android Inspection Platform — документация v1.4, код стенда R1
+# Android Inspection Platform — документация v1.4, стенд R1/R2
 
-Внутренняя self-hosted система диагностики и оценки Android-смартфонов для нескольких торговых точек. Реализованы MVP-01, MVP-03 и прототип MVP-04: собственный APK, батарея через Android API, авторизованная USB-сессия и cleanup. Это стенд разработки R1, не готовый продукт и не offline-режим. MVP-02 исследован, но BLOCKED: бесплатный разрешённый источник цен и покрытие рынка не подтверждены. Рубеж R1 не принят.
+Внутренняя self-hosted система диагностики и оценки Android-смартфонов для нескольких торговых точек. Реализованы MVP-01, MVP-03 и прототип MVP-04: собственный APK, батарея через Android API, авторизованная USB-сессия и cleanup. Это стенд разработки R1/R2, не готовый продукт и не offline-режим. MVP-02 исследован, но BLOCKED: бесплатный разрешённый источник цен и покрытие рынка не подтверждены. Рубеж R1 не принят.
 
 ## Текущий допуск v1.4 — R2
 
@@ -17,14 +17,79 @@ R2 предусматривает переиспользуемые PySide6/Compo
 
 **Windows GUI пока не реализован.** Быстрая проверенная команда запуска из текущей
 .venv будет добавлена в R2-UI-01 и поддерживается после каждой значимой UI-задачи.
-Команды ниже относятся к существующему CLI/debug MVP-04, не доказывают release.
-ContentProvider — кандидат для отдельного [R2-ARCH-01](docs/stages/R2_ARCH_01.md).
-В текущем обновлении меняется только Markdown, без кода/установок/аппаратных тестов.
+Debug MVP-04 сохранён. Отдельный release-эксперимент R2-ARCH-01 работает на Redmi
+M2101K6G Android 13: три полных battery roundtrip, проверки безопасности, Stop/фон,
+таймаут без согласия, USB loss и восстановление адресной очистки.
+Обязательный Pixel 8 Android 16 пока недоступен: задача не DONE, выбор метода
+для всего R2 остаётся предварительным. [Матрица и evidence](docs/progress/evidence/r2-arch-01/REPORT.md).
 
 - [Активный R2 и зависимости](docs/stages/R2_DIAGNOSTICS.md)
 - [Состояние и допуски](CURRENT_STAGE.md)
 - [Общая демонстрация: протокол PENDING](docs/progress/R1_R2_REVIEW.md)
 - [Промпты v1.4](PROMPTS.md)
+
+## Signed release — R2-ARCH-01
+
+Из корня в PowerShell; установленный JDK 21 и Android SDK используются локально.
+Скрипт создаёт отдельную **разработческую** PKCS12 identity в
+`%LOCALAPPDATA%/AndroidInspectionR2/development-identity`, доступную только текущему
+Windows-пользователю. Ключ/пароль не входят в Git, APK или wheel; пароль не передаётся
+в argv. Production-ключ не согласован. Не копируйте identity в репозиторий.
+
+```powershell
+.\scripts\build-release.ps1
+.\.venv\Scripts\python.exe -m build --wheel --no-isolation
+.\.venv\Scripts\python.exe -m pip install --no-deps --force-reinstall dist/android_inspection_r1-0.1.0-py3-none-any.whl
+.\.venv\Scripts\python.exe -m desktop_bench adb devices --show-serials
+$phoneSerial = 'СЕРИЙНЫЙ_НОМЕР_ВАШЕГО_ТЕСТОВОГО_ТЕЛЕФОНА'
+$releaseApk = 'apps/android-diagnostics/release-experiment/build/outputs/apk/release/release-experiment-release.apk'
+.\.venv\Scripts\python.exe -m desktop_bench apk-release inspect --serial $phoneSerial --apk $releaseApk
+.\.venv\Scripts\python.exe -m desktop_bench apk-release run --serial $phoneSerial --apk $releaseApk --owner-consent
+```
+
+Подтвердите штатную установку, если ОС её запрашивает. После отдельного запуска
+экрана Inspection R2 нажмите **«Разрешить диагностику»**. До этого батарея не читается.
+`--owner-consent` означает разрешение установки и последующего удаления только
+нашего проверенного APK; он не заменяет кнопку в приложении. Если установка
+запрещена, CLI выдаёт `INSTALL_FAILED_USER_RESTRICTED`; защиту не отключать.
+
+Release-пакет `org.androidinspection.diagnostics.release` имеет отдельную подпись,
+`debuggable=false`, bootstrap не использует run-as. Старый debug-пакет не мигрируется
+и не удаляется. Проверяются закреплённый сертификат из локальной identity, имя,
+версия/Android; перед удалением установленный APK независимо извлекается и проверяется.
+Результат `COMPLETE/PARTIAL` — технические показания, не PASS здоровья аккумулятора.
+
+После USB loss ожидается `INTERRUPTED`, `cleanup=PENDING`. Подключите **тот же**
+телефон, подтвердите USB-отладку и выполните адресную очистку; диагностика не возобновляется:
+
+```powershell
+.\.venv\Scripts\python.exe -m desktop_bench apk-release cleanup --serial $phoneSerial --apk $releaseApk --receipt 'ПОЛНЫЙ_ПУТЬ_ИЗ_СООБЩЕНИЯ.json'
+```
+
+Исследовательские аппаратные проверки (не запускать без готовности оператора):
+
+```powershell
+# Два собственных APK, обычный чужой UID, подпись, TTL, replay; без измерений
+.\.venv\Scripts\python.exe -X utf8 scripts/release-security-check.py --serial $phoneSerial --owner-consent
+# Полная сессия; дополнительно replay завершённой сессии и только собственный лог APK
+.\.venv\Scripts\python.exe -X utf8 scripts/release-roundtrip-check.py --serial $phoneSerial --owner-consent
+# Не давать согласие на телефоне: ожидаем отсутствие результатов и таймаут
+.\.venv\Scripts\python.exe -X utf8 scripts/release-roundtrip-check.py --serial $phoneSerial --owner-consent --scenario timeout --consent-seconds 5
+# USB: после AUTHENTICATED отключить кабель; до этого ничего не нажимать
+.\.venv\Scripts\python.exe -X utf8 scripts/release-roundtrip-check.py --serial $phoneSerial --owner-consent --scenario usb
+```
+
+При незавершённой очистке двух APK первый скрипт печатает отдельный receipt:
+повторите его с `--owner-consent --cleanup-receipt 'ПУТЬ.json' --serial $phoneSerial`.
+Receipts приватные, без токенов/показаний; общий lock запрещает параллельную сессию
+на этом устройстве. Серийные номера и сырые логи в Git не добавлять.
+Подробности угроз, версии bootstrap и ограничений — [ADR-013](docs/33_ARCHITECTURE_DECISIONS.md#adr-013--release-bootstrap-эксперимент).
+
+Отрицательные сценарии также доступны с `--scenario stop` (нажать Стоп) и
+`--scenario background` (Домой). Их ожидаемый exit 3 означает отрицательный исход
+сессии; проверяйте код причины, пустые results и cleanup, не один exit code.
+Случайное согласие в отрицательном сценарии отменяет тест до запроса батареи с
+`UNEXPECTED_CONSENT_FOR_NEGATIVE_TEST`; такой запуск не засчитывается как USB/таймаут.
 
 R3/R4 LOCKED. Центральный сервер/БД/авторизация/worker — R3, React и сквозная
 интеграция — R4. Временный R2 не является рабочим offline-режимом продукта.

@@ -445,6 +445,61 @@ null/Decimal, будущего timestamp, редиректов, 401/403/429, cha
 - Следующий шаг — отдельная реализация малого эксперимента R2-ARCH-01 по его плану;
   текущий документационный пакет не запускает код. Commit/push/tag не выполнялись.
 
+## 2026-12-08–09 — R2 — R2-ARCH-01, release-bootstrap (REVIEW)
+
+- Разрешение: Ильгар подтвердил v1.4/план и реализацию только ARCH; отдельно разрешил
+  установить/удалить release/probe на подключённом Redmi вместо недоступного Pixel.
+  R1 не принят, MVP-02 BLOCKED; CORE/UI/расширенная диагностика/сервер/БД не начаты.
+- Созданы отдельные Gradle-модули release-experiment и bootstrap-probe/locks.
+  Release applicationId отличается от debug, debuggable=false. Ранее рабочий debug
+  не удалялся/не мигрировался. BridgeClient получил optional memory bootstrap source,
+  прежний file bootstrap default сохранён; BatteryReader/USB 1.0/1.1 не переписаны.
+- Python: Artifact/PackageOps получили явную pinned policy и signed-provider ветку,
+  адресные release receipts/cleanup без run-as, CLI apk-release. PKCS12 DEVELOPMENT
+  identity вне Git с owner-only ACL; JDK helper подписывает stdin, не аргументы.
+  Сертификат проверяется до установки и независимо на извлечённом установленном APK
+  перед удалением. .p12/.pfx добавлены в ignore. Production ключ не создан/не согласован.
+- Узкий ContentProvider: реальный Binder shell UID + RSA challenge binding (UID сам
+  по себе недостаточен), bounded length-prefixed pipe, monotonic TTL ≤60s, одноразовые
+  pending/active состояния, строгие поля, обязательный HMAC handshake и согласие.
+  Начальный EOF-зависимый/короткий эксперимент не подтвердил valid pending; framing
+  исправлен, итоговые реальные bootstrap negatives 14/14. Ограничения/ключевые роли
+  development vs production и отсутствие forensic RAM-гарантий — в ADR-013.
+- Автоматика: исходные 338 Python PASS; итог **373 PASS**, Ruff check/format exit 0,
+  wheel build/pip check exit 0. Wheel установлен только в проектную .venv --no-deps;
+  файлы wheel/installed побайтно сверены с актуальными исходниками. Kotlin/JVM:
+  debug 107 + release 11 = **118 PASS**. Общие security fixtures synthetic, не измерения.
+  build-release.ps1: debug/release/probe собраны, lint 0 errors, warnings 6/3/3.
+- Реальное железо: Redmi M2101K6G Android 13/API33. Три COMPLETE по семь battery API
+  показаний, новые session/sample, cleanup COMPLETE; третий на итоговом APK SHA-256
+  6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274.
+  Проверены обычный чужой UID/другой signer, unsigned shell, TTL, подмена session,
+  pending/старый challenge/завершённая сессия replay, собственные argv/outputs/PID-log.
+  Реальный Stop → CONSENT_DENIED; Домой → INTERRUPTED/CONNECTION_LOST; без согласия
+  PHASE_TIMEOUT. В отрицательных сценариях 0 результатов, APK удалён.
+- USB loss: оператор отключил кабель после AUTHENTICATED, подтвердил сообщение о
+  потере связи; INTERRUPTED/0 результатов/cleanup PENDING. Возврат того же аппарата:
+  только cleanup с повторной проверкой identity/certificate, exit 0 COMPLETE;
+  скан не возобновлялся. Итоговый снимок: оба тестовых APK отсутствуют, reverse и
+  normal/experiment receipts/device locks =0. Защита телефона/Windows не отключалась.
+- Штатные установки иногда давали INSTALL_FAILED_USER_RESTRICTED: часть prompt
+  оператор пропустил, позже сообщал об отсутствии окна; точная причина ограничения
+  не установлена. После предложенных владельцем переподключений штатно продолжены.
+  Один запуск из-за противоречивой подсказки исследовательского CLI дал измерения:
+  сохранён как положительный, не как USB loss. Добавлены явные negative scenarios
+  и запрет TEST_START при случайном согласии; USB loss проверен отдельным запуском.
+- Evidence/матрица: [отчёт](evidence/r2-arch-01/REPORT.md), только обезличенные данные.
+  README содержит сборку, CLI, отдельные hardware scripts и recovery команды;
+  CURRENT_STAGE/план/ADR/зависимости обновлены, история R1/v1.4 сохранена.
+- Статус **REVIEW**, не DONE: обязательный Pixel 8 Android 16 недоступен по ответу
+  владельца, его полная matrix NOT_RUN. Два физических аппарата одновременно,
+  второй Windows/OEM-парк отдельно NOT_RUN. Следующий шаг только ARCH на Pixel.
+  Commit/push/tag не выполнялись; R2-CORE-01 не разрешён.
+- Финальный аудит: 67 Markdown / 355 локальных ссылок и anchors без ошибок,
+  evidence JSON валидны, git diff --check exit 0. Signing password matches в своих
+  изменениях и просмотренных текстовых build/cache-артефактах =0. Зафиксирован
+  нулевой остаток APK/reverse/receipts/locks после USB recovery.
+
 ## Шаблон записи
 - Дата, этап, ID, исполнитель:
 - Изменённые файлы / контракт:

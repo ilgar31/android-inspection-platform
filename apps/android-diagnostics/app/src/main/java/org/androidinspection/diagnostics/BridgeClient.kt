@@ -15,7 +15,11 @@ import javax.crypto.spec.SecretKeySpec
 import kotlinx.serialization.json.*
 
 /** Session exists only while the Activity is visible. No background service or network endpoint. */
-class BridgeClient(private val context: Context, private val state: (String) -> Unit) {
+class BridgeClient(
+    private val context: Context,
+    private val bootstrapSource: (() -> ByteArray)? = null,
+    private val state: (String) -> Unit,
+) {
     @Volatile private var running = true
     @Volatile var consent = 0
     @Volatile private var socket: Socket? = null
@@ -39,9 +43,10 @@ class BridgeClient(private val context: Context, private val state: (String) -> 
         var token = ByteArray(0)
         val file = java.io.File(context.filesDir, "bridge-bootstrap.json")
         try {
-            require(file.isFile && file.length() in 1..4096)
-            val raw = file.readBytes()
-            file.delete()
+            val raw = bootstrapSource?.invoke() ?: run {
+                require(file.isFile && file.length() in 1..4096)
+                file.readBytes().also { file.delete() }
+            }
             bootstrap = json.decodeFromJsonElement<Bootstrap>(BridgeContracts.objectFrom(raw, 4096))
             require(bootstrap.protocol_version == BridgeContracts.VERSION && bootstrap.port in 1..65535)
             require(Regex("^[0-9a-f-]{36}$").matches(bootstrap.session_id))

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "kind": "PHYSICAL_BACKGROUND_CANCEL",
+  "model": "Redmi M2101K6G",
+  "android_api": 33,
+  "session_id": "3d4ee917-7911-4132-8504-b85b01f318d6",
+  "apk_sha256": "6e000f3dfb0982fe2a4575e5c08304f4d65d430501bc29ba067dba60eeee4274",
+  "status": "INTERRUPTED",
+  "error_code": "CONNECTION_LOST",
+  "results": [],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "security_checks": {
+    "used_session_bootstrap_replay_denied": true,
+    "own_process_log_audited": true,
+    "no_secret_in_observed_argv_outputs_own_log": true
+  },
+  "note": "Expected negative result. Operator used Home without granting battery consent. Date is the chat date at execution; phone wall clock is not verified."
+}

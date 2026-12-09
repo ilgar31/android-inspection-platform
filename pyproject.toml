@@ -19,7 +19,7 @@ package-dir = {desktop_bench = "apps/desktop-bench/src/desktop_bench", inspectio
 [tool.setuptools.package-data]
 "inspection_contracts.v1" = ["*.json"]
 "inspection_contracts.v1_1" = ["*.json"]
-"desktop_bench.android_bridge" = ["*.sha256"]
+"desktop_bench.android_bridge" = ["*.sha256", "*.java"]
 
 [tool.pytest.ini_options]
 testpaths = ["apps/desktop-bench/tests", "packages/contracts/tests", "research/market_sources/tests"]

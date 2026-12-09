@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "android-diagnostics-r1"
 include(":app")
+include(":release-experiment", ":bootstrap-probe")

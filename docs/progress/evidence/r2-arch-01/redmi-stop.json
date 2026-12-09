@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-08",
+  "kind": "PHYSICAL_OWNER_CANCEL",
+  "model": "Redmi M2101K6G",
+  "android_api": 33,
+  "session_id": "45fe442e-8e60-4bbb-a10d-aa491eda1c2c",
+  "status": "ERROR",
+  "error_code": "CONSENT_DENIED",
+  "results": [],
+  "cleanup": {
+    "status": "COMPLETE",
+    "errors": []
+  },
+  "security_checks": {
+    "used_session_bootstrap_replay_denied": true,
+    "own_process_log_audited": true,
+    "no_secret_in_observed_argv_outputs_own_log": true
+  },
+  "note": "Expected negative result. Operator pressed Stop without granting battery consent."
+}

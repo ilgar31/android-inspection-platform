@@ -1,0 +1,24 @@
+{
+  "kind": "PHYSICAL_BOOTSTRAP_NEGATIVES",
+  "date": "2026-12-08",
+  "model": "M2101K6G",
+  "android_api": 33,
+  "checks": {
+    "ordinary_uid_challenge_status_read_write_denied": true,
+    "release_debuggable_false": true,
+    "run_as_unavailable": true,
+    "shell_uid_with_forged_signature_denied": true,
+    "session_substitution_denied": true,
+    "expired_bootstrap_denied": true,
+    "valid_signed_pending": true,
+    "pending_replay_denied_without_replacement": true,
+    "pending_ttl_expires": true,
+    "old_process_challenge_replay_denied": true,
+    "unsigned_format_denied": true,
+    "shell_read_denied": true,
+    "no_secret_in_observed_argv_stdout_stderr": true,
+    "both_verified_packages_removed": true
+  },
+  "note": "Observed final successful run, exit 0. No battery measurements. Earlier 4s-window/EOF-dependent experiment did not pass valid pending/replay checks; final bounded-length pipe and 12s test TTL did. INSTALL_FAILED_USER_RESTRICTED occurred when install prompts were missed. All packages removed after those attempts.",
+  "release_apk_sha256": "65b86e13a6c47056e6c92d149be585cbfcae22abb275162c83b8ec0d5139e1c1"
+}

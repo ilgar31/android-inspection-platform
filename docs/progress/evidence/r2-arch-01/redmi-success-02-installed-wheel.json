@@ -1,0 +1,63 @@
+{
+  "kind": "PHYSICAL_DEVICE_OBSERVATION",
+  "date": "2026-12-08",
+  "model": "Redmi M2101K6G",
+  "android": "13",
+  "api": 33,
+  "pixel8_acceptance": false,
+  "package": "org.androidinspection.diagnostics.release",
+  "apk_sha256": "65b86e13a6c47056e6c92d149be585cbfcae22abb275162c83b8ec0d5139e1c1",
+  "certificate_sha256": "a2f1a50a86d8207c65d560f434e224a7b6fa5284730f93f987a9fcc039edb3ed",
+  "debuggable": false,
+  "session_id": "ff6f2ee6-4458-42a1-85fa-d8c6c56a61f3",
+  "sample_id": "91e2be58-6f93-4741-ad57-572f745ed70e",
+  "status": "COMPLETE",
+  "cleanup": "COMPLETE",
+  "source": "android.action_battery_changed",
+  "protocol": "1.1.0",
+  "source_cli": false,
+  "readings": [
+    {
+      "code": "battery.charge",
+      "value": 98.0,
+      "unit": "percent"
+    },
+    {
+      "code": "battery.temperature",
+      "value": 36.5,
+      "unit": "celsius"
+    },
+    {
+      "code": "battery.voltage",
+      "value": 4471,
+      "unit": "millivolts"
+    },
+    {
+      "code": "battery.charging_state",
+      "value": "charging",
+      "unit": "state"
+    },
+    {
+      "code": "battery.power_source",
+      "value": "ac",
+      "unit": "state"
+    },
+    {
+      "code": "battery.present",
+      "value": true,
+      "unit": "boolean"
+    },
+    {
+      "code": "battery.technology",
+      "value": "Li-poly",
+      "unit": "text"
+    }
+  ],
+  "note": "Normalized from actually observed CLI output. Measurements are not a battery health PASS. No serial/token/proof included.",
+  "installed_wheel": true,
+  "security_checks": {
+    "used_session_bootstrap_replay_denied": true,
+    "own_process_log_audited": true,
+    "no_secret_in_observed_argv_outputs_own_log": true
+  }
+}
