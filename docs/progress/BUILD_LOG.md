@@ -596,6 +596,48 @@ null/Decimal, будущего timestamp, редиректов, 401/403/429, cha
   строгую v1.2 validation. Frozen core SHA совпадает; verification.json и doc-links.json
   сохранены в evidence. Ключей и APK среди Git-файлов нет.
 
+## 2026-12-10 — R2 — R2-UI-01
+
+- Ильгар принял результат CORE и отдельно подтвердил план/реализацию Windows GUI.
+  ARCH REVIEW/Pixel8 Android16 до общей демонстрации сохранён; R1 не принят,
+  MVP-02 BLOCKED. Прочитаны требования,19 иллюстраций и существующие контроллеры.
+- Созданы application/Bench, Qt Presenter и переиспользуемые Widgets/светлая тема,
+  навигация, выбор/скан телефона, APK preflight, режимы, попытки, результаты,
+  cancel/Stop/Finish, экспорт, settings/help/recovery. Qt/сокеты не смешаны,
+  blocking I/O в workers; выбранный serial/transport проверяется до установки.
+- Экспорт bench.technical1.0 оборачивает прежние контракты; замороженный контекст,
+  whitelist bookkeeping, рекурсивный запрет путей/известного serial. MEASURED не PASS,
+  null объясняется, источники/версии отдельно, новый PC-checkbox для каждой сессии.
+- GUI зависимости6.12.1 установлены только в .venv, hash-lock/licenses зафиксированы.
+  Runtime подготовки скопирован из существующего SDK/JBR в .venv, ключи не копировались.
+  jlink не подошёл из-за отсутствия jmods в runtime image; сохранены vendor notices.
+  Запуск start-gui.cmd реально проверен; исправлены UTF8/CRLF, системные шрифты и palette.
+- Минимальные CORE safety изменения: общий cleanup deadline25s, отменяемые subprocess,
+  сохранение receipt при неподтверждённой установке. Android: fixed-delay watchdog
+  вместо fixed-rate; остальные косметические lint/AGP изменения не выполнялись.
+  Прежние APK сохранены; новый core SHA6cc99e… проверен физически.
+- Redmi GUI: COMPLETE с battery/memory/retry; manual+interactive PARTIAL (прочие
+  battery поля null), cancel отдельного теста с сохранением результатов, общий
+  Windows Stop CANCELLED/cleanup COMPLETE. USB loss INTERRUPTED/PENDING; первая
+  recovery попытка DEVICE_NOT_FOUND не засчитана, повторная адресная GUI-очистка COMPLETE.
+  Закрытие окна до согласия:0 измерений, CANCELLED/cleanup COMPLETE,6,37s.
+- 463 Python passed;173 JVM (107+11+55),0 failures/errors; Ruff check/format,
+  wheel build/install/pip check, debug/legacy/core/probe lint/build успешны.
+  Android lint0 errors/22 warnings (было23); классификация и факты в evidence.
+  Первый добавленный offscreen close test завис на модальном подтверждении, прогон
+  прерван; подтверждение изолировано в unit-test, физический Windows-диалог проверен.
+- Реальные Windows screenshots сохранены, включая отсутствие телефона, scan,
+  процесс, историю, итог и настройки. Qt process scale100/125/150 проверен без
+  изменения глобального DPI Windows; Stop/Finish доступны. Ранние несовершенные
+  shots сохранены отдельно, не выдаются за итоговый дизайн.
+- Финальный аудит Redmi: own core package отсутствует, reverse0/receipts0/locks0.
+  [Матрица/артефакты/ограничения](evidence/r2-ui-01/REPORT.md),
+  [review PENDING](evidence/r2-ui-01/REVIEW.md), [ADR-015](../33_ARCHITECTURE_DECISIONS.md#adr-015--windows-widgets-поверх-многотестового-ядра),
+  команды в README. R2-UI-01 DONE по техническим критериям, review интерфейса Ильгаром
+  ещё не проведён. Dark/system и поставочный installer отложены; Pixel/второй ПК/
+  OEM-пара в новом GUI NOT_RUN. Не начинались Compose, новые тесты, сервер/БД/R3/R4.
+  Commit/push/tag не выполнялись. Следующий шаг — review; UI-02 только по новой команде.
+
 ## Шаблон записи
 - Дата, этап, ID, исполнитель:
 - Изменённые файлы / контракт:

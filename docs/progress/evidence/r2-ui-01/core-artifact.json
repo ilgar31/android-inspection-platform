@@ -1,0 +1,9 @@
+{
+  "version": "0.3.0",
+  "protocol_version": "1.2.0",
+  "debuggable": false,
+  "sha256": "6cc99e977302a2bb4eacbd1fe1805d19d9d3e7f973b0dd79b4dcf0cb497a745c",
+  "certificate_sha256": "a2f1a50a86d8207c65d560f434e224a7b6fa5284730f93f987a9fcc039edb3ed",
+  "previous_core_sha256": "76ce97b7863e607a8934abfa7efbc54847e0cb9fe92021ebdff7818f8454e76d",
+  "private_baseline_preserved": true
+}

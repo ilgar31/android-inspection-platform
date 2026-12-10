@@ -59,7 +59,14 @@ def harness(tmp_path, monkeypatch):
             return {}
 
         def install(self):
+            if state.fail == "install":
+                from desktop_bench.android_bridge.wire import BridgeError
+
+                raise BridgeError("INSTALL_TIMEOUT")
             state.installed = True
+
+        def installed(self):
+            return object() if state.installed else None
 
         def reverse(self, phone, host):
             state.host = host
@@ -266,3 +273,16 @@ def test_owner_consent_required_before_any_resource_is_created(tmp_path):
 
     with pytest.raises(CoreError, match="OWNER_INSTALL_AND_REMOVAL_CONSENT_REQUIRED"):
         module.DiagnosticSession(tmp_path / "not-installed.apk")
+
+
+def test_ambiguous_install_retains_recovery_receipt(harness):
+    state, directory = harness
+    state.fail = "install"
+    session = module.DiagnosticSession(Path("synthetic.apk"), owner_consent=True)
+    session.controller.start_test("battery.basic")
+    session.start()
+    report = session.wait(10)
+    assert report["cleanup"]["status"] == "PENDING"
+    assert report["cleanup"]["errors"] == ["INSTALLATION_OUTCOME_UNCONFIRMED"]
+    assert list(directory.glob("*.json")) and list(directory.glob("*.lock"))
+    assert report["attempts"][0]["result"] is None

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 from dataclasses import dataclass
 from importlib.resources import files
@@ -37,6 +38,13 @@ class Tools:
 
     @classmethod
     def find(cls, sdk_path=None, jdk_path=None):
+        portable = Path(sys.prefix) / "inspection-runtime"
+        if sdk_path is None and jdk_path is None:
+            candidate = cls(
+                portable / "java/bin/java.exe", portable / "apksigner.jar", portable / "aapt2.exe"
+            )
+            if all(p.is_file() for p in (candidate.java, candidate.signer, candidate.aapt)):
+                return candidate
         sdk = Path(
             sdk_path
             or os.environ.get("ANDROID_HOME")

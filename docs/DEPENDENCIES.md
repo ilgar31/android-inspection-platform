@@ -102,3 +102,8 @@ PKCS12/RSA-подпись выполняется штатным JDK 21 (Bootstra
 DEVELOPMENT ONLY, вне Git/APK/wheel, owner-only Windows ACL. Production signing и
 раздельные Bench credentials отдельно согласуются по
 [ADR-013](33_ARCHITECTURE_DECISIONS.md#adr-013--release-bootstrap-эксперимент).
+
+## Windows GUI R2-UI-01
+
+Новые optional GUI dependencies, hashes, используемые модули и условия будущей
+коммерческой поставки: [DEPENDENCIES_GUI.md](DEPENDENCIES_GUI.md).

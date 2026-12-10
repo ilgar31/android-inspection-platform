@@ -1,0 +1,13 @@
+{
+  "kind": "REAL_WINDOWS_QT_PROCESS_SCALE",
+  "scale": 1,
+  "logical_size": [
+    1366,
+    710
+  ],
+  "dpr": 1.0,
+  "screen_available": [
+    3440,
+    1440
+  ]
+}

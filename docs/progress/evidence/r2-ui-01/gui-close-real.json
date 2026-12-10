@@ -1,0 +1,51 @@
+{
+  "kind": "PHYSICAL_GUI_CLOSE",
+  "elapsed_s": 6.372602300005383,
+  "window_closed": true,
+  "report": {
+    "schema_version": "1.2.0",
+    "protocol_version": "1.2.0",
+    "session_id": "ba7656f8-d29d-4b9b-b1c4-9d79ac5cd75c",
+    "device_ref": "selected-device",
+    "android_api": 33,
+    "apk_sha256": "6cc99e977302a2bb4eacbd1fe1805d19d9d3e7f973b0dd79b4dcf0cb497a745c",
+    "status": "CANCELLED",
+    "error_code": null,
+    "attempts": [
+      {
+        "run_id": "59a4837f-c6f0-402b-82c2-cb39aecfada8",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "mode": "automatic",
+        "command_message_id": "ff2ed2e2-d66a-4871-add8-9e5ef03b4aeb",
+        "state": "FINISHED",
+        "result": null,
+        "observed_status": "CANCELLED",
+        "observed_reason": "session_cancelled",
+        "confirmed": false
+      },
+      {
+        "run_id": "f2ba12f6-4997-4878-b2b2-76442f3aa67f",
+        "test_code": "memory.basic",
+        "attempt": 1,
+        "mode": "interactive",
+        "command_message_id": "b21cbb0f-7bd5-43ef-a53f-75f5dcd2023f",
+        "state": "FINISHED",
+        "result": null,
+        "observed_status": "CANCELLED",
+        "observed_reason": "session_cancelled",
+        "confirmed": false
+      }
+    ],
+    "cleanup": {
+      "status": "COMPLETE",
+      "errors": []
+    },
+    "transport": {
+      "sent": 4,
+      "received": 4,
+      "dedup_entries": 4
+    },
+    "events": []
+  }
+}

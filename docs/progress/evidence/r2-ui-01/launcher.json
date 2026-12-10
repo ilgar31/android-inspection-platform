@@ -1,0 +1,6 @@
+{
+  "kind": "REAL_WINDOWS_LAUNCHER",
+  "entry": "start-gui.cmd",
+  "new_window_count": 1,
+  "window_closed": true
+}

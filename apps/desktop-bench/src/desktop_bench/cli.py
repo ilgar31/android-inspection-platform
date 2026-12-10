@@ -1,4 +1,4 @@
-"""Validate an explicitly supplied technical fixture without echoing its data."""
+"Validate an explicitly supplied technical fixture without echoing its data."
 
 import argparse
 import sys
@@ -13,6 +13,22 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "gui":
+        try:
+            from .gui.app import main as gui_main
+        except ImportError:
+            message = (
+                "Для GUI нужны PySide6-Essentials и shiboken6. Установите requi"
+                "rements-gui.lock в проектную .venv по README."
+            )
+            if sys.stderr is not None:
+                print(message, file=sys.stderr)
+            else:
+                import ctypes
+
+                ctypes.windll.user32.MessageBoxW(None, message, "Inspection Bench", 16)
+            return 2
+        return gui_main(arguments[1:])
     if arguments and arguments[0] == "diagnose":
         from .diagnostics.cli import main as core_main
 

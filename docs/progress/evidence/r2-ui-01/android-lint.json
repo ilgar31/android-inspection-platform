@@ -1,0 +1,112 @@
+[
+  {
+    "variant": "debug",
+    "id": "AndroidGradlePluginVersion",
+    "severity": "Warning"
+  },
+  {
+    "variant": "debug",
+    "id": "AndroidGradlePluginVersion",
+    "severity": "Warning"
+  },
+  {
+    "variant": "debug",
+    "id": "AndroidGradlePluginVersion",
+    "severity": "Warning"
+  },
+  {
+    "variant": "debug",
+    "id": "DataExtractionRules",
+    "severity": "Warning"
+  },
+  {
+    "variant": "debug",
+    "id": "UnusedResources",
+    "severity": "Warning"
+  },
+  {
+    "variant": "debug",
+    "id": "MissingApplicationIcon",
+    "severity": "Warning"
+  },
+  {
+    "variant": "legacy",
+    "id": "ExportedContentProvider",
+    "severity": "Warning"
+  },
+  {
+    "variant": "legacy",
+    "id": "DataExtractionRules",
+    "severity": "Warning"
+  },
+  {
+    "variant": "legacy",
+    "id": "MissingApplicationIcon",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "ExportedContentProvider",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "DataExtractionRules",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "StaticFieldLeak",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "MissingApplicationIcon",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "core",
+    "id": "SetTextI18n",
+    "severity": "Warning"
+  },
+  {
+    "variant": "probe",
+    "id": "ExportedContentProvider",
+    "severity": "Warning"
+  },
+  {
+    "variant": "probe",
+    "id": "DataExtractionRules",
+    "severity": "Warning"
+  },
+  {
+    "variant": "probe",
+    "id": "MissingApplicationIcon",
+    "severity": "Warning"
+  }
+]

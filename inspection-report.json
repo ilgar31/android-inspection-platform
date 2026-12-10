@@ -1,0 +1,2193 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "bench.technical",
+  "device_snapshot": {
+    "schema_version": "1.0.0",
+    "scan_id": "c9f51ce7-76df-4a17-8401-f67969d682de",
+    "collector_version": "0.1.0",
+    "adb_version": "35.0.2",
+    "method": "adb",
+    "device_ref": "selected-device",
+    "started_at": "2026-12-10T00:06:22Z",
+    "completed_at": "2026-12-10T00:06:26Z",
+    "status": "PARTIAL",
+    "error_code": null,
+    "fields": {
+      "manufacturer": {
+        "value": "Xiaomi",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.product.manufacturer",
+        "observed_at": "2026-12-10T00:06:22Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.product.manufacturer"
+        },
+        "reason_code": null
+      },
+      "brand": {
+        "value": "Redmi",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.product.brand",
+        "observed_at": "2026-12-10T00:06:23Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.product.brand"
+        },
+        "reason_code": null
+      },
+      "model": {
+        "value": "M2101K6G",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.product.model",
+        "observed_at": "2026-12-10T00:06:23Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.product.model"
+        },
+        "reason_code": null
+      },
+      "model_code": {
+        "value": "sweet",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.product.device",
+        "observed_at": "2026-12-10T00:06:23Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.product.device"
+        },
+        "reason_code": null
+      },
+      "android_version": {
+        "value": "13",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.build.version.release",
+        "observed_at": "2026-12-10T00:06:23Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.build.version.release"
+        },
+        "reason_code": null
+      },
+      "api_level": {
+        "value": 33,
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.build.version.sdk",
+        "observed_at": "2026-12-10T00:06:23Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.build.version.sdk"
+        },
+        "reason_code": null
+      },
+      "firmware_version": {
+        "value": "TKQ1.221013.002 test-keys",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.build.display.id",
+        "observed_at": "2026-12-10T00:06:24Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.build.display.id"
+        },
+        "reason_code": null
+      },
+      "security_patch": {
+        "value": "2023-10-01",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.build.version.security_patch",
+        "observed_at": "2026-12-10T00:06:24Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.build.version.security_patch"
+        },
+        "reason_code": null
+      },
+      "processor": {
+        "value": "SM7150",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.soc.model",
+        "observed_at": "2026-12-10T00:06:24Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.soc.model"
+        },
+        "reason_code": null
+      },
+      "cpu_platform": {
+        "value": "sm6150",
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.board.platform",
+        "observed_at": "2026-12-10T00:06:24Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.board.platform"
+        },
+        "reason_code": null
+      },
+      "architectures": {
+        "value": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "armeabi"
+        ],
+        "status": "AVAILABLE",
+        "unit": null,
+        "source": "adb.getprop.ro.product.cpu.abilist",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": {
+          "reference": "adb.getprop.ro.product.cpu.abilist"
+        },
+        "reason_code": null
+      },
+      "ram_total_bytes": {
+        "value": 5840433152,
+        "status": "AVAILABLE",
+        "unit": "bytes",
+        "source": "adb.proc.meminfo",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": {
+          "reference": "adb.proc.meminfo"
+        },
+        "reason_code": null
+      },
+      "data_total_bytes": {
+        "value": 50986987520,
+        "status": "AVAILABLE",
+        "unit": "bytes",
+        "source": "adb.df.data",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": {
+          "reference": "adb.df.data"
+        },
+        "reason_code": null
+      },
+      "data_available_bytes": {
+        "value": 1194688512,
+        "status": "AVAILABLE",
+        "unit": "bytes",
+        "source": "adb.df.data",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": {
+          "reference": "adb.df.data"
+        },
+        "reason_code": null
+      },
+      "screen_physical": {
+        "value": {
+          "width": 1080,
+          "height": 2400
+        },
+        "status": "AVAILABLE",
+        "unit": "pixels",
+        "source": "adb.wm.size",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": {
+          "reference": "adb.wm.size"
+        },
+        "reason_code": null
+      },
+      "screen_override": {
+        "value": null,
+        "status": "UNKNOWN",
+        "unit": "pixels",
+        "source": "adb.wm.size",
+        "observed_at": "2026-12-10T00:06:25Z",
+        "evidence": null,
+        "reason_code": "not_available"
+      },
+      "battery_charge_percent": {
+        "value": 100.0,
+        "status": "AVAILABLE",
+        "unit": "percent",
+        "source": "adb.dumpsys.battery",
+        "observed_at": "2026-12-10T00:06:26Z",
+        "evidence": {
+          "reference": "adb.dumpsys.battery"
+        },
+        "reason_code": null
+      },
+      "battery_temperature_c": {
+        "value": 31.0,
+        "status": "AVAILABLE",
+        "unit": "celsius",
+        "source": "adb.dumpsys.battery",
+        "observed_at": "2026-12-10T00:06:26Z",
+        "evidence": {
+          "reference": "adb.dumpsys.battery"
+        },
+        "reason_code": null
+      },
+      "battery_voltage_mv": {
+        "value": 4386,
+        "status": "AVAILABLE",
+        "unit": "millivolts",
+        "source": "adb.dumpsys.battery",
+        "observed_at": "2026-12-10T00:06:26Z",
+        "evidence": {
+          "reference": "adb.dumpsys.battery"
+        },
+        "reason_code": null
+      }
+    }
+  },
+  "session": {
+    "schema_version": "1.2.0",
+    "protocol_version": "1.2.0",
+    "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+    "device_ref": "selected-device",
+    "android_api": 33,
+    "apk_sha256": "6cc99e977302a2bb4eacbd1fe1805d19d9d3e7f973b0dd79b4dcf0cb497a745c",
+    "status": "COMPLETE",
+    "error_code": null,
+    "attempts": [
+      {
+        "run_id": "0eb1c4da-8c80-4f8c-9f06-4a54cf65247a",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "mode": "automatic",
+        "command_message_id": "83c2bb82-cbd8-4367-9103-40d9a33bf6c8",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "0eb1c4da-8c80-4f8c-9f06-4a54cf65247a",
+          "command_message_id": "83c2bb82-cbd8-4367-9103-40d9a33bf6c8",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "3b432316-c200-4eb8-8cd7-ecef35fc607e",
+          "metrics": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.1,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4386,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 4
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "d16f3340-657a-4f66-9efa-98d5674813cf",
+        "test_code": "memory.basic",
+        "attempt": 1,
+        "mode": "automatic",
+        "command_message_id": "0e21ca23-1a78-4739-9da3-4625299b7ea9",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "d16f3340-657a-4f66-9efa-98d5674813cf",
+          "command_message_id": "0e21ca23-1a78-4739-9da3-4625299b7ea9",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "8e07fe65-abde-40c5-8789-6fcc51640d68",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2541465600,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "9f610e4b-cd6a-481d-b8b6-e931e5c3a09f",
+        "test_code": "memory.basic",
+        "attempt": 2,
+        "mode": "automatic",
+        "command_message_id": "fe6dbdf7-5637-417f-9ffa-6d92685d70bd",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "9f610e4b-cd6a-481d-b8b6-e931e5c3a09f",
+          "command_message_id": "fe6dbdf7-5637-417f-9ffa-6d92685d70bd",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "27644ffc-6bf5-4b6f-bf2e-a87364b815ca",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687471616,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 6
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "82c46fef-cd14-45fe-bb6c-2ce9e86f7ceb",
+        "test_code": "memory.basic",
+        "attempt": 3,
+        "mode": "automatic",
+        "command_message_id": "068bec17-bea3-4ab3-b120-b4301ab9bc30",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "82c46fef-cd14-45fe-bb6c-2ce9e86f7ceb",
+          "command_message_id": "068bec17-bea3-4ab3-b120-b4301ab9bc30",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "c05a32a8-2a0e-4465-abb2-eeca52ca2ed0",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687422464,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 4
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "8c220e4c-699b-444a-932b-1e29f28df931",
+        "test_code": "memory.basic",
+        "attempt": 4,
+        "mode": "automatic",
+        "command_message_id": "95517819-becb-4f72-8532-8b20425d1e5b",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "8c220e4c-699b-444a-932b-1e29f28df931",
+          "command_message_id": "95517819-becb-4f72-8532-8b20425d1e5b",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "02cc39e4-a0c7-4dba-898c-a79858adcde4",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688204800,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "1c33e8d4-c395-4017-9d8b-07398a1cfccb",
+        "test_code": "memory.basic",
+        "attempt": 5,
+        "mode": "automatic",
+        "command_message_id": "ca24a483-9d2d-4590-8a31-8e57901a649f",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "1c33e8d4-c395-4017-9d8b-07398a1cfccb",
+          "command_message_id": "ca24a483-9d2d-4590-8a31-8e57901a649f",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "ad41f979-bfcc-47d6-ac8d-6cb1c97315fb",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687447040,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "29673915-0986-42f1-abaa-eac8e560515e",
+        "test_code": "memory.basic",
+        "attempt": 6,
+        "mode": "automatic",
+        "command_message_id": "fa0f2a5a-591e-4c06-b041-7239fe80dfb1",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "29673915-0986-42f1-abaa-eac8e560515e",
+          "command_message_id": "fa0f2a5a-591e-4c06-b041-7239fe80dfb1",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "71ba7b1a-603b-4898-a5f4-90082854bd20",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2686799872,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 3
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "39695fd0-ef64-4f39-a641-db6f3dc13415",
+        "test_code": "memory.basic",
+        "attempt": 7,
+        "mode": "automatic",
+        "command_message_id": "0ff1e8f8-d3e1-43f8-b3b4-7517fa236e63",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "39695fd0-ef64-4f39-a641-db6f3dc13415",
+          "command_message_id": "0ff1e8f8-d3e1-43f8-b3b4-7517fa236e63",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "187cee0c-ddef-429b-93ac-17455ee7b7ea",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688724992,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "05d01c17-6eca-4b7c-bb16-fe52dc258979",
+        "test_code": "memory.basic",
+        "attempt": 8,
+        "mode": "automatic",
+        "command_message_id": "39a52461-a06f-4b93-9b08-1a2f0772d2b0",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "05d01c17-6eca-4b7c-bb16-fe52dc258979",
+          "command_message_id": "39a52461-a06f-4b93-9b08-1a2f0772d2b0",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "cf606f83-0f42-4571-96d8-bd9ebec03f62",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688520192,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "4df3d7e1-8d3b-40e0-a554-bc5839db4f5a",
+        "test_code": "memory.basic",
+        "attempt": 9,
+        "mode": "automatic",
+        "command_message_id": "9da7795d-095a-4b1c-8c71-59d260169237",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "4df3d7e1-8d3b-40e0-a554-bc5839db4f5a",
+          "command_message_id": "9da7795d-095a-4b1c-8c71-59d260169237",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "a9dd0c90-5345-4144-9460-f6ea7aa448a6",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687549440,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "65117303-6c22-46c5-b6d5-ddcc4a761596",
+        "test_code": "memory.basic",
+        "attempt": 10,
+        "mode": "automatic",
+        "command_message_id": "75b5411e-1875-4c1e-a593-453c570dd396",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "65117303-6c22-46c5-b6d5-ddcc4a761596",
+          "command_message_id": "75b5411e-1875-4c1e-a593-453c570dd396",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.activity_manager",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "9a7d788d-7c38-4593-94f5-fca5afe8d9d3",
+          "metrics": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2686570496,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 3
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "7640a00b-479e-4951-bf80-2642e16b0abb",
+        "test_code": "battery.basic",
+        "attempt": 2,
+        "mode": "automatic",
+        "command_message_id": "ff8bbcf4-229f-4d26-a8f7-d5ca657fc983",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "7640a00b-479e-4951-bf80-2642e16b0abb",
+          "command_message_id": "ff8bbcf4-229f-4d26-a8f7-d5ca657fc983",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "9693d770-a9f1-4ec2-9db4-dbb5ab69bb30",
+          "metrics": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.3,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4384,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 2
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      },
+      {
+        "run_id": "5d4f3965-5ab3-4aa7-b97b-dd35ef8185c4",
+        "test_code": "battery.basic",
+        "attempt": 3,
+        "mode": "automatic",
+        "command_message_id": "7479186a-b45b-43ae-afd1-53a5de45240b",
+        "state": "FINISHED",
+        "result": {
+          "run_id": "5d4f3965-5ab3-4aa7-b97b-dd35ef8185c4",
+          "command_message_id": "7479186a-b45b-43ae-afd1-53a5de45240b",
+          "test_version": "1.0.0",
+          "mode": "automatic",
+          "status": "MEASURED",
+          "method": "android_api",
+          "source": "android.action_battery_changed",
+          "source_version": "1.0.0",
+          "criterion_id": null,
+          "sample_id": "d583c12d-ba5b-4740-a96e-8799e3f828f0",
+          "metrics": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.3,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4384,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ],
+          "reason_code": null,
+          "elapsed_ms": 6
+        },
+        "observed_status": "MEASURED",
+        "observed_reason": null,
+        "confirmed": true
+      }
+    ],
+    "cleanup": {
+      "status": "COMPLETE",
+      "errors": []
+    },
+    "transport": {
+      "sent": 94,
+      "received": 94,
+      "dedup_entries": 94
+    },
+    "events": [
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "b7fbb2c3-40da-42e9-babf-c2120a8720f5",
+        "seq": 8,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "0eb1c4da-8c80-4f8c-9f06-4a54cf65247a",
+          "command_message_id": "83c2bb82-cbd8-4367-9103-40d9a33bf6c8",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "ebf050e0-1355-47e2-8b19-e0ac89e4917c",
+        "seq": 9,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "0eb1c4da-8c80-4f8c-9f06-4a54cf65247a",
+          "command_message_id": "83c2bb82-cbd8-4367-9103-40d9a33bf6c8",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "7d5d643e-627f-43cc-80d4-e2b3d4569edd",
+        "seq": 10,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "0eb1c4da-8c80-4f8c-9f06-4a54cf65247a",
+          "command_message_id": "83c2bb82-cbd8-4367-9103-40d9a33bf6c8",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.1,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4386,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "3155402e-1f5f-40d5-b675-ebb9c5a9d837",
+        "seq": 13,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "d16f3340-657a-4f66-9efa-98d5674813cf",
+          "command_message_id": "0e21ca23-1a78-4739-9da3-4625299b7ea9",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "6f6896f0-2a9e-4452-b3fc-4421064ce977",
+        "seq": 14,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "d16f3340-657a-4f66-9efa-98d5674813cf",
+          "command_message_id": "0e21ca23-1a78-4739-9da3-4625299b7ea9",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "85087cf1-87a5-481d-aff6-e526ffac8bd5",
+        "seq": 15,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 1,
+        "timestamp": "2026-12-10T00:06:57Z",
+        "payload": {
+          "run_id": "d16f3340-657a-4f66-9efa-98d5674813cf",
+          "command_message_id": "0e21ca23-1a78-4739-9da3-4625299b7ea9",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2541465600,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "2a80dc04-556c-4f1c-a412-98f855534275",
+        "seq": 31,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:19Z",
+        "payload": {
+          "run_id": "9f610e4b-cd6a-481d-b8b6-e931e5c3a09f",
+          "command_message_id": "fe6dbdf7-5637-417f-9ffa-6d92685d70bd",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "31e75b4f-9e17-4c99-92cb-6b127ccf3246",
+        "seq": 32,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:19Z",
+        "payload": {
+          "run_id": "9f610e4b-cd6a-481d-b8b6-e931e5c3a09f",
+          "command_message_id": "fe6dbdf7-5637-417f-9ffa-6d92685d70bd",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "51204cb8-7631-4d05-a260-4d2f31fbc6ce",
+        "seq": 33,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:19Z",
+        "payload": {
+          "run_id": "9f610e4b-cd6a-481d-b8b6-e931e5c3a09f",
+          "command_message_id": "fe6dbdf7-5637-417f-9ffa-6d92685d70bd",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687471616,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "fdf5996a-8db3-4506-994d-e8b995bb542f",
+        "seq": 36,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:20Z",
+        "payload": {
+          "run_id": "82c46fef-cd14-45fe-bb6c-2ce9e86f7ceb",
+          "command_message_id": "068bec17-bea3-4ab3-b120-b4301ab9bc30",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "0c9fc963-8593-4941-b07f-3422e079e373",
+        "seq": 37,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:20Z",
+        "payload": {
+          "run_id": "82c46fef-cd14-45fe-bb6c-2ce9e86f7ceb",
+          "command_message_id": "068bec17-bea3-4ab3-b120-b4301ab9bc30",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "8f45170f-813b-40f5-a05c-45bb4453d134",
+        "seq": 38,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:20Z",
+        "payload": {
+          "run_id": "82c46fef-cd14-45fe-bb6c-2ce9e86f7ceb",
+          "command_message_id": "068bec17-bea3-4ab3-b120-b4301ab9bc30",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687422464,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "53242b14-8b3f-451d-a086-39ae908d91fd",
+        "seq": 41,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 4,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "8c220e4c-699b-444a-932b-1e29f28df931",
+          "command_message_id": "95517819-becb-4f72-8532-8b20425d1e5b",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "94e68958-a7b7-42a5-907a-870b3b9d7008",
+        "seq": 42,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 4,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "8c220e4c-699b-444a-932b-1e29f28df931",
+          "command_message_id": "95517819-becb-4f72-8532-8b20425d1e5b",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "1ef3edbc-e411-4a0a-9f91-2fc2863522d2",
+        "seq": 43,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 4,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "8c220e4c-699b-444a-932b-1e29f28df931",
+          "command_message_id": "95517819-becb-4f72-8532-8b20425d1e5b",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688204800,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "ffc82a8b-4474-4c6c-a61b-8045c235ff93",
+        "seq": 46,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 5,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "1c33e8d4-c395-4017-9d8b-07398a1cfccb",
+          "command_message_id": "ca24a483-9d2d-4590-8a31-8e57901a649f",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "8646513d-692e-4272-ae77-be7cdd3bc463",
+        "seq": 47,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 5,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "1c33e8d4-c395-4017-9d8b-07398a1cfccb",
+          "command_message_id": "ca24a483-9d2d-4590-8a31-8e57901a649f",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "57518a55-7780-4d9a-980c-f65a9849fbef",
+        "seq": 48,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 5,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "1c33e8d4-c395-4017-9d8b-07398a1cfccb",
+          "command_message_id": "ca24a483-9d2d-4590-8a31-8e57901a649f",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687447040,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "3c9834df-df82-4828-a50c-1f2a93aecb39",
+        "seq": 51,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 6,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "29673915-0986-42f1-abaa-eac8e560515e",
+          "command_message_id": "fa0f2a5a-591e-4c06-b041-7239fe80dfb1",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "fed13437-c98c-4ffa-927f-69092530ea65",
+        "seq": 52,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 6,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "29673915-0986-42f1-abaa-eac8e560515e",
+          "command_message_id": "fa0f2a5a-591e-4c06-b041-7239fe80dfb1",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "589db91e-81ae-49a0-ae4b-88a3b69fd47f",
+        "seq": 53,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 6,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "29673915-0986-42f1-abaa-eac8e560515e",
+          "command_message_id": "fa0f2a5a-591e-4c06-b041-7239fe80dfb1",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2686799872,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "feb0d870-1556-49c9-91e4-9084b3e34dd6",
+        "seq": 56,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 7,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "39695fd0-ef64-4f39-a641-db6f3dc13415",
+          "command_message_id": "0ff1e8f8-d3e1-43f8-b3b4-7517fa236e63",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "69c6d606-b499-4c59-b065-6a1571bbed8a",
+        "seq": 57,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 7,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "39695fd0-ef64-4f39-a641-db6f3dc13415",
+          "command_message_id": "0ff1e8f8-d3e1-43f8-b3b4-7517fa236e63",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "006973c2-2278-440a-9865-7349eedd103d",
+        "seq": 58,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 7,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "39695fd0-ef64-4f39-a641-db6f3dc13415",
+          "command_message_id": "0ff1e8f8-d3e1-43f8-b3b4-7517fa236e63",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688724992,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "bb0c654a-4ff5-4663-81e7-20c019f2a409",
+        "seq": 61,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 8,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "05d01c17-6eca-4b7c-bb16-fe52dc258979",
+          "command_message_id": "39a52461-a06f-4b93-9b08-1a2f0772d2b0",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "0e014473-2833-429b-bb87-860bf88bfeb4",
+        "seq": 62,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 8,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "05d01c17-6eca-4b7c-bb16-fe52dc258979",
+          "command_message_id": "39a52461-a06f-4b93-9b08-1a2f0772d2b0",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "6ee6cfbd-384e-4aa0-a5c2-feb892a2374d",
+        "seq": 63,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 8,
+        "timestamp": "2026-12-10T00:07:21Z",
+        "payload": {
+          "run_id": "05d01c17-6eca-4b7c-bb16-fe52dc258979",
+          "command_message_id": "39a52461-a06f-4b93-9b08-1a2f0772d2b0",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2688520192,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "b033f7ce-04ff-4757-85ba-623a29408bb0",
+        "seq": 66,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 9,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "4df3d7e1-8d3b-40e0-a554-bc5839db4f5a",
+          "command_message_id": "9da7795d-095a-4b1c-8c71-59d260169237",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "5d622a76-3fae-4edb-b6cb-657e407077f6",
+        "seq": 67,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 9,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "4df3d7e1-8d3b-40e0-a554-bc5839db4f5a",
+          "command_message_id": "9da7795d-095a-4b1c-8c71-59d260169237",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "d7c7f6ef-6ff9-423b-8697-e734ccf1f014",
+        "seq": 68,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 9,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "4df3d7e1-8d3b-40e0-a554-bc5839db4f5a",
+          "command_message_id": "9da7795d-095a-4b1c-8c71-59d260169237",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2687549440,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "82f304ec-3262-43a6-baa4-67ffba165195",
+        "seq": 71,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 10,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "65117303-6c22-46c5-b6d5-ddcc4a761596",
+          "command_message_id": "75b5411e-1875-4c1e-a593-453c570dd396",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "a481de50-5e94-4087-9c3a-7a970637e720",
+        "seq": 72,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 10,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "65117303-6c22-46c5-b6d5-ddcc4a761596",
+          "command_message_id": "75b5411e-1875-4c1e-a593-453c570dd396",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "a8a45c1b-cbdb-4eb6-8f4b-707ed6437871",
+        "seq": 73,
+        "type": "TEST_EVENT",
+        "test_code": "memory.basic",
+        "attempt": 10,
+        "timestamp": "2026-12-10T00:07:22Z",
+        "payload": {
+          "run_id": "65117303-6c22-46c5-b6d5-ddcc4a761596",
+          "command_message_id": "75b5411e-1875-4c1e-a593-453c570dd396",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "memory.total",
+              "value": 5840433152,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.available",
+              "value": 2686570496,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.threshold",
+              "value": 679477248,
+              "unit": "bytes",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            },
+            {
+              "code": "memory.low",
+              "value": false,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.activity_manager.get_memory_info",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "0d6f9317-6755-486b-81f8-7c0c8aeeb697",
+        "seq": 76,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:23Z",
+        "payload": {
+          "run_id": "7640a00b-479e-4951-bf80-2642e16b0abb",
+          "command_message_id": "ff8bbcf4-229f-4d26-a8f7-d5ca657fc983",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "72493e58-2507-49d7-a8d7-80afee2a4150",
+        "seq": 77,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:23Z",
+        "payload": {
+          "run_id": "7640a00b-479e-4951-bf80-2642e16b0abb",
+          "command_message_id": "ff8bbcf4-229f-4d26-a8f7-d5ca657fc983",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "11281604-1f7b-419b-9850-81d43e114ab5",
+        "seq": 78,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 2,
+        "timestamp": "2026-12-10T00:07:23Z",
+        "payload": {
+          "run_id": "7640a00b-479e-4951-bf80-2642e16b0abb",
+          "command_message_id": "ff8bbcf4-229f-4d26-a8f7-d5ca657fc983",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.3,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4384,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ]
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "983e345a-5026-43e5-9e7b-b9ea9248b565",
+        "seq": 81,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:24Z",
+        "payload": {
+          "run_id": "5d4f3965-5ab3-4aa7-b97b-dd35ef8185c4",
+          "command_message_id": "7479186a-b45b-43ae-afd1-53a5de45240b",
+          "event": "STARTED"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "39cb351a-75f2-4f6f-a94e-9e6df7fa7202",
+        "seq": 82,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:24Z",
+        "payload": {
+          "run_id": "5d4f3965-5ab3-4aa7-b97b-dd35ef8185c4",
+          "command_message_id": "7479186a-b45b-43ae-afd1-53a5de45240b",
+          "event": "PROGRESS"
+        }
+      },
+      {
+        "protocol_version": "1.2.0",
+        "session_id": "06b3f05f-e135-447c-badc-7f1933521157",
+        "message_id": "13f688e3-46ff-4d1d-8440-345f2bffb9d6",
+        "seq": 83,
+        "type": "TEST_EVENT",
+        "test_code": "battery.basic",
+        "attempt": 3,
+        "timestamp": "2026-12-10T00:07:24Z",
+        "payload": {
+          "run_id": "5d4f3965-5ab3-4aa7-b97b-dd35ef8185c4",
+          "command_message_id": "7479186a-b45b-43ae-afd1-53a5de45240b",
+          "event": "OBSERVATION",
+          "observations": [
+            {
+              "code": "battery.charge",
+              "value": 100.0,
+              "unit": "percent",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.temperature",
+              "value": 31.3,
+              "unit": "celsius",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.voltage",
+              "value": 4384,
+              "unit": "millivolts",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.charging_state",
+              "value": "full",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.power_source",
+              "value": "ac",
+              "unit": "state",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.present",
+              "value": true,
+              "unit": "boolean",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            },
+            {
+              "code": "battery.technology",
+              "value": "Li-poly",
+              "unit": "text",
+              "status": "MEASURED",
+              "evidence": "android.action_battery_changed",
+              "reason_code": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

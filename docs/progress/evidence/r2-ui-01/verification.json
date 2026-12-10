@@ -1,0 +1,16 @@
+{
+  "python_tests": 463,
+  "gui_tests": 16,
+  "jvm_tests": 173,
+  "ruff_check": "PASS",
+  "ruff_format": "PASS",
+  "wheel_build": "PASS",
+  "pip_check": "PASS",
+  "wheel_sha256": "d46bc26e0ce960f0ab91c0dc95af617b2e3ec540376676580df21e0353493915",
+  "wheel_source_installed_matching_members": 46,
+  "validated_core_reports": 10,
+  "raw_selected_serial_in_json": false,
+  "portable_runtime_used": true,
+  "installed_wheel_apk_preflight": "PASS",
+  "prior_core_baseline_unchanged": true
+}

@@ -28,8 +28,14 @@ class CancellableRunner(ProcessRunner):
     def __init__(self, event):
         self.event = event
         self.enabled = True
+        self.deadline = None
 
     def run(self, argv, **kwargs):
+        if self.deadline is not None:
+            remaining = self.deadline - time.monotonic()
+            if remaining <= 0:
+                raise CoreError("CLEANUP_TIMEOUT")
+            kwargs["timeout"] = min(kwargs.get("timeout", 5), remaining)
         if self.enabled:
             kwargs["cancel_event"] = self.event
         return super().run(argv, **kwargs)
@@ -54,11 +60,13 @@ class DiagnosticSession:
         owner_consent=False,
         progress=lambda value: None,
         exercise_transport=False,
+        expected_transport_id=None,
     ):
         if not owner_consent:
             raise CoreError("OWNER_INSTALL_AND_REMOVAL_CONSENT_REQUIRED")
         self.apk, self.serial, self.adb_path = apk, serial, adb_path
         self.tools = tools
+        self.expected_transport_id = expected_transport_id
         self.progress = progress
         self._exercise_transport = exercise_transport
         self.controller = SessionController(str(uuid4()), None, tests, limits)
@@ -96,6 +104,7 @@ class DiagnosticSession:
         listener = connection = ticket = receipt = lock = None
         guard = None
         artifact = client = peer = None
+        installation_unconfirmed = False
         guard_error = []
         guard_validated = [time.monotonic()]
         cleanup = {"status": "COMPLETE", "errors": []}
@@ -116,6 +125,11 @@ class DiagnosticSession:
             )
             client = AdbClient(find_adb(self.adb_path), runner=runner)
             target = client.select(self.serial)
+            if (
+                self.expected_transport_id is not None
+                and target.transport_id != self.expected_transport_id
+            ):
+                raise CoreError("DEVICE_CHANGED")
             ops = PackageOps(client, target, artifact)
             inspected = ops.inspect()
             check()
@@ -161,7 +175,9 @@ class DiagnosticSession:
             self.progress(
                 "Установка проверенного core APK. Подтвердите системный запрос на телефоне."
             )
+            installation_unconfirmed = True
             ops.install()
+            installation_unconfirmed = False
             check()
             metadata["reverse_owned"] = True
             save_receipt(receipt, metadata)
@@ -268,8 +284,22 @@ class DiagnosticSession:
             if guard is not None:
                 guard.join(timeout=7)
             runner.enabled = False  # Cleanup must still work after an operator Stop.
+            runner.deadline = time.monotonic() + 25
             if receipt is not None and receipt.exists() and artifact is not None:
-                cleanup = cleanup_receipt(client, artifact, receipt)
+                # Killing the ADB client does not prove PackageInstaller cancelled.
+                # Keep ownership metadata if a timed-out/cancelled install might
+                # still await the owner's decision on the phone.
+                pending_install = False
+                if installation_unconfirmed:
+                    try:
+                        pending_install = ops.installed() is None
+                    except Exception:
+                        pending_install = True
+                cleanup = (
+                    {"status": "PENDING", "errors": ["INSTALLATION_OUTCOME_UNCONFIRMED"]}
+                    if pending_install
+                    else cleanup_receipt(client, artifact, receipt)
+                )
                 if cleanup["status"] != "COMPLETE":
                     self.progress("Cleanup PENDING; diagnose cleanup --receipt " + str(receipt))
             elif lock is not None and lock.exists() and lock.read_text("ascii") == c.session_id:

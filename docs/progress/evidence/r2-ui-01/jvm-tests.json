@@ -1,0 +1,20 @@
+{
+  "app testDebugUnitTest": {
+    "tests": 107,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "release-experiment testLegacyReleaseUnitTest": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "release-experiment testCoreReleaseUnitTest": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

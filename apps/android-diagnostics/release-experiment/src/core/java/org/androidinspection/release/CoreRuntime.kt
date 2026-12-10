@@ -109,7 +109,7 @@ class CoreRuntime(private val context: Context) {
                 if (kind == "SESSION_COMPLETE") completionId = m.message_id
             }
             fun ack(m: CoreMessage) = send("ACK", CoreContracts.payload(Ack(m.message_id)))
-            watchdog.scheduleAtFixedRate({
+            watchdog.scheduleWithFixedDelay({
                 try {
                     controller.tick()
                     if (now() - lastReceive >= 8000) abort("HEARTBEAT_TIMEOUT", false)

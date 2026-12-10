@@ -1,16 +1,17 @@
 # Текущее состояние разработки
 
-> Документация v1.4; состояние обновлено 09.12.2026. R2 активирован по явной команде Ильгара без отдельного созвона R1. Согласования с Денисом ещё не было; это стенд разработки, не готовый продукт и не приёмка заказчиком.
+> Документация v1.4; состояние обновлено 10.12.2026. R2 активирован по явной команде Ильгара без отдельного созвона R1. Согласования с Денисом ещё не было; это стенд разработки, не готовый продукт и не приёмка заказчиком.
 
 - documentation_version: 1.4
 - active_stage: R2
 - stage_status: IN_PROGRESS
-- task_in_progress: NONE
-- task_mode: AWAITING_R2_CORE_RESULT_REVIEW
-- next_task: review результата R2-CORE-01 и отдельный допуск к плану R2-UI-01
+- task_in_progress: R2-UI-01
+- task_mode: RESULT_REVIEW
+- next_task: review результата R2-UI-01 Ильгаром; R2-UI-02 не начинать без подтверждения
 - r2_core_entry_approval: GRANTED_BY_ILGAR_2026-12-09_WITH_ARCH_REVIEW
 - r2_core_plan_approval: GRANTED_BY_ILGAR_2026-12-09
-- r2_core_result_review: PENDING_ILGAR
+- r2_core_result_review: ACCEPTED_BY_ILGAR_2026-12-10
+- r2_ui_plan_approval: GRANTED_BY_ILGAR_2026-12-10
 - arch_pixel_acceptance: DEFERRED_REQUIRED_BEFORE_R1_R2_DEMO
 - r2_entry_approval: GRANTED_BY_ILGAR_2026-12-08
 - denis_alignment: PENDING
@@ -38,8 +39,8 @@ TODO / IN_PROGRESS / REVIEW / BLOCKED / DONE. DONE только с провер�
 | MVP-03 | R1 | DONE | [Закрытие по проверке владельца](docs/progress/BUILD_LOG.md#2026-12-07--закрытие-mvp-03-по-подтверждению-ильгара): Ильгар самостоятельно проверил второй физический Android и подтвердил успешный результат; ранее 198 Python / 74 Kotlin-теста и Pixel 8 evidence |
 | MVP-04 | R1 | DONE | [Журнал 07.12.2026](docs/progress/BUILD_LOG.md#2026-12-07--r1--mvp-04): 264 Python / 107 Kotlin-тестов; Pixel 8 Android 16 — реальные roundtrip, повтор, Стоп, USB loss и восстановление cleanup; финальный установленный CLI exit 0, APK удалён, reverse и receipts очищены |
 | R2-ARCH-01 | R2 | REVIEW | Signed release/non-debuggable, challenge + RSA + stdin ContentProvider, старый debug сохранён. 373 Python / 118 JVM, APK/wheel/lint проходят. Redmi Android 13: три COMPLETE, 14 bootstrap checks, Stop/фон/таймаут, USB loss + cleanup после возврата, replay и аудит собственных outputs/log; [матрица/evidence](docs/progress/evidence/r2-arch-01/REPORT.md). Решение Ильгара 09.12.2026: обязательную Pixel 8 Android 16 проверку провести позже, до общей демонстрации R1 + R2; NOT_RUN, не DONE. |
-| R2-CORE-01 | R2 | DONE | USB1.2/core APK0.3.0, независимые контроллеры, очередь/попытки, реальные battery/memory, manual/interactive. 446 Python / 173 JVM, lint/build/wheel; вся обязательная Redmi-матрица, 14 bootstrap / 8 wire-audit checks, debug/release baseline smoke, cleanup всех своих APK/reverse/receipts. [Evidence](docs/progress/evidence/r2-core-01/REPORT.md), [review PENDING](docs/progress/evidence/r2-core-01/REVIEW.md). ARCH REVIEW/Pixel-долг сохранены; UI ещё не разрешён. |
-| R2-UI-01 | R2 | TODO | PySide6: переиспользуемый UI, реальный скан/батарея/cleanup, быстрый запуск из окружения |
+| R2-CORE-01 | R2 | DONE | USB1.2/core APK0.3.0, независимые контроллеры, очередь/попытки, реальные battery/memory, manual/interactive. 446 Python / 173 JVM, lint/build/wheel; вся обязательная Redmi-матрица, 14 bootstrap / 8 wire-audit checks, debug/release baseline smoke, cleanup всех своих APK/reverse/receipts. [Evidence](docs/progress/evidence/r2-core-01/REPORT.md), [review принят Ильгаром 10.12.2026](docs/progress/evidence/r2-core-01/REVIEW.md). ARCH REVIEW/Pixel-долг сохранены; R2-UI-01 отдельно разрешён. |
+| R2-UI-01 | R2 | DONE | Технические критерии: PySide6 Bench, start-gui.cmd; 463 Python / 173 JVM, lint/build/wheel. Redmi: скан, два теста/retry, manual/interactive, cancel/Stop, USB loss/recovery, export, close 6,4s. [Evidence и ограничения](docs/progress/evidence/r2-ui-01/REPORT.md), [review Ильгаром PENDING](docs/progress/evidence/r2-ui-01/REVIEW.md). Pixel-долг ARCH сохранён. |
 | R2-UI-02 | R2 | TODO | Kotlin/Compose: тема, согласие, прогресс, результаты, lifecycle и потеря USB |
 | MVP-05 | R2 | TODO | — |
 | MVP-06 | R2 | TODO | — |
@@ -58,7 +59,7 @@ TODO / IN_PROGRESS / REVIEW / BLOCKED / DONE. DONE только с провер�
 | MVP-17 | R4 | TODO | — |
 
 ## Открытые решения
-- По явному решению Ильгара 09.12.2026 CORE можно разрабатывать на физически проверенной Redmi release-архитектуре, не дожидаясь Pixel. Это исключение из прежнего шлюза ARCH → CORE; ARCH остаётся REVIEW. Pixel 8 Android 16 обязателен до общей демонстрации R1 + R2. План и реализация CORE полностью подтверждены Ильгаром 09.12.2026; UI/MVP-05–09/сервер/БД не разрешены этим переходом.
+- По явному решению Ильгара 09.12.2026 CORE можно разрабатывать на физически проверенной Redmi release-архитектуре, не дожидаясь Pixel. Это исключение из прежнего шлюза ARCH → CORE; ARCH остаётся REVIEW. Pixel 8 Android 16 обязателен до общей демонстрации R1 + R2. План и реализация CORE полностью подтверждены Ильгаром 09.12.2026; UI/MVP-05–09/сервер/БД не разрешены этим переходом. Отдельно 10.12.2026 Ильгар принял CORE и подтвердил план/реализацию R2-UI-01; UI-02 и последующие задачи пока не открыты.
 - MVP-03 принят по самостоятельной проверке Ильгара со вторым Android. Обязательных открытых аппаратных критериев MVP-03 по текущей приёмке нет; реальный offline, неисправный драйвер/кабель, второй Windows-ПК и широкая OEM-матрица остаются NOT_RUN. Новых аппаратных испытаний в MVP-02 не было.
 - На входе документационной задачи HEAD 5dd79c3 (MVP-02) уже существовал, main синхронизирован с origin/main, дерево было чистое. Исторические записи о прежних незакоммиченных результатах относятся к моменту их выполнения. В текущей задаче commit/push/tag не выполняются; last_verified_commit не меняется без нового кодового прогона.
 - Для MVP-02 нужен документированный бесплатный фид/допуск и реальные данные. Он остаётся BLOCKED; автоматический критерий M09/MA-09 и источник для будущего MVP-13 не подтверждены. Контроль Pixel 8 128 ГБ → несколько моделей → широкое покрытие. Резервный ручной импорт разрешён как направление, не заменяет автоматический сбор. [Запрос допуска](docs/research/mvp-02/PERMISSION_REQUEST.md) не отправлен.

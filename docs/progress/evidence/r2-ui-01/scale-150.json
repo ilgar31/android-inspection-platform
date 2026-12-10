@@ -1,0 +1,11 @@
+{
+  "kind": "REAL_WINDOWS_QT_PROCESS_SCALE",
+  "scale": 1.5,
+  "logical_size": [
+    910,
+    473
+  ],
+  "dpr": 1.5,
+  "stop_visible": true,
+  "finish_visible": true
+}

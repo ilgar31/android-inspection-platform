@@ -1,0 +1,10 @@
+{
+  "kind": "PHYSICAL_GUI_RECOVERY",
+  "cleanup": [
+    {
+      "status": "COMPLETE",
+      "errors": []
+    }
+  ],
+  "notice": "Очистка завершена."
+}
