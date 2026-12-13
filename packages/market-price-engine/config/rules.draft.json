@@ -1,0 +1,12 @@
+{
+  "schema_version": "pricing-rules/1",
+  "version": "unconfigured-1",
+  "status": "DRAFT",
+  "effective_at": "2026-12-12T00:00:00+03:00",
+  "bands": [],
+  "required_checks": [],
+  "condition_factors": {},
+  "grade_factors": {},
+  "adjustments": [],
+  "rounding_step": "100"
+}

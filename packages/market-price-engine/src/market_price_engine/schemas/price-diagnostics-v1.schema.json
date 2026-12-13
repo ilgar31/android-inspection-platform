@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "DeviceVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "storage_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 16384,
+          "title": "Storage Gb",
+          "type": "integer"
+        },
+        "ram_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 256,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Gb"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        }
+      },
+      "required": [
+        "manufacturer",
+        "model",
+        "storage_gb"
+      ],
+      "title": "DeviceVariant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "No dependency on diagnostic wire formats. Values must be evidenced by the caller.",
+  "properties": {
+    "schema_version": {
+      "const": "price-diagnostics/1",
+      "default": "price-diagnostics/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "device": {
+      "$ref": "#/$defs/DeviceVariant"
+    },
+    "measured_at": {
+      "format": "date-time",
+      "title": "Measured At",
+      "type": "string"
+    },
+    "checks": {
+      "patternProperties": {
+        "^[A-Za-z0-9_.:-]{1,120}$": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "UNKNOWN",
+            "NOT_RUN"
+          ],
+          "type": "string"
+        }
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "defect_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Defect Ids",
+      "type": "array"
+    },
+    "critical_blocks": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Critical Blocks",
+      "type": "array"
+    },
+    "condition": {
+      "default": "unknown",
+      "enum": [
+        "used",
+        "new",
+        "refurbished",
+        "defective",
+        "unknown"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "grade": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grade"
+    },
+    "grade_groups": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Grade Groups",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "device",
+    "measured_at",
+    "checks"
+  ],
+  "title": "DiagnosticResult",
+  "type": "object"
+}

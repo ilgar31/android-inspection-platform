@@ -1,0 +1,126 @@
+{
+  "schema_version": "market-discovery-review/1",
+  "reviewed_on": "2026-12-08",
+  "method": "Public web search and document review; not an automated offer dataset. Index snippets are discovery leads only.",
+  "control_variant": {"manufacturer": "Google", "model": "Pixel 8", "storage_gb": 128},
+  "sources": [
+    {
+      "id": "farpost", "decision": "REJECTED", "reason_code": "THIRD_PARTY_DATABASE_ACCESS_RESTRICTED",
+      "evidence_urls": ["https://www.farpost.ru/help/API", "https://www.farpost.ru/help/feed_download", "https://baza.drom.ru/help/license_agreement"],
+      "finding": "API synchronizes a seller's own price list using a cabinet key. Feed publication uploads seller data. FarPost licence 3.7 limits database access to its own software; the licence was read on the official Drom host. No product search API was called.",
+      "next_step": "Only a separate written free data-access agreement, not the existing seller API."
+    },
+    {
+      "id": "meshok", "decision": "REJECTED", "reason_code": "PAID_SELLER_API",
+      "evidence_urls": ["https://meshok.net/help_api.php"],
+      "finding": "Seller API uses bearer tokens and charges points for successful reads. Public documentation lists 10 points for getItemList, 1 for getItemInfo, and 1 RUB per 1000 points. No API requests or registration were performed.",
+      "next_step": "Would require a distinct free market-data agreement; existing documented paid access excluded."
+    },
+    {
+      "id": "eksion", "decision": "BLOCKED", "reason_code": "COMMERCIAL_PERMISSION_UNKNOWN",
+      "evidence_urls": ["https://eksion.ru/", "https://eksion.ru/content/termsofuse", "https://eksion.ru/catalog/sotovye-telefony/google/0198004390"],
+      "finding": "Live catalogue displays a dated update marker and telephone category count. Terms 4.1 give free use for noncommercial purposes. Indexed Google lead is Pixel 8 Pro 256, not the control variant. No commercial feed or control stock confirmed.",
+      "next_step": "Request a free authorised retail-stock feed and exact Pixel 8 128 availability."
+    },
+    {
+      "id": "rfb_partner", "decision": "BLOCKED", "reason_code": "XLS_LEAD_WITHOUT_MATCH_OR_REUSE_TERMS",
+      "evidence_urls": ["https://rfb-partner.ru/price", "https://rfb-partner.ru/_inc/json/RFB-Partner%20-%20%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D1%8B%20%D0%BE%D0%BF%D1%82%D0%BE%D0%BC%20-%2027.11.2026%20-%20price.xls"],
+      "finding": "Public HTML links a dated downloadable XLS; web tool could not read that file. No Pixel text found in reviewed HTML. Used Apple and refurbished Android are distinct sections; quantity and tax price columns must not be mixed. Automated reuse rights unknown.",
+      "next_step": "Low priority for Pixel; ask for stable authorised CSV/YML with condition, stock and Android coverage."
+    },
+    {
+      "id": "opt_express", "decision": "BLOCKED", "reason_code": "PARTNERSHIP_IS_NOT_A_FEED_LICENCE",
+      "evidence_urls": ["https://opt-express.ru/catalog/smartfony/b-u/", "https://opt-express.ru/dropshipping/"],
+      "finding": "Public used-phone catalogue and dropshipping contact route exist. No Google text found in reviewed used page. Dropshipping page labels its amounts as service commission; these are not device sale prices. No machine-readable feed or analytics retention permission confirmed.",
+      "next_step": "Request a free feed only if used Android retail stock and exact variants are available."
+    },
+    {
+      "id": "cifrowik", "decision": "BLOCKED", "reason_code": "FRESH_SITE_DATABASE_ERROR_AND_UNKNOWN_RIGHTS",
+      "evidence_urls": ["https://cifrowik.ru/", "https://cifrowik.ru/goods/product/64118"],
+      "finding": "Search index exposes an exact Pixel 8 8/128 used-product lead. Fresh homepage review returned a MySQL connection error. Indexed card is not proof of active stock or a successful current fetch.",
+      "next_step": "No recovery attempts; revisit only with an operator-provided working free feed."
+    },
+    {
+      "id": "mobilo4ka_ekb", "decision": "BLOCKED", "reason_code": "EXACT_PRODUCT_LEAD_WITHOUT_PERMISSION",
+      "evidence_urls": ["https://ekaterinburg.mobilo4ka.ru/", "https://ekaterinburg.mobilo4ka.ru/google-pixel-8-8-128gb-obsidian-idealnoe-b-u"],
+      "finding": "Public store opens in web review; exact used Pixel 8 128 product lead found in search. Current stock, publication date, automated rights, free feed and retention terms unverified.",
+      "next_step": "First-priority direct feed request; ask for stable product IDs and available retail stock."
+    },
+    {
+      "id": "macintosh", "decision": "BLOCKED", "reason_code": "CATEGORY_LEAD_WITHOUT_PERMISSION",
+      "evidence_urls": ["https://macintosh-store.ru/", "https://macintosh-store.ru/catalog/google-pixel/bu-128-gb/"],
+      "finding": "Storefront opens. Indexed used Google 128 GB category mentions Pixel 8; exact active offers and downloadable feed not confirmed. Shipping across Russia does not establish stock in every city.",
+      "next_step": "Request free authorised stock feed with condition and variant, not a category counter."
+    },
+    {
+      "id": "imarket33", "decision": "BLOCKED", "reason_code": "EXACT_PRODUCT_LEAD_WITHOUT_PERMISSION",
+      "evidence_urls": ["https://imarket33.com/", "https://imarket33.com/product/google-pixel-8-8-128gb-pink-rozovyj-b-u/"],
+      "finding": "Storefront opens. Indexed exact Pixel 8 8/128 Pink used-product lead exists. Current availability, free feed, processing and retention rights not confirmed.",
+      "next_step": "First-priority free feed request using official contact page; no unsolicited message sent."
+    },
+    {
+      "id": "store123_krd", "decision": "BLOCKED", "reason_code": "DEFECTIVE_CONTROL_LEAD_AND_UNKNOWN_RIGHTS",
+      "evidence_urls": ["https://krd.store123.ru/", "https://krd.store123.ru/catalog/utsenka/smartfony_1/google_pixel_b_u/30964/"],
+      "finding": "Public storefront opens. Indexed Pixel 8 128 title explicitly reports intermittent reboots. It is not evidence for the healthy-used segment. A permitted feed and healthy control stock are unconfirmed.",
+      "next_step": "If feed supplied, preserve defects separately and exclude this lead from healthy median."
+    },
+    {
+      "id": "zvonmarket", "decision": "BLOCKED", "reason_code": "TOOL_ACCESS_ERROR_AND_UNKNOWN_RIGHTS",
+      "evidence_urls": ["https://www.zvonmarket.ru/", "https://www.zvonmarket.ru/catalog/smartfony_i_gadzhety/smartfony_i_telefony/smartfony/308501/", "https://zvonmarket.ru/include/licenses_detail2.php"],
+      "finding": "Indexed Pixel 8 128 lead, condition unconfirmed. Homepage unavailable through web tool; this is not a measured HTTP status. Published personal-data consent does not grant product-data reuse rights.",
+      "next_step": "Request permission and a stock feed; no host switching to overcome the failed request."
+    },
+    {
+      "id": "admitad_docs", "decision": "BLOCKED", "reason_code": "PARTNER_ACCESS_AND_ANALYTICS_SCOPE_UNVERIFIED",
+      "evidence_urls": ["https://support.admitad.ru/article/ru/86-tovarnyj-fid-chto-eto-i-kak-eksportirovat-ego-dlya-svoego-sajta.html", "https://support.admitad.ru/article/ru/206.html"],
+      "finding": "Official docs explicitly provide XML/CSV/Google Merchant exports and own parsers for product comparison. Account, platform and advertiser selection are part of export. Docs describe six-hour platform updates. A suitable used Android advertiser, Pixel, zero fees and internal historical analytics permission remain unverified.",
+      "next_step": "Ask support about the internal valuation use case before account creation or accepting terms."
+    },
+    {
+      "id": "gdeslon_docs", "decision": "BLOCKED", "reason_code": "PARTNER_ACCESS_AND_ANALYTICS_SCOPE_UNVERIFIED",
+      "evidence_urls": ["https://gdeslon.ru/faq/21/", "https://gdeslon.ru/faq/20/", "https://gdeslon.ru/faq/4/"],
+      "finding": "Official YML feed and keyword XML API for partner storefronts/comparison exist. Product API requires an account token; documented limit is at most 100 items per page. Webmaster offer requires authorised contract acceptance. Free suitable used Android stock and retention for valuation unconfirmed; API not called.",
+      "next_step": "Clarify zero-cost non-advertising analytics and matching used-phone merchants; keep tokens out of saved URLs."
+    },
+    {
+      "id": "doska_rss", "decision": "BLOCKED", "reason_code": "RSS_DISCOVERED_RETENTION_AND_COVERAGE_UNKNOWN",
+      "evidence_urls": ["https://doska.info/", "https://doska.info/agreement", "https://doska.info/%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D1%8B/"],
+      "finding": "Indexed telephone category explicitly offers an RSS subscription. Terms reviewed; permission for commercial historical analytics and exact Pixel coverage not established. RSS payload not requested; advertised total is not an Android control sample.",
+      "next_step": "Ask for RSS analytics rights, feed URL and retention terms, then bounded freshness and coverage test."
+    },
+    {
+      "id": "reklamnay_rss", "decision": "BLOCKED", "reason_code": "RSS_GENERATOR_WITHOUT_VALIDATED_SAMPLE",
+      "evidence_urls": ["https://reklamnay.ru/boardrss/", "https://reklamnay.ru/punkt6/"],
+      "finding": "Public RSS generator exposes category, region and item-count selection. Rules reviewed. Feed payload, Pixel stock, freshness, reuse/retention rights not validated; form not submitted.",
+      "next_step": "Low priority unless operator confirms active used Android stock and analytics permission."
+    },
+    {
+      "id": "used_handheld_dataset", "decision": "REJECTED", "reason_code": "NO_CURRENT_RUSSIAN_OFFERS_OR_CONFIRMED_LICENCE",
+      "evidence_urls": ["https://www.kaggle.com/datasets/ahsan81/used-handheld-device-data", "https://huggingface.co/datasets/jason1966/ahsan81_used-handheld-device-data"],
+      "finding": "Kaggle page had no readable content. Public mirror shows unknown licence and normalized prices, no offer URLs or Russian regional offer timestamps in displayed schema. This does not prove a licensed current Russian market feed. Dataset files not downloaded.",
+      "next_step": "Not suitable for this task; do not generate current Pixel prices from a historical regression dataset."
+    },
+    {
+      "id": "farpost_oss", "decision": "REJECTED", "reason_code": "THIRD_PARTY_SCRAPER_NOT_OFFICIAL_DATA_API",
+      "evidence_urls": ["https://github.com/yaroslaizerone/FarPost-Api"],
+      "finding": "README describes a Scrapy collector and its own server API, including author data and database fixtures. It is not FarPost's permission or a free official market API. Licence not independently validated; repository neither cloned nor run.",
+      "next_step": "Do not deploy or reuse fixtures; source data rights remain required regardless of code licence."
+    },
+    {
+      "id": "smartprice_actionpay", "decision": "BLOCKED", "reason_code": "AFFILIATE_LISTING_WITHOUT_VERIFIED_FEED",
+      "evidence_urls": ["https://actionpay.com.br/ru/wmOffers/view/13201/smartprice"],
+      "finding": "Partner-network page describes SmartPrice refurbished Apple/Samsung and Russian targeting. It does not confirm a working free product feed, current programme operation or Pixel stock. Refurbished segment cannot substitute ordinary healthy used devices.",
+      "next_step": "Only consider for separate refurbished Samsung coverage after programme and feed permission confirmation."
+    }
+  ],
+  "market_metrics": {
+    "status": "BLOCKED", "reason": "NO_VERIFIED_FREE_PERMITTED_AUTOMATIC_CHANNEL",
+    "enabled_channel_count": 0, "automated_offer_requests": 0,
+    "received_offer_count": null, "accepted_offer_count": null,
+    "independent_market_source_count": null, "median_rub": null,
+    "minimum_rub": null, "maximum_rub": null, "freshness": null,
+    "matching_precision": null, "normalization_status": "NOT_RUN",
+    "repeat_collection_status": "NOT_RUN", "expanded_model_collection_status": "NOT_RUN",
+    "note": "Null means unmeasured, not zero available listings. Public leads and policy requests are not a market sample."
+  }
+}

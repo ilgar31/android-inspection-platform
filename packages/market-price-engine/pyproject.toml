@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-inspection-market-price-engine"
+version = "0.1.1"
+description = "Independent R2 market observation and buyback calculation engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic==2.12.5"]
+
+[project.scripts]
+market-price = "market_price_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+market_price_engine = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

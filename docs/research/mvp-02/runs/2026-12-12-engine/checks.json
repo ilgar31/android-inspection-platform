@@ -1,0 +1,73 @@
+{
+  "schema_version": "market-engine-checks/1",
+  "recorded_at": "2026-12-12T08:50:51.307299+00:00",
+  "branch": "research/market-prices",
+  "base_commit": "d60896b580cb6e61fa2704a391efddab31b3ab49",
+  "python": "3.13.14",
+  "checks": [
+    {
+      "check": "ruff",
+      "exit_code": 0
+    },
+    {
+      "check": "format",
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "exit_code": 0
+    },
+    {
+      "check": "install",
+      "exit_code": 0
+    },
+    {
+      "check": "pip-check",
+      "exit_code": 0
+    },
+    {
+      "check": "cli-rules",
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-smoke",
+      "exit_code": 0
+    }
+  ],
+  "pytest": {
+    "project": {
+      "tests": "341",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.083"
+    },
+    "engine": {
+      "tests": "121",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.541"
+    }
+  },
+  "artifacts": [
+    {
+      "filename": "android_inspection_market_price_engine-0.1.0-py3-none-any.whl",
+      "sha256": "4e3c9380a901a9cf161c7b23c588320ad6bb73a20b4382a7a8596699c64f28de",
+      "bytes": 37269,
+      "test_fixtures_included": false
+    },
+    {
+      "filename": "android_inspection_market_price_engine-0.1.0.tar.gz",
+      "sha256": "f2cfc2e7af38cea4871cbf446e089e0af5bb9c55ba5bbd241d417de7fcd67e79",
+      "bytes": 35497,
+      "test_fixtures_included": false
+    }
+  ],
+  "dependency_installation": "offline hash-verified wheels into isolated .cache/price-engine-venv only",
+  "live_source": "NOT_RUN_NO_ADMITTED_SOURCE",
+  "mvp_02": "BLOCKED",
+  "full_r2_price_01_done": false,
+  "android_usb_gui_changed": false,
+  "network_price_requests": 0
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "market-discovery-checks/1",
+  "recorded_at": "2026-12-08T01:37:26.722780+00:00",
+  "worktree": "android-inspection-prices",
+  "branch": "research/market-prices",
+  "base_commit": "d60896b580cb6e61fa2704a391efddab31b3ab49",
+  "python_executable": "../android-inspection-platform/.venv/Scripts/python.exe",
+  "dependency_installations": 0,
+  "checks": [
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "phase": "baseline_before_filter_change",
+      "exit_code": 0,
+      "passed": 338,
+      "pytest_seconds": 6.87
+    },
+    {
+      "command": "python -B -m pytest -q -p no:cacheprovider",
+      "phase": "after_filter_change",
+      "exit_code": 0,
+      "passed": 341,
+      "pytest_seconds": 7.14
+    },
+    {
+      "command": "python -B -m ruff check .",
+      "phase": "after_filter_change",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": "python -B -m ruff format --check .",
+      "phase": "after_filter_change",
+      "exit_code": 0,
+      "formatted_files": 47
+    }
+  ],
+  "not_run": [
+    "Android JVM/build/lint: Android unchanged",
+    "physical device tests: no Android or USB changes",
+    "real offer parsing, median and repeated collection: no permitted source"
+  ],
+  "tests_are_market_evidence": false,
+  "artifact_validation": {
+    "result": "PASS",
+    "json_files": 4,
+    "relative_links": 10,
+    "registry_sources": 13,
+    "web_review_candidates": 18,
+    "measured_outcomes_match_report": true,
+    "unmeasured_market_metrics_are_null": true
+  },
+  "scope_validation": {
+    "git_diff_check": "PASS",
+    "protected_files_diff_empty": true,
+    "protected_paths": [
+      "AGENTS.md",
+      "CURRENT_STAGE.md",
+      "PLANS.md",
+      "apps",
+      "packages",
+      "README.md",
+      "docs/progress/BUILD_LOG.md"
+    ],
+    "commit_push_merge_performed": false
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "farpost", "name": "FarPost", "segment": "mixed",
+    "catalog_url": "https://www.farpost.ru/tech/communication/cellphones/",
+    "robots_url": "https://www.farpost.ru/robots.txt",
+    "policy_urls": ["https://www.farpost.ru/help/API", "https://www.farpost.ru/help/site_rules"],
+    "decision": "REJECTED",
+    "reason": "Текущий сторонний сбор не допущен: лицензия FarPost, п. 3.7; официальный API обновляет собственный прайс, не читает рынок.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "meshok", "name": "Мешок", "segment": "mixed",
+    "catalog_url": "https://meshok.net/",
+    "robots_url": "https://meshok.net/robots.txt",
+    "policy_urls": ["https://meshok.net/help_api.php"],
+    "decision": "REJECTED",
+    "reason": "Документированный API продавца требует токен и оплачиваемые очки даже для чтения; не бесплатный рыночный поиск.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "eksion", "name": "Эксион", "segment": "retail",
+    "catalog_url": "https://eksion.ru/",
+    "robots_url": "https://eksion.ru/robots.txt",
+    "policy_urls": ["https://eksion.ru/content/termsofuse"],
+    "decision": "BLOCKED",
+    "reason": "П. 4.1 разрешает свободное бесплатное использование для некоммерческих целей; допуск для коммерческого ценового модуля и фид не подтверждены.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "rfb_partner", "name": "RFB-Partner", "segment": "wholesale_mixed",
+    "catalog_url": "https://rfb-partner.ru/price",
+    "robots_url": "https://rfb-partner.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Опубликована ссылка XLS от 27.11.2026; веб-инструмент файл не прочитал. В просмотренном прайсе Pixel не найден; право регулярной обработки не подтверждено.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "opt_express", "name": "OPT-EXPRESS", "segment": "wholesale_mixed",
+    "catalog_url": "https://opt-express.ru/catalog/smartfony/b-u/",
+    "robots_url": "https://opt-express.ru/robots.txt",
+    "policy_urls": ["https://opt-express.ru/dropshipping/"],
+    "decision": "BLOCKED",
+    "reason": "Есть публичные б/у прайсы и предложение сотрудничества; машинный фид, права хранения и Pixel не подтверждены. Комиссии дропшиппинга не цены устройств.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "cifrowik", "name": "Цифровик", "segment": "retail",
+    "catalog_url": "https://cifrowik.ru/",
+    "robots_url": "https://cifrowik.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найден индексированный Pixel 8 8/128; при свежем веб-открытии главной ошибка подключения MySQL. Допуск неизвестен; старый индекс не свежий остаток.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "mobilo4ka_ekb", "name": "Мобилочка Екатеринбург", "segment": "retail",
+    "catalog_url": "https://ekaterinburg.mobilo4ka.ru/",
+    "robots_url": "https://ekaterinburg.mobilo4ka.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найдена точная индексированная карточка Pixel 8 128 б/у и действующая витрина; публичный разрешённый фид не найден в проверенных материалах.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "macintosh", "name": "Макинтош Воронеж", "segment": "retail",
+    "catalog_url": "https://macintosh-store.ru/catalog/google-pixel/bu-128-gb/",
+    "robots_url": "https://macintosh-store.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найдена категория б/у Google 128 GB; актуальный остаток Pixel 8, бесплатный фид и право регулярного чтения не подтверждены.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "imarket33", "name": "iMarket33", "segment": "retail",
+    "catalog_url": "https://imarket33.com/",
+    "robots_url": "https://imarket33.com/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найдена индексированная карточка Pixel 8 8/128 Pink б/у и действующая витрина; допуск/фид/наличие не подтверждены.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "store123_krd", "name": "STORE123 Краснодар", "segment": "retail",
+    "catalog_url": "https://krd.store123.ru/",
+    "robots_url": "https://krd.store123.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найденный Pixel 8 128 явно периодически перезагружается: неисправный сегмент. Действующая витрина не подтверждает фид/права/исправные остатки.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "zvonmarket", "name": "ЗвонМаркет", "segment": "retail",
+    "catalog_url": "https://www.zvonmarket.ru/",
+    "robots_url": "https://www.zvonmarket.ru/robots.txt", "policy_urls": [],
+    "decision": "BLOCKED",
+    "reason": "Найден индексированный Pixel 8 128, состояние неизвестно; главная недоступна веб-инструменту. Согласие на обработку ПДн не является лицензией товарных данных.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "admitad_docs", "name": "Admitad: документация фидов", "segment": "partner_channel",
+    "catalog_url": "https://support.admitad.ru/article/ru/86-tovarnyj-fid-chto-eto-i-kak-eksportirovat-ego-dlya-svoego-sajta.html",
+    "robots_url": "https://support.admitad.ru/robots.txt",
+    "policy_urls": ["https://support.admitad.ru/article/ru/86-tovarnyj-fid-chto-eto-i-kak-eksportirovat-ego-dlya-svoego-sajta.html"],
+    "decision": "BLOCKED",
+    "reason": "Официально предусмотрены XML/CSV-фиды и собственные парсеры; нужен аккаунт и подходящая программа. Нулевая плата, Android б/у, Pixel и аналитическое хранение для нашего случая не подтверждены.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  },
+  {
+    "id": "gdeslon_docs", "name": "Где Слон?: документация фидов", "segment": "partner_channel",
+    "catalog_url": "https://gdeslon.ru/faq/21/",
+    "robots_url": "https://gdeslon.ru/robots.txt",
+    "policy_urls": ["https://gdeslon.ru/faq/21/"],
+    "decision": "BLOCKED",
+    "reason": "Официально разрешены партнёрские витрины/сравнение цен из YML; нужен кабинет. Конкретный б/у продавец, Pixel, бесплатность и хранение аналитических снимков не подтверждены.",
+    "permission_evidence": null, "free_access_evidence": null, "retention_terms": null
+  }
+]

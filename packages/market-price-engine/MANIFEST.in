@@ -1,0 +1,8 @@
+prune tests
+include README.md
+include INTEGRATION.md
+include MANUAL_IMPORT.md
+include DEPENDENCIES.md
+include requirements-runtime.lock
+recursive-include config *.json
+recursive-include src/market_price_engine/schemas *.json
