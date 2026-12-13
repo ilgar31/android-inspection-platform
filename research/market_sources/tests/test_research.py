@@ -165,6 +165,35 @@ def test_condition_segments_and_small_sample_not_price_filtered():
     assert used["median"] == "50050"
 
 
+@pytest.mark.parametrize("condition,reason", [("used", "CONDITION_CONFLICT"), ("defective", None)])
+def test_rebooting_phone_cannot_be_normalized_as_healthy_used(condition, reason):
+    # Discovery found this defect phrase in a public title. This record, URL and
+    # price remain synthetic; it is not an ingested listing or market evidence.
+    raw = offer(
+        original_title="Pixel 8 8/128GB (Периодически перезагружается) - Б/У",
+        condition=condition,
+    ).model_dump()
+    normalized, actual_reason = normalize(raw, VARIANT)
+    assert actual_reason == reason
+    assert (normalized is None) == (reason is not None)
+
+
+def test_rebooting_phone_is_quarantined_without_changing_healthy_median():
+    title = "Pixel 8 128 GB периодически перезагружается б/у"
+    values = [
+        offer(external_id="healthy", price=20000),
+        offer(external_id="mislabeled", original_title=title, price=1000),
+        offer(external_id="defective", original_title=title, condition="defective", price=1000),
+    ]
+    result = summarize(values, VARIANT, at=AT)
+    assert result["exclusions"] == {"CONDITION_CONFLICT": 1}
+    segments = {segment["condition"]: segment for segment in result["segments"]}
+    assert segments["used"]["filtered_count"] == 1
+    assert segments["used"]["median"] == "20000"
+    assert segments["defective"]["filtered_count"] == 1
+    assert segments["defective"]["median"] == "1000"
+
+
 def test_iqr_and_publication_age_unknown():
     values = [offer(external_id=str(i), price=10000 if i < 10 else 1000000) for i in range(11)]
     result = summarize(values, VARIANT, at=AT)["segments"][0]

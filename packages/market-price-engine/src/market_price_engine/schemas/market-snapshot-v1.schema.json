@@ -1,0 +1,851 @@
+{
+  "$defs": {
+    "Offer": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "market-offer/2",
+          "default": "market-offer/2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "external_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Id"
+        },
+        "origin_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Id"
+        },
+        "origin_offer_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Offer Id"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "title": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manufacturer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "storage_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 16384,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Storage Gb"
+        },
+        "ram_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 256,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Gb"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "condition": {
+          "default": "unknown",
+          "enum": [
+            "used",
+            "new",
+            "refurbished",
+            "defective",
+            "unknown"
+          ],
+          "title": "Condition",
+          "type": "string"
+        },
+        "seller_type": {
+          "default": "unknown",
+          "enum": [
+            "private",
+            "retail",
+            "unknown"
+          ],
+          "title": "Seller Type",
+          "type": "string"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 2,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "maxLength": 3,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "availability": {
+          "default": "unknown",
+          "enum": [
+            "active",
+            "inactive",
+            "unknown"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "automatic",
+            "manual_import"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "real",
+            "synthetic"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "parser_version": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "permission_revision": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Permission Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "fetched_at",
+        "method",
+        "provenance",
+        "parser_version",
+        "permission_revision"
+      ],
+      "title": "Offer",
+      "type": "object"
+    },
+    "QualityPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "default": "quality-1",
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "minimum_count": {
+          "default": 10,
+          "minimum": 3,
+          "title": "Minimum Count",
+          "type": "integer"
+        },
+        "fresh_seconds": {
+          "default": 86400,
+          "exclusiveMinimum": 0,
+          "title": "Fresh Seconds",
+          "type": "integer"
+        },
+        "stale_seconds": {
+          "default": 259200,
+          "exclusiveMinimum": 0,
+          "title": "Stale Seconds",
+          "type": "integer"
+        },
+        "publication_days": {
+          "default": 30,
+          "exclusiveMinimum": 0,
+          "title": "Publication Days",
+          "type": "integer"
+        },
+        "max_iqr_ratio": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 48,
+          "default": "0.35",
+          "max_digits": 64,
+          "title": "Max Iqr Ratio"
+        },
+        "require_known_publication": {
+          "default": true,
+          "title": "Require Known Publication",
+          "type": "boolean"
+        }
+      },
+      "title": "QualityPolicy",
+      "type": "object"
+    },
+    "Query": {
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "storage_gb": {
+          "exclusiveMinimum": 0,
+          "maximum": 16384,
+          "title": "Storage Gb",
+          "type": "integer"
+        },
+        "ram_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 256,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ram Gb"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "condition": {
+          "default": "used",
+          "enum": [
+            "used",
+            "new",
+            "refurbished",
+            "defective",
+            "unknown"
+          ],
+          "title": "Condition",
+          "type": "string"
+        },
+        "seller_type": {
+          "default": "retail",
+          "enum": [
+            "private",
+            "retail",
+            "unknown"
+          ],
+          "title": "Seller Type",
+          "type": "string"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        }
+      },
+      "required": [
+        "manufacturer",
+        "model",
+        "storage_gb"
+      ],
+      "title": "Query",
+      "type": "object"
+    },
+    "Statistics": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 48,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 48,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "median": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 48,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median"
+        },
+        "q1": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 48,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q1"
+        },
+        "q3": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 48,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Q3"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "title": "Statistics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "market-snapshot/1",
+      "default": "market-snapshot/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "algorithm_version": {
+      "default": "market-engine/1.1",
+      "enum": [
+        "market-engine/1",
+        "market-engine/1.1"
+      ],
+      "title": "Algorithm Version",
+      "type": "string"
+    },
+    "policy_version": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "quality_policy": {
+      "$ref": "#/$defs/QualityPolicy"
+    },
+    "query": {
+      "$ref": "#/$defs/Query"
+    },
+    "calculated_at": {
+      "format": "date-time",
+      "title": "Calculated At",
+      "type": "string"
+    },
+    "offers": {
+      "items": {
+        "$ref": "#/$defs/Offer"
+      },
+      "title": "Offers",
+      "type": "array"
+    },
+    "evidence_offers": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Offer"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Offers"
+    },
+    "collection_key": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Collection Key"
+    },
+    "received_count": {
+      "title": "Received Count",
+      "type": "integer"
+    },
+    "exclusions": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Exclusions",
+      "type": "object"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "failures": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "statistics": {
+      "$ref": "#/$defs/Statistics"
+    },
+    "observed_median": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 48,
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed Median"
+    },
+    "market_price": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 48,
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Market Price"
+    },
+    "quality": {
+      "enum": [
+        "none",
+        "insufficient",
+        "low",
+        "medium",
+        "high",
+        "review_required"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "source_count": {
+      "title": "Source Count",
+      "type": "integer"
+    },
+    "independent_source_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Independent Source Count"
+    },
+    "oldest_fetched_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Oldest Fetched At"
+    },
+    "newest_fetched_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Newest Fetched At"
+    },
+    "oldest_source_updated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Oldest Source Updated At"
+    },
+    "freshness": {
+      "enum": [
+        "unknown",
+        "fresh",
+        "aging",
+        "stale"
+      ],
+      "title": "Freshness",
+      "type": "string"
+    },
+    "links": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "manual_import": {
+      "title": "Manual Import",
+      "type": "boolean"
+    },
+    "price_kind": {
+      "const": "asking_price",
+      "default": "asking_price",
+      "title": "Price Kind",
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "policy_version",
+    "quality_policy",
+    "query",
+    "calculated_at",
+    "offers",
+    "received_count",
+    "exclusions",
+    "complete",
+    "statistics",
+    "observed_median",
+    "market_price",
+    "quality",
+    "flags",
+    "source_count",
+    "independent_source_count",
+    "oldest_fetched_at",
+    "newest_fetched_at",
+    "oldest_source_updated_at",
+    "freshness",
+    "links",
+    "manual_import"
+  ],
+  "title": "MarketSnapshot",
+  "type": "object"
+}

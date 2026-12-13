@@ -1,0 +1,291 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "market-offer/2",
+      "default": "market-offer/2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "external_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "External Id"
+    },
+    "origin_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Origin Id"
+    },
+    "origin_offer_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Origin Offer Id"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "maxLength": 2048,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    },
+    "title": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manufacturer"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "storage_gb": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 16384,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Storage Gb"
+    },
+    "ram_gb": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 256,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ram Gb"
+    },
+    "variant": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant"
+    },
+    "condition": {
+      "default": "unknown",
+      "enum": [
+        "used",
+        "new",
+        "refurbished",
+        "defective",
+        "unknown"
+      ],
+      "title": "Condition",
+      "type": "string"
+    },
+    "seller_type": {
+      "default": "unknown",
+      "enum": [
+        "private",
+        "retail",
+        "unknown"
+      ],
+      "title": "Seller Type",
+      "type": "string"
+    },
+    "price": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 2,
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Price"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "maxLength": 3,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Currency"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Region"
+    },
+    "availability": {
+      "default": "unknown",
+      "enum": [
+        "active",
+        "inactive",
+        "unknown"
+      ],
+      "title": "Availability",
+      "type": "string"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published At"
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Updated At"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "automatic",
+        "manual_import"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "real",
+        "synthetic"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "parser_version": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "permission_revision": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Permission Revision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "title",
+    "fetched_at",
+    "method",
+    "provenance",
+    "parser_version",
+    "permission_revision"
+  ],
+  "title": "Offer",
+  "type": "object"
+}

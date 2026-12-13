@@ -98,7 +98,9 @@ def rejection(offer: Offer, variant: dict) -> str | None:
         if re.search(pattern, title):
             return reason
     if offer.condition == "used" and re.search(
-        r"\b(нерабочий|неисправный|разбитый|восстановленный|новый)\b", title
+        r"\b(?:нерабочий|неисправный|разбитый|восстановленный|новый"
+        r"|периодически перезагружается)\b",
+        title,
     ):
         return "CONDITION_CONFLICT"
     expected = clean(variant["model"])

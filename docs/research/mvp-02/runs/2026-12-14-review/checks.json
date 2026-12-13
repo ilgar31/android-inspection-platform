@@ -1,0 +1,138 @@
+{
+  "schema_version": "market-engine-review-checks/1",
+  "review_date": "2026-12-14",
+  "recorded_at": "2026-12-13T21:36:39.691025+00:00",
+  "branch": "research/market-prices",
+  "base_commit": "d60896b580cb6e61fa2704a391efddab31b3ab49",
+  "main_head": "4811c48dde5d427ba806775f36b476304bb57786",
+  "package_version": "0.1.1",
+  "algorithm_version": "market-engine/1.1",
+  "checks": [
+    {
+      "name": "engine-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "project-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "ruff",
+      "exit_code": 0
+    },
+    {
+      "name": "format",
+      "exit_code": 0
+    },
+    {
+      "name": "diff-check",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "name": "wheel-install",
+      "exit_code": 0
+    },
+    {
+      "name": "pip-check",
+      "exit_code": 0
+    },
+    {
+      "name": "cli",
+      "exit_code": 0
+    },
+    {
+      "name": "isolated-smoke",
+      "exit_code": 0
+    },
+    {
+      "name": "main-apply-check",
+      "exit_code": 0
+    }
+  ],
+  "pytest": {
+    "engine": {
+      "tests": "133",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.634"
+    },
+    "project": {
+      "tests": "341",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.265"
+    }
+  },
+  "artifacts": [
+    {
+      "filename": "android_inspection_market_price_engine-0.1.1-py3-none-any.whl",
+      "sha256": "532ce03975f34114cb39eee53bb35f9c45e450712c49f8fe9b84a0ec40e02ede",
+      "bytes": 38650,
+      "test_fixtures_included": false
+    },
+    {
+      "filename": "android_inspection_market_price_engine-0.1.1.tar.gz",
+      "sha256": "34f9246b31a3de63e1a1261507431bbc59d2dc4c3f1d947c1aa056ca49bbe8c2",
+      "bytes": 40237,
+      "test_fixtures_included": false
+    }
+  ],
+  "transfer": {
+    "new_path_conflicts": [],
+    "manifest_files": 53,
+    "tracked_patch_apply_check": "PASS_READ_ONLY",
+    "main_worktree_modified_by_this_task": false
+  },
+  "privacy_scan": {
+    "scope": "exact_manifest",
+    "potential_secrets": "NONE_DETECTED",
+    "binary_artifacts": "NONE",
+    "synthetic_markers": [
+      {
+        "file": "packages/market-price-engine/tests/test_cache_transport.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_cache_transport.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_cache_transport.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_cache_transport.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_feeds.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_feeds.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "packages/market-price-engine/tests/test_pipeline.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      },
+      {
+        "file": "research/market_sources/tests/test_research.py",
+        "classification": "synthetic_test_placeholder_on_reserved_test_domain"
+      }
+    ],
+    "limitation": "pattern and source review, not proof of arbitrary data authenticity"
+  },
+  "local_document_links_checked": 36,
+  "live_price_requests": 0,
+  "physical_tests": "NOT_RUN",
+  "mvp_02": "BLOCKED",
+  "full_r2_price_01_done": false,
+  "git_writes": []
+}

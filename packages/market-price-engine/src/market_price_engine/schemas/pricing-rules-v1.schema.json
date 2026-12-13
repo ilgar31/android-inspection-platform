@@ -1,0 +1,408 @@
+{
+  "$defs": {
+    "Adjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Groups",
+          "type": "array"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 8,
+          "default": "0",
+          "ge": 0,
+          "le": 100,
+          "max_digits": 64,
+          "title": "Percent"
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 2,
+          "default": "0",
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64,
+          "title": "Fixed"
+        }
+      },
+      "required": [
+        "id",
+        "groups"
+      ],
+      "title": "Adjustment",
+      "type": "object"
+    },
+    "BuyBand": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manufacturer"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 2,
+          "default": "0",
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64,
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 2,
+              "ge": 0,
+              "le": "1000000000000",
+              "max_digits": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper"
+        },
+        "buy_min_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 8,
+          "ge": 0,
+          "le": 100,
+          "max_digits": 64,
+          "title": "Buy Min Percent"
+        },
+        "buy_max_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 8,
+          "ge": 0,
+          "le": 100,
+          "max_digits": 64,
+          "title": "Buy Max Percent"
+        }
+      },
+      "required": [
+        "id",
+        "buy_min_percent",
+        "buy_max_percent"
+      ],
+      "title": "BuyBand",
+      "type": "object"
+    },
+    "FactorRule": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 8,
+          "ge": 0,
+          "le": 1,
+          "max_digits": 64,
+          "title": "Factor"
+        },
+        "groups": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "factor",
+        "groups"
+      ],
+      "title": "FactorRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "pricing-rules/1",
+      "default": "pricing-rules/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "TEST",
+        "APPROVED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "approval_ref": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Ref"
+    },
+    "effective_at": {
+      "format": "date-time",
+      "title": "Effective At",
+      "type": "string"
+    },
+    "bands": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BuyBand"
+      },
+      "title": "Bands",
+      "type": "array"
+    },
+    "required_checks": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Required Checks",
+      "type": "array"
+    },
+    "blocking_checks": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9_.:-]{1,120}$",
+        "type": "string"
+      },
+      "title": "Blocking Checks",
+      "type": "array"
+    },
+    "diagnostic_max_age_seconds": {
+      "default": 86400,
+      "exclusiveMinimum": 0,
+      "title": "Diagnostic Max Age Seconds",
+      "type": "integer"
+    },
+    "condition_factors": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FactorRule"
+      },
+      "propertyNames": {
+        "enum": [
+          "used",
+          "new",
+          "refurbished",
+          "defective",
+          "unknown"
+        ]
+      },
+      "title": "Condition Factors",
+      "type": "object"
+    },
+    "grade_factors": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FactorRule"
+      },
+      "propertyNames": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "title": "Grade Factors",
+      "type": "object"
+    },
+    "adjustments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Adjustment"
+      },
+      "title": "Adjustments",
+      "type": "array"
+    },
+    "max_percent_deduction": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        }
+      ],
+      "decimal_places": 8,
+      "default": "100",
+      "ge": 0,
+      "le": 100,
+      "max_digits": 64,
+      "title": "Max Percent Deduction"
+    },
+    "max_fixed_deduction": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "decimal_places": 2,
+          "ge": 0,
+          "le": "1000000000000",
+          "max_digits": 64
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Fixed Deduction"
+    },
+    "max_total_deduction_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        }
+      ],
+      "decimal_places": 8,
+      "default": "100",
+      "ge": 0,
+      "le": 100,
+      "max_digits": 64,
+      "title": "Max Total Deduction Percent"
+    },
+    "rounding_step": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        }
+      ],
+      "decimal_places": 2,
+      "default": "100",
+      "ge": 0,
+      "le": "1000000000000",
+      "max_digits": 64,
+      "title": "Rounding Step"
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "effective_at"
+  ],
+  "title": "PricingRules",
+  "type": "object"
+}
